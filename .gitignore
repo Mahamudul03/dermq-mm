@@ -1,0 +1,24 @@
+# Python / environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Heavy raw images, local path manifests & transient caches (never redistribute patient photos)
+data/
+.data_cache/
+artifacts/
+results/skindisnet_clean_cohort.csv
+*.pth
+*.pt
+*.onnx
+*.tq3
+*.zip
+
+# Office / OS noise
+~$*.docx
+.DS_Store
+Thumbs.db

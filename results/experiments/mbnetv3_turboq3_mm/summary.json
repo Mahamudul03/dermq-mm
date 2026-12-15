@@ -1,0 +1,633 @@
+{
+  "id": "mbnetv3_turboq3_mm",
+  "label": "TurboQ-Link MobileNetV3-Large (3-Bit Polar+QJL+Meta)",
+  "kind": "cnn",
+  "backbone": "mobilenetv3_large_100",
+  "quant_mode": "turboq_3bit",
+  "multimodal": true,
+  "fold_col": "patient_fold",
+  "elapsed_sec": 779.7,
+  "layer_counts": {
+    "lsq": 17,
+    "polar": 0,
+    "turboq": 47,
+    "fp_linear_or_conv": 5
+  },
+  "benchmark": {
+    "model": "mbnetv3_turboq3_mm",
+    "quant_mode": "turboq_3bit",
+    "params_millions": 4.311,
+    "fp32_state_dict_mb": 17.0857,
+    "fp32_raw_params_mb": 16.4462,
+    "deployed_artifact_mb": 3.2163,
+    "compression_vs_pth": 5.31,
+    "effective_bpw_payload": 3.101,
+    "effective_bpw_whole_model": 6.258,
+    "roundtrip_max_logit_diff": 0.77052,
+    "cpu_median_ms": 72.78,
+    "cpu_iqr_ms": 11.11,
+    "cpu_fps": 13.7,
+    "gpu_median_ms": 74.94,
+    "gpu_iqr_ms": 13.83,
+    "gpu_fps": 13.3
+  },
+  "fold_results": [
+    {
+      "fold": 0,
+      "best_epoch": 5,
+      "temperature": 2.2184,
+      "n_train": 1029,
+      "n_val": 315,
+      "n_test": 366,
+      "raw": {
+        "accuracy": 0.3279,
+        "balanced_accuracy": 0.3143,
+        "macro_f1": 0.2768,
+        "weighted_f1": 0.3194,
+        "macro_auroc": 0.6505,
+        "macro_auprc": 0.3048,
+        "log_loss": 2.0238,
+        "ece": 0.2933,
+        "brier_score": 0.9112,
+        "aurc": 0.6299
+      },
+      "cal": {
+        "accuracy": 0.3279,
+        "balanced_accuracy": 0.3143,
+        "macro_f1": 0.2768,
+        "weighted_f1": 0.3194,
+        "macro_auroc": 0.656,
+        "macro_auprc": 0.3048,
+        "log_loss": 1.6569,
+        "ece": 0.0975,
+        "brier_score": 0.7915,
+        "aurc": 0.6357
+      }
+    },
+    {
+      "fold": 1,
+      "best_epoch": 13,
+      "temperature": 2.0232,
+      "n_train": 1057,
+      "n_val": 338,
+      "n_test": 315,
+      "raw": {
+        "accuracy": 0.3524,
+        "balanced_accuracy": 0.2985,
+        "macro_f1": 0.2885,
+        "weighted_f1": 0.3498,
+        "macro_auroc": 0.6931,
+        "macro_auprc": 0.3041,
+        "log_loss": 1.6942,
+        "ece": 0.2654,
+        "brier_score": 0.8289,
+        "aurc": 0.5281
+      },
+      "cal": {
+        "accuracy": 0.3524,
+        "balanced_accuracy": 0.2985,
+        "macro_f1": 0.2885,
+        "weighted_f1": 0.3498,
+        "macro_auroc": 0.6926,
+        "macro_auprc": 0.306,
+        "log_loss": 1.4791,
+        "ece": 0.0834,
+        "brier_score": 0.7334,
+        "aurc": 0.5279
+      }
+    },
+    {
+      "fold": 2,
+      "best_epoch": 9,
+      "temperature": 1.774,
+      "n_train": 1029,
+      "n_val": 343,
+      "n_test": 338,
+      "raw": {
+        "accuracy": 0.3432,
+        "balanced_accuracy": 0.3517,
+        "macro_f1": 0.2913,
+        "weighted_f1": 0.3574,
+        "macro_auroc": 0.6578,
+        "macro_auprc": 0.3259,
+        "log_loss": 2.0843,
+        "ece": 0.2763,
+        "brier_score": 0.873,
+        "aurc": 0.6085
+      },
+      "cal": {
+        "accuracy": 0.3432,
+        "balanced_accuracy": 0.3517,
+        "macro_f1": 0.2913,
+        "weighted_f1": 0.3574,
+        "macro_auroc": 0.6623,
+        "macro_auprc": 0.3228,
+        "log_loss": 1.705,
+        "ece": 0.1207,
+        "brier_score": 0.7886,
+        "aurc": 0.6109
+      }
+    },
+    {
+      "fold": 3,
+      "best_epoch": 14,
+      "temperature": 2.1435,
+      "n_train": 1019,
+      "n_val": 348,
+      "n_test": 343,
+      "raw": {
+        "accuracy": 0.516,
+        "balanced_accuracy": 0.4433,
+        "macro_f1": 0.4164,
+        "weighted_f1": 0.5035,
+        "macro_auroc": 0.7872,
+        "macro_auprc": 0.4626,
+        "log_loss": 1.4292,
+        "ece": 0.1455,
+        "brier_score": 0.672,
+        "aurc": 0.3867
+      },
+      "cal": {
+        "accuracy": 0.516,
+        "balanced_accuracy": 0.4433,
+        "macro_f1": 0.4164,
+        "weighted_f1": 0.5035,
+        "macro_auroc": 0.7836,
+        "macro_auprc": 0.4499,
+        "log_loss": 1.3298,
+        "ece": 0.0914,
+        "brier_score": 0.6562,
+        "aurc": 0.3791
+      }
+    },
+    {
+      "fold": 4,
+      "best_epoch": 14,
+      "temperature": 2.537,
+      "n_train": 996,
+      "n_val": 366,
+      "n_test": 348,
+      "raw": {
+        "accuracy": 0.3678,
+        "balanced_accuracy": 0.3463,
+        "macro_f1": 0.3286,
+        "weighted_f1": 0.3573,
+        "macro_auroc": 0.7125,
+        "macro_auprc": 0.3515,
+        "log_loss": 1.7093,
+        "ece": 0.2681,
+        "brier_score": 0.8181,
+        "aurc": 0.5359
+      },
+      "cal": {
+        "accuracy": 0.3678,
+        "balanced_accuracy": 0.3463,
+        "macro_f1": 0.3286,
+        "weighted_f1": 0.3573,
+        "macro_auroc": 0.7139,
+        "macro_auprc": 0.3525,
+        "log_loss": 1.4517,
+        "ece": 0.0721,
+        "brier_score": 0.7188,
+        "aurc": 0.5291
+      }
+    }
+  ],
+  "fold_mean_sd_cal": {
+    "accuracy": {
+      "mean": 0.3815,
+      "sd": 0.0766
+    },
+    "balanced_accuracy": {
+      "mean": 0.3508,
+      "sd": 0.0562
+    },
+    "macro_f1": {
+      "mean": 0.3203,
+      "sd": 0.0571
+    },
+    "macro_auroc": {
+      "mean": 0.7017,
+      "sd": 0.0514
+    },
+    "log_loss": {
+      "mean": 1.5245,
+      "sd": 0.1544
+    },
+    "ece": {
+      "mean": 0.093,
+      "sd": 0.0182
+    },
+    "aurc": {
+      "mean": 0.5365,
+      "sd": 0.1003
+    }
+  },
+  "oof_image_metrics_raw": {
+    "accuracy": 0.3813,
+    "balanced_accuracy": 0.3402,
+    "macro_f1": 0.324,
+    "weighted_f1": 0.382,
+    "macro_auroc": 0.6835,
+    "macro_auprc": 0.314,
+    "log_loss": 1.7918,
+    "ece": 0.2433,
+    "brier_score": 0.8215,
+    "aurc": 0.5347,
+    "per_class": [
+      {
+        "class": "Atopic Dermatitis",
+        "short": "AD",
+        "precision": 0.0769,
+        "recall_sensitivity": 0.1714,
+        "specificity": 0.9122,
+        "f1": 0.1062,
+        "auroc": 0.658,
+        "support": 70
+      },
+      {
+        "class": "Contact Dermatitis",
+        "short": "CD",
+        "precision": 0.3693,
+        "recall_sensitivity": 0.3229,
+        "specificity": 0.7867,
+        "f1": 0.3445,
+        "auroc": 0.608,
+        "support": 477
+      },
+      {
+        "class": "Eczema",
+        "short": "EC",
+        "precision": 0.4013,
+        "recall_sensitivity": 0.2704,
+        "specificity": 0.8489,
+        "f1": 0.3231,
+        "auroc": 0.604,
+        "support": 466
+      },
+      {
+        "class": "Scabies",
+        "short": "SC",
+        "precision": 0.581,
+        "recall_sensitivity": 0.6793,
+        "specificity": 0.8771,
+        "f1": 0.6263,
+        "auroc": 0.8714,
+        "support": 343
+      },
+      {
+        "class": "Seborrheic Dermatitis",
+        "short": "SD",
+        "precision": 0.1562,
+        "recall_sensitivity": 0.1899,
+        "specificity": 0.9503,
+        "f1": 0.1714,
+        "auroc": 0.6298,
+        "support": 79
+      },
+      {
+        "class": "Tinea Corporis",
+        "short": "TC",
+        "precision": 0.3436,
+        "recall_sensitivity": 0.4073,
+        "specificity": 0.8509,
+        "f1": 0.3727,
+        "auroc": 0.7298,
+        "support": 275
+      }
+    ],
+    "confusion_matrix": [
+      [
+        12,
+        12,
+        8,
+        17,
+        3,
+        18
+      ],
+      [
+        45,
+        154,
+        127,
+        66,
+        16,
+        69
+      ],
+      [
+        31,
+        166,
+        126,
+        71,
+        14,
+        58
+      ],
+      [
+        22,
+        32,
+        17,
+        233,
+        8,
+        31
+      ],
+      [
+        15,
+        6,
+        5,
+        0,
+        15,
+        38
+      ],
+      [
+        31,
+        47,
+        31,
+        14,
+        40,
+        112
+      ]
+    ]
+  },
+  "oof_image_metrics_cal": {
+    "accuracy": 0.3813,
+    "balanced_accuracy": 0.3402,
+    "macro_f1": 0.324,
+    "weighted_f1": 0.382,
+    "macro_auroc": 0.6789,
+    "macro_auprc": 0.314,
+    "log_loss": 1.5263,
+    "ece": 0.0406,
+    "brier_score": 0.7383,
+    "aurc": 0.5395,
+    "per_class": [
+      {
+        "class": "Atopic Dermatitis",
+        "short": "AD",
+        "precision": 0.0769,
+        "recall_sensitivity": 0.1714,
+        "specificity": 0.9122,
+        "f1": 0.1062,
+        "auroc": 0.6594,
+        "support": 70
+      },
+      {
+        "class": "Contact Dermatitis",
+        "short": "CD",
+        "precision": 0.3693,
+        "recall_sensitivity": 0.3229,
+        "specificity": 0.7867,
+        "f1": 0.3445,
+        "auroc": 0.601,
+        "support": 477
+      },
+      {
+        "class": "Eczema",
+        "short": "EC",
+        "precision": 0.4013,
+        "recall_sensitivity": 0.2704,
+        "specificity": 0.8489,
+        "f1": 0.3231,
+        "auroc": 0.6146,
+        "support": 466
+      },
+      {
+        "class": "Scabies",
+        "short": "SC",
+        "precision": 0.581,
+        "recall_sensitivity": 0.6793,
+        "specificity": 0.8771,
+        "f1": 0.6263,
+        "auroc": 0.873,
+        "support": 343
+      },
+      {
+        "class": "Seborrheic Dermatitis",
+        "short": "SD",
+        "precision": 0.1562,
+        "recall_sensitivity": 0.1899,
+        "specificity": 0.9503,
+        "f1": 0.1714,
+        "auroc": 0.6054,
+        "support": 79
+      },
+      {
+        "class": "Tinea Corporis",
+        "short": "TC",
+        "precision": 0.3436,
+        "recall_sensitivity": 0.4073,
+        "specificity": 0.8509,
+        "f1": 0.3727,
+        "auroc": 0.72,
+        "support": 275
+      }
+    ],
+    "confusion_matrix": [
+      [
+        12,
+        12,
+        8,
+        17,
+        3,
+        18
+      ],
+      [
+        45,
+        154,
+        127,
+        66,
+        16,
+        69
+      ],
+      [
+        31,
+        166,
+        126,
+        71,
+        14,
+        58
+      ],
+      [
+        22,
+        32,
+        17,
+        233,
+        8,
+        31
+      ],
+      [
+        15,
+        6,
+        5,
+        0,
+        15,
+        38
+      ],
+      [
+        31,
+        47,
+        31,
+        14,
+        40,
+        112
+      ]
+    ]
+  },
+  "oof_patient_metrics_cal": {
+    "accuracy": 0.4062,
+    "balanced_accuracy": 0.3721,
+    "macro_f1": 0.3546,
+    "weighted_f1": 0.4111,
+    "macro_auroc": 0.7116,
+    "macro_auprc": 0.3574,
+    "log_loss": 1.4687,
+    "ece": 0.0235,
+    "brier_score": 0.7151,
+    "aurc": 0.5009,
+    "per_class": [
+      {
+        "class": "Atopic Dermatitis",
+        "short": "AD",
+        "precision": 0.0811,
+        "recall_sensitivity": 0.2,
+        "specificity": 0.9152,
+        "f1": 0.1154,
+        "auroc": 0.6712,
+        "support": 15
+      },
+      {
+        "class": "Contact Dermatitis",
+        "short": "CD",
+        "precision": 0.3545,
+        "recall_sensitivity": 0.3545,
+        "specificity": 0.768,
+        "f1": 0.3545,
+        "auroc": 0.626,
+        "support": 110
+      },
+      {
+        "class": "Eczema",
+        "short": "EC",
+        "precision": 0.4384,
+        "recall_sensitivity": 0.2783,
+        "specificity": 0.8638,
+        "f1": 0.3404,
+        "auroc": 0.6577,
+        "support": 115
+      },
+      {
+        "class": "Scabies",
+        "short": "SC",
+        "precision": 0.6292,
+        "recall_sensitivity": 0.6222,
+        "specificity": 0.8988,
+        "f1": 0.6257,
+        "auroc": 0.8608,
+        "support": 90
+      },
+      {
+        "class": "Seborrheic Dermatitis",
+        "short": "SD",
+        "precision": 0.2174,
+        "recall_sensitivity": 0.2778,
+        "specificity": 0.9548,
+        "f1": 0.2439,
+        "auroc": 0.6953,
+        "support": 18
+      },
+      {
+        "class": "Tinea Corporis",
+        "short": "TC",
+        "precision": 0.4048,
+        "recall_sensitivity": 0.5,
+        "specificity": 0.8563,
+        "f1": 0.4474,
+        "auroc": 0.7586,
+        "support": 68
+      }
+    ],
+    "confusion_matrix": [
+      [
+        3,
+        2,
+        1,
+        4,
+        2,
+        3
+      ],
+      [
+        9,
+        39,
+        26,
+        17,
+        5,
+        14
+      ],
+      [
+        9,
+        47,
+        32,
+        10,
+        3,
+        14
+      ],
+      [
+        7,
+        7,
+        6,
+        56,
+        2,
+        12
+      ],
+      [
+        2,
+        2,
+        2,
+        0,
+        5,
+        7
+      ],
+      [
+        7,
+        13,
+        6,
+        2,
+        6,
+        34
+      ]
+    ]
+  },
+  "patient_cluster_bootstrap": {
+    "n_valid_boot": 2000,
+    "metrics_ci": {
+      "accuracy": {
+        "boot_mean": 0.3826,
+        "ci_low": 0.3375,
+        "ci_high": 0.4285
+      },
+      "balanced_accuracy": {
+        "boot_mean": 0.3432,
+        "ci_low": 0.2962,
+        "ci_high": 0.3933
+      },
+      "macro_f1": {
+        "boot_mean": 0.324,
+        "ci_low": 0.2812,
+        "ci_high": 0.3686
+      },
+      "macro_auroc": {
+        "boot_mean": 0.6829,
+        "ci_low": 0.6338,
+        "ci_high": 0.7311
+      },
+      "ece": {
+        "boot_mean": 0.0545,
+        "ci_low": 0.0302,
+        "ci_high": 0.0861
+      },
+      "log_loss": {
+        "boot_mean": 1.5237,
+        "ci_low": 1.4327,
+        "ci_high": 1.6192
+      }
+    }
+  }
+}

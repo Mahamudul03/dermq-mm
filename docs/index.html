@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TurboQ-Link | Leakage-Aware 3-Bit Multimodal Dermatology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">TQ3</span>
+        <span>TurboQ-Link</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#cohort">Cohort Audit</a>
+        <a href="#pipeline">Polar + QJL</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#classes">Class &amp; Error Profile</a>
+        <a href="#reproduce">Paper &amp; Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Patient-Wise Clinical Evaluation &middot; SkinDisNet (n = 416 Patients)</div>
+          <h1>Stabilizing 3-Bit Mobile Vision Backbones Without Data Leakage</h1>
+          <p class="lead">
+            An honest empirical benchmark evaluating Hadamard-Polar geometric preconditioning,
+            1-bit MMSE-damped QJL residual correction, and compact clinical metadata anchoring
+            for resource-constrained smartphone dermatology (WHO WHA78.15).
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#benchmarks">Explore Verified Results</a>
+            <a class="btn btn-secondary" href="https://github.com/Mahamudul03/turboq-link" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+          <p class="privacy-note">
+            Integrity Guarantee: Every metric below is computed directly from nested 5-fold patient-grouped
+            cross-validation on 1,710 unaugmented captures (0.0% patient overlap; zero offline-augmented leakage).
+          </p>
+        </div>
+        <aside class="hero-metrics" aria-label="Key Observed Findings">
+          <div class="metric-card">
+            <span class="metric-kicker">Cohort Integrity</span>
+            <strong class="metric-val" id="kpi-patients">416 / 1,710</strong>
+            <span class="metric-sub">Patients / Captures &middot; 0% fold overlap</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-kicker">3-Bit Retention</span>
+            <strong class="metric-val" id="kpi-turboq-auc">&mdash;</strong>
+            <span class="metric-sub" id="kpi-turboq-sub">TurboQ-Link Macro-AUROC vs FP32</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-kicker">Verified .tq3 Storage</span>
+            <strong class="metric-val" id="kpi-packed-mb">&mdash;</strong>
+            <span class="metric-sub" id="kpi-compress">Bit-exact binary compression ratio</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-kicker">Naive Random-Split Trap</span>
+            <strong class="metric-val text-warn" id="kpi-leaky-pct">80.5%</strong>
+            <span class="metric-sub" id="kpi-leaky-sub">335/416 patients leak under image-random splits</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="cohort" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">01 / Cohort Audit &amp; Statistical EDA</span>
+          <h2>Patient-Level Signal, Severe Imbalance, and the Leakage Trap</h2>
+          <p>
+            Inferential tests strictly at the independent patient level (n = 416) prove genuine
+            pre-imaging clinical signal in age and lesion anatomy, while exposing why image-level
+            or offline-augmented splitting invalidates generalization.
+          </p>
+        </div>
+
+        <div class="split-toggle-bar">
+          <div class="toggle-group" role="tablist" aria-label="Split Auditing View">
+            <button class="toggle-btn active" data-split="patient" type="button">Nested Patient-Grouped 5-Fold (Clean)</button>
+            <button class="toggle-btn" data-split="random" type="button">Random Image Split (Leaky Trap)</button>
+          </div>
+          <div class="split-callout" id="split-callout">
+            <strong>0 / 416 patients overlap</strong> &middot; Minimum 3 patients per class in every test fold &middot; Metadata fitted strictly per training fold.
+          </div>
+        </div>
+
+        <div class="eda-grid">
+          <div class="panel">
+            <h3>Diagnostic Class Profile (n = 416 Patients, 1,710 Captures)</h3>
+            <div class="table-wrap">
+              <table class="data-table" id="cohort-table">
+                <thead>
+                  <tr>
+                    <th>Diagnosis</th>
+                    <th>Patients (%)</th>
+                    <th>Captures (%)</th>
+                    <th>Age Med [IQR]</th>
+                    <th>Female (%)</th>
+                    <th>Primary Site</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Patient-Level Clinical Associations</h3>
+            <ul class="stat-list" id="inference-list"></ul>
+            <div class="figure-preview">
+              <img src="assets/figures/fig1_cohort_eda_and_leakage.png" alt="SkinDisNet Cohort EDA and Split Isolation Audit" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">02 / Method Architecture</span>
+          <h2>Hadamard-Polar Conditioning &amp; Damped 1-Bit QJL Correction</h2>
+          <p>
+            Select a stage below to watch how orthogonal Walsh-Hadamard mixing, pairwise polar coordinate
+            encoding, and MMSE-damped 1-bit Johnson&ndash;Lindenstrauss residuals reshape heavy-tailed neural
+            weights inside a strict 3.00-bit payload budget.
+          </p>
+        </div>
+
+        <div class="stage-controls" id="pipeline-steps">
+          <button class="stage-btn active" data-stage="0" type="button">1. Raw Heavy-Tailed Weights</button>
+          <button class="stage-btn" data-stage="1" type="button">2. Hadamard Rotation (R<sup>T</sup>R = I)</button>
+          <button class="stage-btn" data-stage="2" type="button">3. Pairwise Polar (r<sub>k</sub>, &theta;<sub>k</sub>)</button>
+          <button class="stage-btn" data-stage="3" type="button">4. 1-Bit QJL (&lambda;* Shrinkage)</button>
+        </div>
+
+        <div class="pipeline-grid">
+          <div class="panel canvas-panel">
+            <canvas id="polar-canvas" width="560" height="340" aria-label="Interactive Polar and QJL vector quantization animation"></canvas>
+            <div class="canvas-caption" id="stage-caption"></div>
+          </div>
+          <div class="panel">
+            <h3>Mathematical Formulation &amp; Real Bit-Budget</h3>
+            <div class="math-specs" id="stage-specs"></div>
+            <div class="budget-meter">
+              <div class="budget-row">
+                <span>Radius (r<sub>k</sub>): 2 bits / pair &rarr; <strong>1.00 bpw</strong></span>
+                <span class="bar-seg seg-r" style="width: 33.3%"></span>
+              </div>
+              <div class="budget-row">
+                <span>Angle (&theta;<sub>k</sub>): 3 bits / pair &rarr; <strong>1.50 bpw</strong></span>
+                <span class="bar-seg seg-th" style="width: 50%"></span>
+              </div>
+              <div class="budget-row">
+                <span>1-Bit QJL (m = B/2): <strong>0.50 bpw</strong></span>
+                <span class="bar-seg seg-qjl" style="width: 16.7%"></span>
+              </div>
+              <div class="budget-total">Strict Quantized Payload: <code>3.00 bits / weight</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">03 / Empirical Benchmark &amp; Ablations</span>
+          <h2>5-Fold Patient-Wise Performance, Compression, and Paired CIs</h2>
+          <p>
+            Every model trains end-to-end with temperature scaling fitted strictly on inner validation folds
+            and patient-cluster bootstrap confidence intervals (2,000 resamples).
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" id="backbone-filters">
+            <button class="pill active" data-filter="all" type="button">All Models</button>
+            <button class="pill" data-filter="efficientnet_b0" type="button">EfficientNet-B0</button>
+            <button class="pill" data-filter="mobilenetv3_large_100" type="button">MobileNetV3-Large</button>
+            <button class="pill" data-filter="heavy" type="button">ResNet-50 Ceiling</button>
+          </div>
+          <div class="filter-pills" id="unit-toggle">
+            <button class="pill active" data-unit="image" type="button">Image-Level OOF (n=1,710)</button>
+            <button class="pill" data-unit="patient" type="button">Patient-Level Mean (n=416)</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table sortable" id="benchmark-table">
+              <thead>
+                <tr>
+                  <th>Model / Configuration</th>
+                  <th>Precision</th>
+                  <th>Meta</th>
+                  <th class="num">Macro-AUROC</th>
+                  <th class="num">Macro-F1</th>
+                  <th class="num">Bal. Acc</th>
+                  <th class="num">ECE &darr;</th>
+                  <th class="num">Artifact (MB)</th>
+                  <th class="num">CPU (ms)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col-figs">
+          <div class="panel">
+            <h3>Precision Scaling &amp; Bootstrap Contrasts</h3>
+            <img src="assets/figures/fig2_precision_scaling_and_ablation.png" alt="Precision Scaling Trajectory and Paired Contrasts" loading="lazy" />
+          </div>
+          <div class="panel">
+            <h3>Deployed Artifact Size vs. Calibration Reliability</h3>
+            <img src="assets/figures/fig3_efficiency_pareto_and_calibration.png" alt="Packed Disk Size vs AUROC and Calibration ECE" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="panel mt-gap">
+          <h3>Paired Patient-Cluster Bootstrap Hypothesis Tests (2,000 Resamples)</h3>
+          <div class="table-wrap">
+            <table class="data-table" id="contrast-table">
+              <thead>
+                <tr>
+                  <th>Controlled Scientific Contrast</th>
+                  <th class="num">&Delta; Macro-AUROC [95% CI]</th>
+                  <th class="num">p-value</th>
+                  <th class="num">&Delta; Macro-F1 [95% CI]</th>
+                  <th class="num">&Delta; ECE [95% CI]</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="classes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">04 / Per-Class Clinical Profile &amp; Interpretability</span>
+          <h2>Class-Wise Sensitivity, Confusion Structure, and Saliency</h2>
+          <p>
+            Inspect per-diagnosis metrics across minority inflammatory dermatoses (AD: 15 patients, SD: 18 patients)
+            and visually compare Grad-CAM lesion localization across FP32, Naive 3-bit, and TurboQ-Link 3-bit.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <label for="model-select" class="select-label">Inspect Model Class Profile:</label>
+          <select id="model-select" class="select-input"></select>
+        </div>
+
+        <div class="eda-grid">
+          <div class="panel">
+            <h3>Per-Diagnosis Metrics (OOF Captures)</h3>
+            <div class="table-wrap">
+              <table class="data-table" id="class-metrics-table">
+                <thead>
+                  <tr>
+                    <th>Class</th>
+                    <th class="num">Support</th>
+                    <th class="num">AUROC</th>
+                    <th class="num">F1</th>
+                    <th class="num">Sensitivity</th>
+                    <th class="num">Specificity</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>6&times;6 Normalized Confusion Matrix</h3>
+            <div id="cm-heatmap" class="cm-grid" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="two-col-figs mt-gap">
+          <div class="panel">
+            <h3>ROC, Confusion Matrix &amp; Risk-Coverage Curve</h3>
+            <img src="assets/figures/fig4_roc_confusion_and_risk_coverage.png" alt="Per-Class ROC Curves and Selective Prediction Risk-Coverage" loading="lazy" />
+          </div>
+          <div class="panel">
+            <h3>Fold-0 Clinical Grad-CAM Attribution</h3>
+            <img src="assets/figures/fig5_gradcam_qualitative.png" alt="Grad-CAM Clinical Lesion Localization Comparison" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reproduce" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">05 / Reproducibility &amp; Publication Target</span>
+          <h2>Manuscript, Code, and Data Governance</h2>
+        </div>
+        <div class="repo-grid">
+          <div class="panel">
+            <h3>Reproduce Exact Benchmark Locally</h3>
+            <pre><code>git clone https://github.com/Mahamudul03/turboq-link.git
+cd turboq-link
+pip install -e .
+python scripts/run_audit_eda.py "PATH_TO_SKINDISNET_2"
+python scripts/run_experiments.py
+python scripts/generate_figures.py</code></pre>
+            <p class="small-note">
+              Raw clinical patient photographs are never redistributed in this repository in compliance with
+              ethical patient-privacy governance and CC BY-NC 4.0 dataset licensing (Mendeley DOI:
+              <code>10.17632/yj3md44hxg.2</code>).
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Target Journal &amp; Attribution</h3>
+            <p>
+              <strong>Target Venue:</strong> <em>Computers in Biology and Medicine</em> (Elsevier, Q1, Subscription track &mdash; $0 APC).
+            </p>
+            <p>
+              <strong>Author:</strong> Mahamudul Hasan &middot; Department of Statistics, Begum Rokeya University, Rangpur 5404, Bangladesh.
+            </p>
+            <p>
+              <strong>Supervision Context:</strong> B.Sc. Thesis Extension (Dr. Md. Bipul Hossen, BRUR).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>TurboQ-Link &middot; Reproducible Patient-Wise Evaluation &middot; Zero-Leakage Protocol</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

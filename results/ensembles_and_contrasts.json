@@ -1,0 +1,1270 @@
+{
+  "ensembles": [
+    {
+      "id": "ens2_fp32_vis",
+      "label": "FP32 2-CNN Vision Ensemble (EffNet-B0 + MobileNetV3)",
+      "oof_image_metrics_cal": {
+        "accuracy": 0.4427,
+        "balanced_accuracy": 0.3521,
+        "macro_f1": 0.348,
+        "weighted_f1": 0.4371,
+        "macro_auroc": 0.7346,
+        "macro_auprc": 0.3648,
+        "log_loss": 1.3594,
+        "ece": 0.0304,
+        "brier_score": 0.6708,
+        "aurc": 0.4119,
+        "per_class": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "precision": 0.0462,
+            "recall_sensitivity": 0.0429,
+            "specificity": 0.9622,
+            "f1": 0.0444,
+            "auroc": 0.6321,
+            "support": 70
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "precision": 0.4012,
+            "recall_sensitivity": 0.434,
+            "specificity": 0.7494,
+            "f1": 0.4169,
+            "auroc": 0.6839,
+            "support": 477
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "precision": 0.4045,
+            "recall_sensitivity": 0.3498,
+            "specificity": 0.8071,
+            "f1": 0.3751,
+            "auroc": 0.6888,
+            "support": 466
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "precision": 0.6963,
+            "recall_sensitivity": 0.7755,
+            "specificity": 0.9151,
+            "f1": 0.7338,
+            "auroc": 0.9169,
+            "support": 343
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "precision": 0.125,
+            "recall_sensitivity": 0.1139,
+            "specificity": 0.9614,
+            "f1": 0.1192,
+            "auroc": 0.7126,
+            "support": 79
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "precision": 0.4007,
+            "recall_sensitivity": 0.3964,
+            "specificity": 0.8864,
+            "f1": 0.3985,
+            "auroc": 0.7731,
+            "support": 275
+          }
+        ],
+        "confusion_matrix": [
+          [
+            3,
+            14,
+            13,
+            16,
+            9,
+            15
+          ],
+          [
+            19,
+            207,
+            147,
+            40,
+            11,
+            53
+          ],
+          [
+            7,
+            200,
+            163,
+            33,
+            15,
+            48
+          ],
+          [
+            9,
+            26,
+            26,
+            266,
+            2,
+            14
+          ],
+          [
+            11,
+            14,
+            11,
+            1,
+            9,
+            33
+          ],
+          [
+            16,
+            55,
+            43,
+            26,
+            26,
+            109
+          ]
+        ]
+      },
+      "oof_patient_metrics_cal": {
+        "accuracy": 0.4712,
+        "balanced_accuracy": 0.3705,
+        "macro_f1": 0.3663,
+        "weighted_f1": 0.4671,
+        "macro_auroc": 0.7608,
+        "macro_auprc": 0.3891,
+        "log_loss": 1.3252,
+        "ece": 0.057,
+        "brier_score": 0.6536,
+        "aurc": 0.3876,
+        "per_class": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "precision": 0.0,
+            "recall_sensitivity": 0.0,
+            "specificity": 0.9601,
+            "f1": 0.0,
+            "auroc": 0.6454,
+            "support": 15
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "precision": 0.4219,
+            "recall_sensitivity": 0.4909,
+            "specificity": 0.7582,
+            "f1": 0.4538,
+            "auroc": 0.7197,
+            "support": 110
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "precision": 0.4483,
+            "recall_sensitivity": 0.3391,
+            "specificity": 0.8405,
+            "f1": 0.3861,
+            "auroc": 0.6964,
+            "support": 115
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "precision": 0.701,
+            "recall_sensitivity": 0.7556,
+            "specificity": 0.911,
+            "f1": 0.7273,
+            "auroc": 0.9063,
+            "support": 90
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "precision": 0.1667,
+            "recall_sensitivity": 0.1667,
+            "specificity": 0.9623,
+            "f1": 0.1667,
+            "auroc": 0.7905,
+            "support": 18
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "precision": 0.4571,
+            "recall_sensitivity": 0.4706,
+            "specificity": 0.8908,
+            "f1": 0.4638,
+            "auroc": 0.8066,
+            "support": 68
+          }
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            3,
+            2,
+            3,
+            3,
+            4
+          ],
+          [
+            3,
+            54,
+            27,
+            12,
+            3,
+            11
+          ],
+          [
+            2,
+            52,
+            39,
+            8,
+            2,
+            12
+          ],
+          [
+            6,
+            5,
+            6,
+            68,
+            1,
+            4
+          ],
+          [
+            1,
+            4,
+            3,
+            0,
+            3,
+            7
+          ],
+          [
+            4,
+            10,
+            10,
+            6,
+            6,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ens3_fp32_mm_rn",
+      "label": "FP32 3-CNN Multimodal Ensemble (EffNet-B0 + ResNet-50 + MobileNetV3)",
+      "oof_image_metrics_cal": {
+        "accuracy": 0.4883,
+        "balanced_accuracy": 0.4068,
+        "macro_f1": 0.4032,
+        "weighted_f1": 0.4805,
+        "macro_auroc": 0.7629,
+        "macro_auprc": 0.4041,
+        "log_loss": 1.287,
+        "ece": 0.0316,
+        "brier_score": 0.637,
+        "aurc": 0.3587,
+        "per_class": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "precision": 0.1607,
+            "recall_sensitivity": 0.1286,
+            "specificity": 0.9713,
+            "f1": 0.1429,
+            "auroc": 0.7165,
+            "support": 70
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "precision": 0.4172,
+            "recall_sensitivity": 0.4067,
+            "specificity": 0.7802,
+            "f1": 0.4119,
+            "auroc": 0.6827,
+            "support": 477
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "precision": 0.4776,
+            "recall_sensitivity": 0.4356,
+            "specificity": 0.8215,
+            "f1": 0.4557,
+            "auroc": 0.7349,
+            "support": 466
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "precision": 0.7069,
+            "recall_sensitivity": 0.8017,
+            "specificity": 0.9166,
+            "f1": 0.7514,
+            "auroc": 0.9388,
+            "support": 343
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "precision": 0.2264,
+            "recall_sensitivity": 0.1519,
+            "specificity": 0.9749,
+            "f1": 0.1818,
+            "auroc": 0.7074,
+            "support": 79
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "precision": 0.441,
+            "recall_sensitivity": 0.5164,
+            "specificity": 0.8746,
+            "f1": 0.4757,
+            "auroc": 0.7969,
+            "support": 275
+          }
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            15,
+            11,
+            15,
+            5,
+            15
+          ],
+          [
+            12,
+            194,
+            152,
+            52,
+            6,
+            61
+          ],
+          [
+            7,
+            153,
+            203,
+            35,
+            9,
+            59
+          ],
+          [
+            11,
+            25,
+            19,
+            275,
+            1,
+            12
+          ],
+          [
+            9,
+            15,
+            9,
+            1,
+            12,
+            33
+          ],
+          [
+            8,
+            63,
+            31,
+            11,
+            20,
+            142
+          ]
+        ]
+      },
+      "oof_patient_metrics_cal": {
+        "accuracy": 0.5048,
+        "balanced_accuracy": 0.4318,
+        "macro_f1": 0.431,
+        "weighted_f1": 0.5027,
+        "macro_auroc": 0.7877,
+        "macro_auprc": 0.442,
+        "log_loss": 1.2582,
+        "ece": 0.0828,
+        "brier_score": 0.6218,
+        "aurc": 0.323,
+        "per_class": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "precision": 0.1667,
+            "recall_sensitivity": 0.2,
+            "specificity": 0.9626,
+            "f1": 0.1818,
+            "auroc": 0.7076,
+            "support": 15
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "precision": 0.4118,
+            "recall_sensitivity": 0.4455,
+            "specificity": 0.7712,
+            "f1": 0.4279,
+            "auroc": 0.719,
+            "support": 110
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "precision": 0.5102,
+            "recall_sensitivity": 0.4348,
+            "specificity": 0.8405,
+            "f1": 0.4695,
+            "auroc": 0.7448,
+            "support": 115
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "precision": 0.6907,
+            "recall_sensitivity": 0.7444,
+            "specificity": 0.908,
+            "f1": 0.7166,
+            "auroc": 0.9218,
+            "support": 90
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "precision": 0.3077,
+            "recall_sensitivity": 0.2222,
+            "specificity": 0.9774,
+            "f1": 0.2581,
+            "auroc": 0.811,
+            "support": 18
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "precision": 0.5211,
+            "recall_sensitivity": 0.5441,
+            "specificity": 0.9023,
+            "f1": 0.5324,
+            "auroc": 0.8222,
+            "support": 68
+          }
+        ],
+        "confusion_matrix": [
+          [
+            3,
+            3,
+            1,
+            4,
+            2,
+            2
+          ],
+          [
+            4,
+            49,
+            35,
+            12,
+            1,
+            9
+          ],
+          [
+            3,
+            38,
+            50,
+            11,
+            2,
+            11
+          ],
+          [
+            6,
+            7,
+            3,
+            67,
+            0,
+            7
+          ],
+          [
+            2,
+            5,
+            2,
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            17,
+            7,
+            3,
+            4,
+            37
+          ]
+        ]
+      }
+    }
+  ],
+  "paired_contrasts": {
+    "effnet_b0_polar3_vis_vs_effnet_b0_naive3_vis": {
+      "description": "Polar Effect at 3-Bit Vision-Only (Polar - Naive Vis)",
+      "model_a": "effnet_b0_naive3_vis",
+      "model_b": "effnet_b0_polar3_vis",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.286,
+          "ci_low": 0.2539,
+          "ci_high": 0.3183
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.2325,
+          "ci_low": 0.2072,
+          "ci_high": 0.2575
+        },
+        "macro_f1": {
+          "boot_mean": 0.2247,
+          "ci_low": 0.1999,
+          "ci_high": 0.2494
+        },
+        "macro_auroc": {
+          "boot_mean": 0.5956,
+          "ci_low": 0.5681,
+          "ci_high": 0.6229
+        },
+        "ece": {
+          "boot_mean": 0.0493,
+          "ci_low": 0.0272,
+          "ci_high": 0.0736
+        },
+        "log_loss": {
+          "boot_mean": 1.6718,
+          "ci_low": 1.6278,
+          "ci_high": 1.717
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0308,
+          "ci_low": -0.0013,
+          "ci_high": 0.0638,
+          "p_value": 0.064
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.0171,
+          "ci_low": -0.0105,
+          "ci_high": 0.0447,
+          "p_value": 0.22
+        },
+        "macro_f1": {
+          "delta_mean": 0.0149,
+          "ci_low": -0.0105,
+          "ci_high": 0.0407,
+          "p_value": 0.266
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0015,
+          "ci_low": -0.0257,
+          "ci_high": 0.029,
+          "p_value": 0.928
+        },
+        "ece": {
+          "delta_mean": -0.0091,
+          "ci_low": -0.0351,
+          "ci_high": 0.0169,
+          "p_value": 0.47
+        },
+        "log_loss": {
+          "delta_mean": -0.0367,
+          "ci_low": -0.0748,
+          "ci_high": 0.0007,
+          "p_value": 0.057
+        }
+      }
+    },
+    "effnet_b0_turboq3_vis_vs_effnet_b0_polar3_vis": {
+      "description": "Damped QJL Effect at 3-Bit Vision-Only (Polar+QJL - Polar)",
+      "model_a": "effnet_b0_polar3_vis",
+      "model_b": "effnet_b0_turboq3_vis",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.3168,
+          "ci_low": 0.2841,
+          "ci_high": 0.3501
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.2496,
+          "ci_low": 0.2269,
+          "ci_high": 0.2728
+        },
+        "macro_f1": {
+          "boot_mean": 0.2395,
+          "ci_low": 0.2167,
+          "ci_high": 0.2628
+        },
+        "macro_auroc": {
+          "boot_mean": 0.5971,
+          "ci_low": 0.5665,
+          "ci_high": 0.6267
+        },
+        "ece": {
+          "boot_mean": 0.0402,
+          "ci_low": 0.021,
+          "ci_high": 0.065
+        },
+        "log_loss": {
+          "boot_mean": 1.6351,
+          "ci_low": 1.5825,
+          "ci_high": 1.6885
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": -0.0209,
+          "ci_low": -0.052,
+          "ci_high": 0.0089,
+          "p_value": 0.187
+        },
+        "balanced_accuracy": {
+          "delta_mean": -0.0175,
+          "ci_low": -0.0444,
+          "ci_high": 0.0096,
+          "p_value": 0.203
+        },
+        "macro_f1": {
+          "delta_mean": -0.0109,
+          "ci_low": -0.0363,
+          "ci_high": 0.0143,
+          "p_value": 0.382
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0082,
+          "ci_low": -0.0166,
+          "ci_high": 0.0338,
+          "p_value": 0.525
+        },
+        "ece": {
+          "delta_mean": 0.003,
+          "ci_low": -0.023,
+          "ci_high": 0.0268,
+          "p_value": 0.8
+        },
+        "log_loss": {
+          "delta_mean": -0.0029,
+          "ci_low": -0.038,
+          "ci_high": 0.0324,
+          "p_value": 0.862
+        }
+      }
+    },
+    "effnet_b0_naive3_mm_vs_effnet_b0_naive3_vis": {
+      "description": "Metadata Rescue at Naive 3-Bit (Naive MM - Naive Vis)",
+      "model_a": "effnet_b0_naive3_vis",
+      "model_b": "effnet_b0_naive3_mm",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.286,
+          "ci_low": 0.2539,
+          "ci_high": 0.3183
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.2325,
+          "ci_low": 0.2072,
+          "ci_high": 0.2575
+        },
+        "macro_f1": {
+          "boot_mean": 0.2247,
+          "ci_low": 0.1999,
+          "ci_high": 0.2494
+        },
+        "macro_auroc": {
+          "boot_mean": 0.5956,
+          "ci_low": 0.5681,
+          "ci_high": 0.6229
+        },
+        "ece": {
+          "boot_mean": 0.0493,
+          "ci_low": 0.0272,
+          "ci_high": 0.0736
+        },
+        "log_loss": {
+          "boot_mean": 1.6718,
+          "ci_low": 1.6278,
+          "ci_high": 1.717
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.1007,
+          "ci_low": 0.056,
+          "ci_high": 0.1488,
+          "p_value": 0.0
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.1135,
+          "ci_low": 0.0614,
+          "ci_high": 0.1709,
+          "p_value": 0.0
+        },
+        "macro_f1": {
+          "delta_mean": 0.104,
+          "ci_low": 0.0567,
+          "ci_high": 0.1546,
+          "p_value": 0.0
+        },
+        "macro_auroc": {
+          "delta_mean": 0.1022,
+          "ci_low": 0.0562,
+          "ci_high": 0.1483,
+          "p_value": 0.0
+        },
+        "ece": {
+          "delta_mean": 0.0116,
+          "ci_low": -0.021,
+          "ci_high": 0.0491,
+          "p_value": 0.532
+        },
+        "log_loss": {
+          "delta_mean": -0.1994,
+          "ci_low": -0.274,
+          "ci_high": -0.1244,
+          "p_value": 0.0
+        }
+      }
+    },
+    "effnet_b0_turboq3_mm_vs_effnet_b0_naive3_mm": {
+      "description": "Polar+QJL at 3-Bit Multimodal (TurboQ-Link - Naive MM)",
+      "model_a": "effnet_b0_naive3_mm",
+      "model_b": "effnet_b0_turboq3_mm",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.3866,
+          "ci_low": 0.3378,
+          "ci_high": 0.4349
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.346,
+          "ci_low": 0.2966,
+          "ci_high": 0.3993
+        },
+        "macro_f1": {
+          "boot_mean": 0.3287,
+          "ci_low": 0.2829,
+          "ci_high": 0.3744
+        },
+        "macro_auroc": {
+          "boot_mean": 0.6978,
+          "ci_low": 0.6499,
+          "ci_high": 0.7404
+        },
+        "ece": {
+          "boot_mean": 0.0609,
+          "ci_low": 0.0321,
+          "ci_high": 0.1011
+        },
+        "log_loss": {
+          "boot_mean": 1.4724,
+          "ci_low": 1.3914,
+          "ci_high": 1.5571
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0162,
+          "ci_low": -0.0115,
+          "ci_high": 0.044,
+          "p_value": 0.265
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.0088,
+          "ci_low": -0.0298,
+          "ci_high": 0.0465,
+          "p_value": 0.64
+        },
+        "macro_f1": {
+          "delta_mean": 0.0118,
+          "ci_low": -0.0189,
+          "ci_high": 0.0448,
+          "p_value": 0.474
+        },
+        "macro_auroc": {
+          "delta_mean": 0.005,
+          "ci_low": -0.0183,
+          "ci_high": 0.0285,
+          "p_value": 0.693
+        },
+        "ece": {
+          "delta_mean": -0.0028,
+          "ci_low": -0.0303,
+          "ci_high": 0.023,
+          "p_value": 0.844
+        },
+        "log_loss": {
+          "delta_mean": -0.0024,
+          "ci_low": -0.0432,
+          "ci_high": 0.0393,
+          "p_value": 0.89
+        }
+      }
+    },
+    "effnet_b0_turboq3_mm_vs_effnet_b0_naive3_vis": {
+      "description": "Full TurboQ-Link Gain vs 3-Bit Naive Vision (TurboQ-Link - Naive Vis)",
+      "model_a": "effnet_b0_naive3_vis",
+      "model_b": "effnet_b0_turboq3_mm",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.286,
+          "ci_low": 0.2539,
+          "ci_high": 0.3183
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.2325,
+          "ci_low": 0.2072,
+          "ci_high": 0.2575
+        },
+        "macro_f1": {
+          "boot_mean": 0.2247,
+          "ci_low": 0.1999,
+          "ci_high": 0.2494
+        },
+        "macro_auroc": {
+          "boot_mean": 0.5956,
+          "ci_low": 0.5681,
+          "ci_high": 0.6229
+        },
+        "ece": {
+          "boot_mean": 0.0493,
+          "ci_low": 0.0272,
+          "ci_high": 0.0736
+        },
+        "log_loss": {
+          "boot_mean": 1.6718,
+          "ci_low": 1.6278,
+          "ci_high": 1.717
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.1168,
+          "ci_low": 0.0761,
+          "ci_high": 0.1606,
+          "p_value": 0.0
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.1222,
+          "ci_low": 0.0754,
+          "ci_high": 0.1738,
+          "p_value": 0.0
+        },
+        "macro_f1": {
+          "delta_mean": 0.1158,
+          "ci_low": 0.0735,
+          "ci_high": 0.1625,
+          "p_value": 0.0
+        },
+        "macro_auroc": {
+          "delta_mean": 0.1072,
+          "ci_low": 0.0585,
+          "ci_high": 0.1571,
+          "p_value": 0.0
+        },
+        "ece": {
+          "delta_mean": 0.0088,
+          "ci_low": -0.0219,
+          "ci_high": 0.0395,
+          "p_value": 0.579
+        },
+        "log_loss": {
+          "delta_mean": -0.2018,
+          "ci_low": -0.2824,
+          "ci_high": -0.1201,
+          "p_value": 0.0
+        }
+      }
+    },
+    "effnet_b0_turboq3_mm_vs_effnet_b0_turboq3_vis": {
+      "description": "Metadata Anchoring at 3-Bit Polar+QJL (MM - Vision-Only)",
+      "model_a": "effnet_b0_turboq3_vis",
+      "model_b": "effnet_b0_turboq3_mm",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.2959,
+          "ci_low": 0.2677,
+          "ci_high": 0.3256
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.2321,
+          "ci_low": 0.2102,
+          "ci_high": 0.2547
+        },
+        "macro_f1": {
+          "boot_mean": 0.2286,
+          "ci_low": 0.2065,
+          "ci_high": 0.2503
+        },
+        "macro_auroc": {
+          "boot_mean": 0.6053,
+          "ci_low": 0.5814,
+          "ci_high": 0.6299
+        },
+        "ece": {
+          "boot_mean": 0.0432,
+          "ci_low": 0.024,
+          "ci_high": 0.0637
+        },
+        "log_loss": {
+          "boot_mean": 1.6322,
+          "ci_low": 1.5897,
+          "ci_high": 1.6745
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.1069,
+          "ci_low": 0.0629,
+          "ci_high": 0.1504,
+          "p_value": 0.0
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.1226,
+          "ci_low": 0.0744,
+          "ci_high": 0.1763,
+          "p_value": 0.001
+        },
+        "macro_f1": {
+          "delta_mean": 0.1118,
+          "ci_low": 0.0676,
+          "ci_high": 0.1578,
+          "p_value": 0.0
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0975,
+          "ci_low": 0.049,
+          "ci_high": 0.1427,
+          "p_value": 0.0
+        },
+        "ece": {
+          "delta_mean": 0.0149,
+          "ci_low": -0.0148,
+          "ci_high": 0.047,
+          "p_value": 0.349
+        },
+        "log_loss": {
+          "delta_mean": -0.1621,
+          "ci_low": -0.2409,
+          "ci_high": -0.0759,
+          "p_value": 0.0
+        }
+      }
+    },
+    "effnet_b0_fp32_mm_vs_effnet_b0_fp32_vis": {
+      "description": "Metadata Anchoring at FP32 (MM - Vision-Only)",
+      "model_a": "effnet_b0_fp32_vis",
+      "model_b": "effnet_b0_fp32_mm",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4186,
+          "ci_low": 0.3793,
+          "ci_high": 0.4593
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3388,
+          "ci_low": 0.308,
+          "ci_high": 0.3713
+        },
+        "macro_f1": {
+          "boot_mean": 0.3332,
+          "ci_low": 0.3025,
+          "ci_high": 0.3648
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7128,
+          "ci_low": 0.6807,
+          "ci_high": 0.7443
+        },
+        "ece": {
+          "boot_mean": 0.0721,
+          "ci_low": 0.04,
+          "ci_high": 0.1066
+        },
+        "log_loss": {
+          "boot_mean": 1.4443,
+          "ci_low": 1.366,
+          "ci_high": 1.5251
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0375,
+          "ci_low": 0.0011,
+          "ci_high": 0.0724,
+          "p_value": 0.045
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.0401,
+          "ci_low": -0.0019,
+          "ci_high": 0.0831,
+          "p_value": 0.063
+        },
+        "macro_f1": {
+          "delta_mean": 0.0373,
+          "ci_low": -0.0031,
+          "ci_high": 0.0775,
+          "p_value": 0.074
+        },
+        "macro_auroc": {
+          "delta_mean": 0.033,
+          "ci_low": 0.0062,
+          "ci_high": 0.0605,
+          "p_value": 0.015
+        },
+        "ece": {
+          "delta_mean": -0.0064,
+          "ci_low": -0.0369,
+          "ci_high": 0.0269,
+          "p_value": 0.701
+        },
+        "log_loss": {
+          "delta_mean": -0.0818,
+          "ci_low": -0.1388,
+          "ci_high": -0.0245,
+          "p_value": 0.006
+        }
+      }
+    },
+    "effnet_b0_turboq3_mm_vs_effnet_b0_fp32_mm": {
+      "description": "Quantization Retention vs FP32 Reference (TurboQ-Link - FP32 MM)",
+      "model_a": "effnet_b0_fp32_mm",
+      "model_b": "effnet_b0_turboq3_mm",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4561,
+          "ci_low": 0.4123,
+          "ci_high": 0.5009
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.379,
+          "ci_low": 0.3354,
+          "ci_high": 0.4238
+        },
+        "macro_f1": {
+          "boot_mean": 0.3705,
+          "ci_low": 0.3278,
+          "ci_high": 0.4144
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7458,
+          "ci_low": 0.7031,
+          "ci_high": 0.7852
+        },
+        "ece": {
+          "boot_mean": 0.0657,
+          "ci_low": 0.0362,
+          "ci_high": 0.1011
+        },
+        "log_loss": {
+          "boot_mean": 1.3625,
+          "ci_low": 1.2684,
+          "ci_high": 1.4592
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": -0.0534,
+          "ci_low": -0.1043,
+          "ci_high": -0.0012,
+          "p_value": 0.047
+        },
+        "balanced_accuracy": {
+          "delta_mean": -0.0242,
+          "ci_low": -0.0742,
+          "ci_high": 0.0299,
+          "p_value": 0.344
+        },
+        "macro_f1": {
+          "delta_mean": -0.03,
+          "ci_low": -0.0798,
+          "ci_high": 0.0218,
+          "p_value": 0.259
+        },
+        "macro_auroc": {
+          "delta_mean": -0.043,
+          "ci_low": -0.0771,
+          "ci_high": -0.0091,
+          "p_value": 0.016
+        },
+        "ece": {
+          "delta_mean": -0.0077,
+          "ci_low": -0.0463,
+          "ci_high": 0.031,
+          "p_value": 0.704
+        },
+        "log_loss": {
+          "delta_mean": 0.1075,
+          "ci_low": 0.0223,
+          "ci_high": 0.1913,
+          "p_value": 0.015
+        }
+      }
+    },
+    "mbnetv3_turboq3_mm_vs_mbnetv3_naive3_vis": {
+      "description": "MobileNetV3 Full TurboQ-Link Gain vs 3-Bit Naive Vision",
+      "model_a": "mbnetv3_naive3_vis",
+      "model_b": "mbnetv3_turboq3_mm",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.3032,
+          "ci_low": 0.2708,
+          "ci_high": 0.3361
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.2262,
+          "ci_low": 0.2033,
+          "ci_high": 0.2493
+        },
+        "macro_f1": {
+          "boot_mean": 0.2257,
+          "ci_low": 0.2035,
+          "ci_high": 0.2486
+        },
+        "macro_auroc": {
+          "boot_mean": 0.6029,
+          "ci_low": 0.5667,
+          "ci_high": 0.6371
+        },
+        "ece": {
+          "boot_mean": 0.0586,
+          "ci_low": 0.0307,
+          "ci_high": 0.0875
+        },
+        "log_loss": {
+          "boot_mean": 1.6122,
+          "ci_low": 1.5572,
+          "ci_high": 1.67
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0794,
+          "ci_low": 0.0256,
+          "ci_high": 0.1304,
+          "p_value": 0.003
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.1169,
+          "ci_low": 0.0677,
+          "ci_high": 0.1688,
+          "p_value": 0.0
+        },
+        "macro_f1": {
+          "delta_mean": 0.0983,
+          "ci_low": 0.05,
+          "ci_high": 0.1448,
+          "p_value": 0.0
+        },
+        "macro_auroc": {
+          "delta_mean": 0.08,
+          "ci_low": 0.0249,
+          "ci_high": 0.1373,
+          "p_value": 0.006
+        },
+        "ece": {
+          "delta_mean": -0.0041,
+          "ci_low": -0.0418,
+          "ci_high": 0.0361,
+          "p_value": 0.838
+        },
+        "log_loss": {
+          "delta_mean": -0.0885,
+          "ci_low": -0.1799,
+          "ci_high": 0.0092,
+          "p_value": 0.069
+        }
+      }
+    },
+    "effnet_b0_leaky_random_vs_effnet_b0_fp32_mm": {
+      "description": "Patient-Leakage Inflation Bias (Random Split - Patient Split)",
+      "model_a": "effnet_b0_fp32_mm",
+      "model_b": "effnet_b0_leaky_random",
+      "n_valid_boot": 2000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4561,
+          "ci_low": 0.4123,
+          "ci_high": 0.5009
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.379,
+          "ci_low": 0.3354,
+          "ci_high": 0.4238
+        },
+        "macro_f1": {
+          "boot_mean": 0.3705,
+          "ci_low": 0.3278,
+          "ci_high": 0.4144
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7458,
+          "ci_low": 0.7031,
+          "ci_high": 0.7852
+        },
+        "ece": {
+          "boot_mean": 0.0657,
+          "ci_low": 0.0362,
+          "ci_high": 0.1011
+        },
+        "log_loss": {
+          "boot_mean": 1.3625,
+          "ci_low": 1.2684,
+          "ci_high": 1.4592
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.3675,
+          "ci_low": 0.3237,
+          "ci_high": 0.4115,
+          "p_value": 0.0
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.4089,
+          "ci_low": 0.3461,
+          "ci_high": 0.4674,
+          "p_value": 0.0
+        },
+        "macro_f1": {
+          "delta_mean": 0.413,
+          "ci_low": 0.3528,
+          "ci_high": 0.4702,
+          "p_value": 0.0
+        },
+        "macro_auroc": {
+          "delta_mean": 0.2157,
+          "ci_low": 0.1771,
+          "ci_high": 0.2577,
+          "p_value": 0.0
+        },
+        "ece": {
+          "delta_mean": -0.0311,
+          "ci_low": -0.0691,
+          "ci_high": 0.0014,
+          "p_value": 0.065
+        },
+        "log_loss": {
+          "delta_mean": -0.8253,
+          "ci_low": -0.9215,
+          "ci_high": -0.7353,
+          "p_value": 0.0
+        }
+      }
+    }
+  }
+}

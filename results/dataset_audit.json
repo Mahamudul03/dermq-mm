@@ -4,8 +4,8 @@
     "total_patients": 416,
     "unique_md5_count": 1710,
     "exact_duplicate_files": 0,
-    "within_patient_dhash_le_4_pairs": 97,
-    "cross_patient_dhash_le_4_pairs": 233,
+    "within_patient_dhash_le_4_pairs": 101,
+    "cross_patient_dhash_le_4_pairs": 248,
     "cross_patient_dhash_examples": [
       {
         "patient_a": "P_004",
@@ -107,7 +107,90 @@
       "Tinea Corporis (TC)": 1925
     },
     "patient_imbalance_ratio": 7.67,
-    "image_imbalance_ratio": 6.81
+    "image_imbalance_ratio": 6.81,
+    "cross_patient_dhash_audit": {
+      "source": "full_local_pixel_audit",
+      "total_cross_patient_pairs": 248,
+      "same_diagnosis_pairs": 47,
+      "same_diagnosis_pct": 19.0,
+      "cross_diagnosis_pairs": 201,
+      "cross_diagnosis_pct": 81.0,
+      "hamming_exact_0_pairs": 1,
+      "pixel_rgb_mse_01_mean": 0.0364,
+      "pixel_rgb_mse_01_median": 0.02138,
+      "pixel_rgb_mse_01_min": 0.00119,
+      "pixel_rgb_mse_01_max": 0.28527,
+      "ssim_mean": 0.6578,
+      "ssim_median": 0.6792,
+      "ssim_min": 0.1855,
+      "ssim_max": 0.8657,
+      "pairs_ssim_ge_0_90": 0,
+      "pairs_ssim_ge_0_80": 21,
+      "pairs_ssim_ge_0_70": 106,
+      "pairs_ssim_lt_0_50": 24,
+      "top5_highest_ssim_pairs": [
+        {
+          "patient_a": "P_011",
+          "patient_b": "P_159",
+          "image_a": "AD (37)",
+          "image_b": "EC (75)",
+          "diag_a": "Atopic Dermatitis",
+          "diag_b": "Eczema",
+          "same_diagnosis": false,
+          "hamming": 4,
+          "rgb_mse_01": 0.00232,
+          "ssim": 0.8657
+        },
+        {
+          "patient_a": "P_159",
+          "patient_b": "P_333",
+          "image_a": "EC (75)",
+          "image_b": "SD (15)",
+          "diag_a": "Eczema",
+          "diag_b": "Seborrheic Dermatitis",
+          "same_diagnosis": false,
+          "hamming": 4,
+          "rgb_mse_01": 0.0069,
+          "ssim": 0.839
+        },
+        {
+          "patient_a": "P_159",
+          "patient_b": "P_333",
+          "image_a": "EC (75)",
+          "image_b": "SD (14)",
+          "diag_a": "Eczema",
+          "diag_b": "Seborrheic Dermatitis",
+          "same_diagnosis": false,
+          "hamming": 3,
+          "rgb_mse_01": 0.0055,
+          "ssim": 0.8387
+        },
+        {
+          "patient_a": "P_094",
+          "patient_b": "P_404",
+          "image_a": "CD (333)",
+          "image_b": "TC (213)",
+          "diag_a": "Contact Dermatitis",
+          "diag_b": "Tinea Corporis",
+          "same_diagnosis": false,
+          "hamming": 4,
+          "rgb_mse_01": 0.01017,
+          "ssim": 0.8255
+        },
+        {
+          "patient_a": "P_094",
+          "patient_b": "P_159",
+          "image_a": "CD (333)",
+          "image_b": "EC (75)",
+          "diag_a": "Contact Dermatitis",
+          "diag_b": "Eczema",
+          "same_diagnosis": false,
+          "hamming": 3,
+          "rgb_mse_01": 0.00855,
+          "ssim": 0.8239
+        }
+      ]
+    }
   },
   "patient_level_inference": {
     "age_kruskal_wallis_H": 60.762,

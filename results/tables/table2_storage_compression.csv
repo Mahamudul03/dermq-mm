@@ -1,0 +1,19 @@
+experiment_id,Model,Precision,Params (M),FP32 Baseline .pth (MB),Packed .dqm (MB),Compression Ratio (vs FP32),Payload bpw,Whole-Model bpw,CPU Pack/Unpack Max Logit Diff
+resnet50_fp32_mm,ResNet-50 FP32 Multimodal,FP32,23.667,90.5978,90.5978,1.00x,32.000,32.000,0.0000000
+effnet_b0_fp32_vis,EfficientNet-B0 FP32 Vision-Only,FP32,4.018,15.6129,15.6129,1.00x,32.000,32.000,0.0000000
+effnet_b0_fp32_mm,EfficientNet-B0 FP32 Multimodal,FP32,4.112,15.9752,15.9752,1.00x,32.000,32.000,0.0000000
+effnet_b0_fp16_mm,EfficientNet-B0 FP16 Multimodal,FP16,4.112,15.9752,8.3179,1.92x,16.000,16.970,0.0000000
+effnet_b0_int8_vis,EfficientNet-B0 INT8 QAT Vision-Only,INT8 (LSQ-QAT),4.048,15.6129,4.4588,3.50x,8.000,9.239,0.0000000
+effnet_b0_int8_mm,EfficientNet-B0 INT8 QAT Multimodal,INT8 (LSQ-QAT),4.142,15.9752,4.8182,3.32x,8.000,9.758,0.0000000
+effnet_b0_int4_vis,EfficientNet-B0 INT4 LSQ Vision-Only,INT4 (LSQ-QAT),4.048,15.6129,2.5727,6.07x,4.009,5.331,0.0000000
+effnet_b0_int4_mm,EfficientNet-B0 INT4 LSQ Multimodal,INT4 (LSQ-QAT),4.142,15.9752,2.9321,5.45x,4.009,5.938,0.0000000
+effnet_b0_int4_mm_kd,EfficientNet-B0 INT4 LSQ+KD Multimodal,INT4 (LSQ-QAT),4.142,15.9752,2.9321,5.45x,4.009,5.938,0.0000000
+effnet_b0_int4_mm_cb,EfficientNet-B0 INT4 Focal-CB Multimodal,INT4 (LSQ-QAT),4.142,15.9752,2.9321,5.45x,4.009,5.938,0.0000000
+effnet_b0_int4_mm_s101,EfficientNet-B0 INT4 Multimodal (Seed 101),INT4 (LSQ-QAT),4.142,15.9752,2.9321,5.45x,4.009,5.938,0.0000000
+effnet_b0_int4_mm_s202,EfficientNet-B0 INT4 Multimodal (Seed 202),INT4 (LSQ-QAT),4.142,15.9752,2.9321,5.45x,4.009,5.938,0.0000000
+mbnetv3_fp32_vis,MobileNetV3-Large FP32 Vision-Only,FP32,4.212,16.2679,16.2679,1.00x,32.000,32.000,0.0000000
+mbnetv3_fp32_mm,MobileNetV3-Large FP32 Multimodal,FP32,4.306,16.6303,16.6303,1.00x,32.000,32.000,0.0000000
+mbnetv3_int8_vis,MobileNetV3-Large INT8 QAT Vision-Only,INT8 (LSQ-QAT),4.231,16.2679,4.4074,3.69x,8.000,8.738,0.0000000
+mbnetv3_int8_mm,MobileNetV3-Large INT8 QAT Multimodal,INT8 (LSQ-QAT),4.325,16.6303,4.7668,3.49x,8.000,9.246,0.0000000
+mbnetv3_int4_vis,MobileNetV3-Large INT4 LSQ Vision-Only,INT4 (LSQ-QAT),4.231,16.2679,2.4185,6.73x,4.008,4.795,0.0000000
+mbnetv3_int4_mm,MobileNetV3-Large INT4 LSQ Multimodal,INT4 (LSQ-QAT),4.325,16.6303,2.7779,5.99x,4.008,5.388,0.0000000

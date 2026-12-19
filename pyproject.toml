@@ -3,12 +3,12 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "turboq-link"
+name = "dermq-mm"
 version = "1.0.0"
-description = "Leakage-aware patient-wise evaluation of 3-bit Polar + 1-bit QJL quantized mobile dermatology models with clinical metadata anchoring on SkinDisNet."
+description = "DermQ-MM: Leakage-aware patient-wise evaluation of FP32/FP16/INT8/INT4 quantized multimodal mobile dermatology models on SkinDisNet."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
 authors = [
   { name = "Mahamudul Hasan", email = "mahamudul7703p@gmail.com" },
 ]
@@ -23,7 +23,6 @@ dependencies = [
   "pillow>=10.0.0",
   "matplotlib>=3.9.0",
   "seaborn>=0.13.0",
-  "python-docx>=1.1.0",
 ]
 
 [project.optional-dependencies]

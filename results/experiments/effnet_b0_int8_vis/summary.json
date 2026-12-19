@@ -35,13 +35,13 @@
     "effective_bpw_payload": 8.0,
     "effective_bpw_whole_model": 9.239,
     "roundtrip_max_logit_diff": 0.0,
-    "execution_mode_note": "Unpacked float32 PyTorch fallback (no custom low-bit TensorRT/NPU kernel)",
-    "cpu_median_ms": 258.46,
-    "cpu_iqr_ms": 77.12,
-    "cpu_fps": 3.9,
-    "gpu_median_ms": 62.8,
-    "gpu_iqr_ms": 19.09,
-    "gpu_fps": 15.9
+    "execution_mode_note": "PyTorch unpacked float32 fallback (no custom INT4/INT8 TensorRT/NPU kernel)",
+    "cpu_median_ms": 63.76,
+    "cpu_iqr_ms": 8.5,
+    "cpu_fps": 15.7,
+    "gpu_median_ms": 29.54,
+    "gpu_iqr_ms": 8.61,
+    "gpu_fps": 33.9
   },
   "fold_results": [
     {
@@ -720,5 +720,6 @@
         "ci_high": 0.6154
       }
     ]
-  }
+  },
+  "max_fold_gpu_vs_qat_logit_diff": 0.0
 }

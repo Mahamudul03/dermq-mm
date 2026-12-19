@@ -12,9 +12,11 @@ data/
 .data_cache/
 artifacts/
 results/skindisnet_clean_cohort.csv
+results/figures/
 *.pth
 *.pt
 *.onnx
+*.dqm
 *.tq3
 *.zip
 

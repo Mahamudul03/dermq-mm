@@ -505,9 +505,116 @@
       }
     }
   ],
-  "paired_contrasts": {
+  "holm_families": {
+    "primary_confirmatory": [
+      "effnet_b0_leaky_random_vs_effnet_b0_fp32_mm",
+      "effnet_b0_int4_mm_vs_effnet_b0_int4_vis",
+      "effnet_b0_int4_mm_vs_metadata_mlp",
+      "effnet_b0_int4_mm_vs_effnet_b0_fp32_mm"
+    ],
+    "secondary_exploratory": [
+      "effnet_b0_int4_mm_vs_effnet_b0_int8_mm",
+      "effnet_b0_fp16_mm_vs_effnet_b0_fp32_mm",
+      "effnet_b0_int4_mm_kd_vs_effnet_b0_int4_mm",
+      "effnet_b0_int4_mm_cb_vs_effnet_b0_int4_mm",
+      "mbnetv3_int4_mm_vs_mbnetv3_int4_vis",
+      "mbnetv3_int4_mm_vs_metadata_mlp",
+      "effnet_b0_fp32_mm_vs_effnet_b0_fp32_vis",
+      "effnet_b0_fp32_mm_vs_metadata_mlp"
+    ]
+  },
+  "primary_confirmatory": {
+    "effnet_b0_leaky_random_vs_effnet_b0_fp32_mm": {
+      "family": "primary_confirmatory",
+      "description": "Patient-Leakage Inflation Bias (Random Split - Patient Split)",
+      "model_a": "effnet_b0_fp32_mm",
+      "model_b": "effnet_b0_leaky_random",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4503,
+          "ci_low": 0.406,
+          "ci_high": 0.4929
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3808,
+          "ci_low": 0.3371,
+          "ci_high": 0.4275
+        },
+        "macro_f1": {
+          "boot_mean": 0.3722,
+          "ci_low": 0.3288,
+          "ci_high": 0.4171
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7367,
+          "ci_low": 0.6944,
+          "ci_high": 0.7773
+        },
+        "ece": {
+          "boot_mean": 0.0714,
+          "ci_low": 0.0404,
+          "ci_high": 0.1079
+        },
+        "log_loss": {
+          "boot_mean": 1.3853,
+          "ci_low": 1.2965,
+          "ci_high": 1.4819
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.3736,
+          "ci_low": 0.33,
+          "ci_high": 0.4176,
+          "p_value": 0.0004,
+          "p_value_display": "< 0.0004"
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.4072,
+          "ci_low": 0.3442,
+          "ci_high": 0.4644,
+          "p_value": 0.0004,
+          "p_value_display": "< 0.0004"
+        },
+        "macro_f1": {
+          "delta_mean": 0.4115,
+          "ci_low": 0.3513,
+          "ci_high": 0.4675,
+          "p_value": 0.0004,
+          "p_value_display": "< 0.0004",
+          "p_value_holm": 0.0016,
+          "p_value_holm_display": "0.0016"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.2248,
+          "ci_low": 0.1854,
+          "ci_high": 0.2658,
+          "p_value": 0.0004,
+          "p_value_display": "< 0.0004",
+          "p_value_holm": 0.0016,
+          "p_value_holm_display": "0.0016"
+        },
+        "ece": {
+          "delta_mean": -0.0369,
+          "ci_low": -0.075,
+          "ci_high": -0.0034,
+          "p_value": 0.0276,
+          "p_value_display": "0.0276"
+        },
+        "log_loss": {
+          "delta_mean": -0.8486,
+          "ci_low": -0.9448,
+          "ci_high": -0.7542,
+          "p_value": 0.0004,
+          "p_value_display": "< 0.0004"
+        }
+      },
+      "patient_level": null
+    },
     "effnet_b0_int4_mm_vs_effnet_b0_int4_vis": {
-      "description": "Clinical Metadata Anchoring at INT4 (EffNet-B0 INT4 MM - Vision-Only)",
+      "family": "primary_confirmatory",
+      "description": "Clinical Metadata Gain at INT4 (EffNet-B0 INT4 MM - Vision-Only)",
       "model_a": "effnet_b0_int4_vis",
       "model_b": "effnet_b0_int4_mm",
       "n_valid_boot": 5000,
@@ -563,7 +670,9 @@
           "ci_low": 0.0652,
           "ci_high": 0.1662,
           "p_value": 0.0004,
-          "p_value_display": "< 0.0004"
+          "p_value_display": "< 0.0004",
+          "p_value_holm": 0.0016,
+          "p_value_holm_display": "0.0016"
         },
         "macro_auroc": {
           "delta_mean": 0.0692,
@@ -571,8 +680,8 @@
           "ci_high": 0.1152,
           "p_value": 0.0036,
           "p_value_display": "0.0036",
-          "p_value_holm": 0.054,
-          "p_value_holm_display": "0.0540"
+          "p_value_holm": 0.0108,
+          "p_value_holm_display": "0.0108"
         },
         "ece": {
           "delta_mean": -0.0184,
@@ -687,7 +796,9 @@
             "ci_low": 0.0883,
             "ci_high": 0.2071,
             "p_value": 0.0004,
-            "p_value_display": "< 0.0004"
+            "p_value_display": "< 0.0004",
+            "p_value_holm": 0.0012,
+            "p_value_holm_display": "0.0012"
           },
           "macro_auroc": {
             "delta_mean": 0.0692,
@@ -695,8 +806,8 @@
             "ci_high": 0.1159,
             "p_value": 0.0064,
             "p_value_display": "0.0064",
-            "p_value_holm": 0.0896,
-            "p_value_holm_display": "0.0896"
+            "p_value_holm": 0.0192,
+            "p_value_holm_display": "0.0192"
           },
           "ece": {
             "delta_mean": 0.0132,
@@ -716,7 +827,8 @@
       }
     },
     "effnet_b0_int4_mm_vs_metadata_mlp": {
-      "description": "Visual Representation Beyond Metadata at INT4 (INT4 MM - Metadata MLP)",
+      "family": "primary_confirmatory",
+      "description": "Visual Gain Beyond Metadata at INT4 (INT4 MM - Metadata MLP)",
       "model_a": "metadata_mlp",
       "model_b": "effnet_b0_int4_mm",
       "n_valid_boot": 5000,
@@ -738,7 +850,7 @@
         },
         "macro_auroc": {
           "boot_mean": 0.7074,
-          "ci_low": 0.6547,
+          "ci_low": 0.6546,
           "ci_high": 0.7581
         },
         "ece": {
@@ -772,16 +884,18 @@
           "ci_low": -0.0359,
           "ci_high": 0.066,
           "p_value": 0.516,
-          "p_value_display": "0.5160"
+          "p_value_display": "0.5160",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
         },
         "macro_auroc": {
           "delta_mean": 0.0182,
           "ci_low": -0.0076,
           "ci_high": 0.0444,
-          "p_value": 0.164,
-          "p_value_display": "0.1640",
-          "p_value_holm": 1.0,
-          "p_value_holm_display": "1.0000"
+          "p_value": 0.1644,
+          "p_value_display": "0.1644",
+          "p_value_holm": 0.3288,
+          "p_value_holm_display": "0.3288"
         },
         "ece": {
           "delta_mean": -0.0369,
@@ -896,7 +1010,9 @@
             "ci_low": -0.0036,
             "ci_high": 0.0869,
             "p_value": 0.0712,
-            "p_value_display": "0.0712"
+            "p_value_display": "0.0712",
+            "p_value_holm": 0.1424,
+            "p_value_holm_display": "0.1424"
           },
           "macro_auroc": {
             "delta_mean": 0.0318,
@@ -904,8 +1020,8 @@
             "ci_high": 0.0583,
             "p_value": 0.0188,
             "p_value_display": "0.0188",
-            "p_value_holm": 0.1936,
-            "p_value_holm_display": "0.1936"
+            "p_value_holm": 0.0376,
+            "p_value_holm_display": "0.0376"
           },
           "ece": {
             "delta_mean": 0.027,
@@ -925,7 +1041,8 @@
       }
     },
     "effnet_b0_int4_mm_vs_effnet_b0_fp32_mm": {
-      "description": "INT4 Quantization Retention vs FP32 Reference (INT4 MM - FP32 MM)",
+      "family": "primary_confirmatory",
+      "description": "INT4 Retention vs FP32 Reference (INT4 MM - FP32 MM)",
       "model_a": "effnet_b0_fp32_mm",
       "model_b": "effnet_b0_int4_mm",
       "n_valid_boot": 5000,
@@ -981,7 +1098,9 @@
           "ci_low": -0.0374,
           "ci_high": 0.0445,
           "p_value": 0.9336,
-          "p_value_display": "0.9336"
+          "p_value_display": "0.9336",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
         },
         "macro_auroc": {
           "delta_mean": -0.0112,
@@ -989,8 +1108,8 @@
           "ci_high": 0.0164,
           "p_value": 0.4536,
           "p_value_display": "0.4536",
-          "p_value_holm": 1.0,
-          "p_value_holm_display": "1.0000"
+          "p_value_holm": 0.4536,
+          "p_value_holm_display": "0.4536"
         },
         "ece": {
           "delta_mean": -0.0259,
@@ -1105,7 +1224,9 @@
             "ci_low": -0.0626,
             "ci_high": 0.0584,
             "p_value": 0.942,
-            "p_value_display": "0.9420"
+            "p_value_display": "0.9420",
+            "p_value_holm": 0.942,
+            "p_value_holm_display": "0.9420"
           },
           "macro_auroc": {
             "delta_mean": -0.0268,
@@ -1113,8 +1234,8 @@
             "ci_high": 0.002,
             "p_value": 0.068,
             "p_value_display": "0.0680",
-            "p_value_holm": 0.544,
-            "p_value_holm_display": "0.5440"
+            "p_value_holm": 0.068,
+            "p_value_holm_display": "0.0680"
           },
           "ece": {
             "delta_mean": 0.0062,
@@ -1132,8 +1253,11 @@
           }
         }
       }
-    },
+    }
+  },
+  "secondary_exploratory": {
     "effnet_b0_int4_mm_vs_effnet_b0_int8_mm": {
+      "family": "secondary_exploratory",
       "description": "INT4 vs INT8 Precision Comparison (INT4 MM - INT8 MM)",
       "model_a": "effnet_b0_int8_mm",
       "model_b": "effnet_b0_int4_mm",
@@ -1190,7 +1314,9 @@
           "ci_low": -0.065,
           "ci_high": 0.0172,
           "p_value": 0.2684,
-          "p_value_display": "0.2684"
+          "p_value_display": "0.2684",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
         },
         "macro_auroc": {
           "delta_mean": -0.0225,
@@ -1198,8 +1324,8 @@
           "ci_high": 0.008,
           "p_value": 0.148,
           "p_value_display": "0.1480",
-          "p_value_holm": 1.0,
-          "p_value_holm_display": "1.0000"
+          "p_value_holm": 0.74,
+          "p_value_holm_display": "0.7400"
         },
         "ece": {
           "delta_mean": -0.0064,
@@ -1314,7 +1440,9 @@
             "ci_low": -0.0697,
             "ci_high": 0.0362,
             "p_value": 0.4832,
-            "p_value_display": "0.4832"
+            "p_value_display": "0.4832",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
           },
           "macro_auroc": {
             "delta_mean": -0.0304,
@@ -1322,8 +1450,8 @@
             "ci_high": 0.0004,
             "p_value": 0.0544,
             "p_value_display": "0.0544",
-            "p_value_holm": 0.4896,
-            "p_value_holm_display": "0.4896"
+            "p_value_holm": 0.272,
+            "p_value_holm_display": "0.2720"
           },
           "ece": {
             "delta_mean": 0.0056,
@@ -1342,7 +1470,222 @@
         }
       }
     },
+    "effnet_b0_fp16_mm_vs_effnet_b0_fp32_mm": {
+      "family": "secondary_exploratory",
+      "description": "FP16 vs FP32 Precision Comparison (FP16 MM - FP32 MM)",
+      "model_a": "effnet_b0_fp32_mm",
+      "model_b": "effnet_b0_fp16_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4503,
+          "ci_low": 0.406,
+          "ci_high": 0.4929
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3808,
+          "ci_low": 0.3371,
+          "ci_high": 0.4275
+        },
+        "macro_f1": {
+          "boot_mean": 0.3722,
+          "ci_low": 0.3288,
+          "ci_high": 0.4171
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7367,
+          "ci_low": 0.6944,
+          "ci_high": 0.7773
+        },
+        "ece": {
+          "boot_mean": 0.0714,
+          "ci_low": 0.0404,
+          "ci_high": 0.1079
+        },
+        "log_loss": {
+          "boot_mean": 1.3853,
+          "ci_low": 1.2965,
+          "ci_high": 1.4819
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0006,
+          "ci_low": 0.0,
+          "ci_high": 0.0019,
+          "p_value": 0.7296,
+          "p_value_display": "0.7296"
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.0004,
+          "ci_low": 0.0,
+          "ci_high": 0.0012,
+          "p_value": 0.7296,
+          "p_value_display": "0.7296"
+        },
+        "macro_f1": {
+          "delta_mean": 0.0004,
+          "ci_low": 0.0,
+          "ci_high": 0.0013,
+          "p_value": 0.7296,
+          "p_value_display": "0.7296",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0001,
+          "ci_low": -0.0001,
+          "ci_high": 0.0003,
+          "p_value": 0.242,
+          "p_value_display": "0.2420",
+          "p_value_holm": 0.968,
+          "p_value_holm_display": "0.9680"
+        },
+        "ece": {
+          "delta_mean": -0.0003,
+          "ci_low": -0.003,
+          "ci_high": 0.0026,
+          "p_value": 0.7116,
+          "p_value_display": "0.7116"
+        },
+        "log_loss": {
+          "delta_mean": -0.0001,
+          "ci_low": -0.0003,
+          "ci_high": 0.0002,
+          "p_value": 0.4848,
+          "p_value_display": "0.4848"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.4808,
+            "ci_low": 0.4327,
+            "ci_high": 0.5288
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.4147,
+            "ci_low": 0.36,
+            "ci_high": 0.4735
+          },
+          "macro_f1": {
+            "boot_mean": 0.408,
+            "ci_low": 0.3574,
+            "ci_high": 0.4611
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7721,
+            "ci_low": 0.7369,
+            "ci_high": 0.8065
+          },
+          "ece": {
+            "boot_mean": 0.0831,
+            "ci_low": 0.0516,
+            "ci_high": 0.1172
+          },
+          "log_loss": {
+            "boot_mean": 1.2954,
+            "ci_low": 1.2243,
+            "ci_high": 1.3674
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.1999,
+            "ci_low": 0.0,
+            "ci_high": 0.4211
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.4365,
+            "ci_low": 0.3431,
+            "ci_high": 0.5299
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.3823,
+            "ci_low": 0.2917,
+            "ci_high": 0.4717
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.7336,
+            "ci_low": 0.642,
+            "ci_high": 0.8219
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.221,
+            "ci_low": 0.05,
+            "ci_high": 0.4286
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.5152,
+            "ci_low": 0.3939,
+            "ci_high": 0.6301
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": 0.0024,
+            "ci_low": 0.0,
+            "ci_high": 0.0072,
+            "p_value": 0.7088,
+            "p_value_display": "0.7088"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.0015,
+            "ci_low": 0.0,
+            "ci_high": 0.005,
+            "p_value": 0.7088,
+            "p_value_display": "0.7088"
+          },
+          "macro_f1": {
+            "delta_mean": 0.0015,
+            "ci_low": 0.0,
+            "ci_high": 0.0048,
+            "p_value": 0.7088,
+            "p_value_display": "0.7088",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "macro_auroc": {
+            "delta_mean": -0.0002,
+            "ci_low": -0.0006,
+            "ci_high": 0.0002,
+            "p_value": 0.3748,
+            "p_value_display": "0.3748",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "ece": {
+            "delta_mean": -0.0055,
+            "ci_low": -0.0166,
+            "ci_high": 0.0045,
+            "p_value": 0.286,
+            "p_value_display": "0.2860"
+          },
+          "log_loss": {
+            "delta_mean": -0.0,
+            "ci_low": -0.0003,
+            "ci_high": 0.0003,
+            "p_value": 0.874,
+            "p_value_display": "0.8740"
+          }
+        }
+      }
+    },
     "effnet_b0_int4_mm_kd_vs_effnet_b0_int4_mm": {
+      "family": "secondary_exploratory",
       "description": "FP32-to-INT4 Knowledge Distillation Gain (INT4-KD - INT4-CE)",
       "model_a": "effnet_b0_int4_mm",
       "model_b": "effnet_b0_int4_mm_kd",
@@ -1399,7 +1742,9 @@
           "ci_low": -0.03,
           "ci_high": 0.0345,
           "p_value": 0.912,
-          "p_value_display": "0.9120"
+          "p_value_display": "0.9120",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
         },
         "macro_auroc": {
           "delta_mean": 0.0017,
@@ -1523,7 +1868,9 @@
             "ci_low": -0.0479,
             "ci_high": 0.0413,
             "p_value": 0.9172,
-            "p_value_display": "0.9172"
+            "p_value_display": "0.9172",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
           },
           "macro_auroc": {
             "delta_mean": 0.0059,
@@ -1552,6 +1899,7 @@
       }
     },
     "effnet_b0_int4_mm_cb_vs_effnet_b0_int4_mm": {
+      "family": "secondary_exploratory",
       "description": "Class-Balanced Focal Loss vs Weighted CE at INT4 (INT4-CB - INT4-CE)",
       "model_a": "effnet_b0_int4_mm",
       "model_b": "effnet_b0_int4_mm_cb",
@@ -1608,7 +1956,9 @@
           "ci_low": -0.0192,
           "ci_high": 0.0465,
           "p_value": 0.4092,
-          "p_value_display": "0.4092"
+          "p_value_display": "0.4092",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
         },
         "macro_auroc": {
           "delta_mean": -0.0032,
@@ -1732,7 +2082,9 @@
             "ci_low": -0.0376,
             "ci_high": 0.0526,
             "p_value": 0.7456,
-            "p_value_display": "0.7456"
+            "p_value_display": "0.7456",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
           },
           "macro_auroc": {
             "delta_mean": -0.0032,
@@ -1761,7 +2113,8 @@
       }
     },
     "mbnetv3_int4_mm_vs_mbnetv3_int4_vis": {
-      "description": "MobileNetV3 Clinical Metadata Anchoring at INT4 (MM - Vision-Only)",
+      "family": "secondary_exploratory",
+      "description": "MobileNetV3 Clinical Metadata Gain at INT4 (MM - Vision-Only)",
       "model_a": "mbnetv3_int4_vis",
       "model_b": "mbnetv3_int4_mm",
       "n_valid_boot": 5000,
@@ -1817,7 +2170,9 @@
           "ci_low": 0.0109,
           "ci_high": 0.1032,
           "p_value": 0.0148,
-          "p_value_display": "0.0148"
+          "p_value_display": "0.0148",
+          "p_value_holm": 0.1184,
+          "p_value_holm_display": "0.1184"
         },
         "macro_auroc": {
           "delta_mean": 0.0284,
@@ -1825,8 +2180,8 @@
           "ci_high": 0.0634,
           "p_value": 0.1052,
           "p_value_display": "0.1052",
-          "p_value_holm": 1.0,
-          "p_value_holm_display": "1.0000"
+          "p_value_holm": 0.6664,
+          "p_value_holm_display": "0.6664"
         },
         "ece": {
           "delta_mean": 0.0221,
@@ -1941,7 +2296,9 @@
             "ci_low": 0.0525,
             "ci_high": 0.1511,
             "p_value": 0.0004,
-            "p_value_display": "< 0.0004"
+            "p_value_display": "< 0.0004",
+            "p_value_holm": 0.0032,
+            "p_value_holm_display": "0.0032"
           },
           "macro_auroc": {
             "delta_mean": 0.0432,
@@ -1949,8 +2306,8 @@
             "ci_high": 0.0784,
             "p_value": 0.0176,
             "p_value_display": "0.0176",
-            "p_value_holm": 0.1936,
-            "p_value_holm_display": "0.1936"
+            "p_value_holm": 0.1056,
+            "p_value_holm_display": "0.1056"
           },
           "ece": {
             "delta_mean": -0.0071,
@@ -1970,7 +2327,8 @@
       }
     },
     "mbnetv3_int4_mm_vs_metadata_mlp": {
-      "description": "MobileNetV3 Visual Value Beyond Metadata at INT4 (INT4 MM - Metadata MLP)",
+      "family": "secondary_exploratory",
+      "description": "MobileNetV3 Visual Gain Beyond Metadata at INT4 (INT4 MM - Metadata MLP)",
       "model_a": "metadata_mlp",
       "model_b": "mbnetv3_int4_mm",
       "n_valid_boot": 5000,
@@ -1992,7 +2350,7 @@
         },
         "macro_auroc": {
           "boot_mean": 0.7074,
-          "ci_low": 0.6547,
+          "ci_low": 0.6546,
           "ci_high": 0.7581
         },
         "ece": {
@@ -2026,14 +2384,16 @@
           "ci_low": -0.0641,
           "ci_high": 0.0536,
           "p_value": 0.9096,
-          "p_value_display": "0.9096"
+          "p_value_display": "0.9096",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
         },
         "macro_auroc": {
           "delta_mean": 0.0005,
           "ci_low": -0.0315,
           "ci_high": 0.0306,
-          "p_value": 0.97,
-          "p_value_display": "0.9700",
+          "p_value": 0.9704,
+          "p_value_display": "0.9704",
           "p_value_holm": 1.0,
           "p_value_holm_display": "1.0000"
         },
@@ -2150,7 +2510,9 @@
             "ci_low": -0.0443,
             "ci_high": 0.056,
             "p_value": 0.7248,
-            "p_value_display": "0.7248"
+            "p_value_display": "0.7248",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
           },
           "macro_auroc": {
             "delta_mean": 0.0172,
@@ -2179,7 +2541,8 @@
       }
     },
     "effnet_b0_fp32_mm_vs_effnet_b0_fp32_vis": {
-      "description": "Clinical Metadata Anchoring at FP32 (EffNet-B0 MM - Vision-Only)",
+      "family": "secondary_exploratory",
+      "description": "Clinical Metadata Gain at FP32 (EffNet-B0 MM - Vision-Only)",
       "model_a": "effnet_b0_fp32_vis",
       "model_b": "effnet_b0_fp32_mm",
       "n_valid_boot": 5000,
@@ -2235,7 +2598,9 @@
           "ci_low": 0.0001,
           "ci_high": 0.0797,
           "p_value": 0.05,
-          "p_value_display": "0.0500"
+          "p_value_display": "0.0500",
+          "p_value_holm": 0.35,
+          "p_value_holm_display": "0.3500"
         },
         "macro_auroc": {
           "delta_mean": 0.0243,
@@ -2243,8 +2608,8 @@
           "ci_high": 0.0514,
           "p_value": 0.0668,
           "p_value_display": "0.0668",
-          "p_value_holm": 0.8684,
-          "p_value_holm_display": "0.8684"
+          "p_value_holm": 0.5344,
+          "p_value_holm_display": "0.5344"
         },
         "ece": {
           "delta_mean": -0.0008,
@@ -2359,7 +2724,9 @@
             "ci_low": -0.0109,
             "ci_high": 0.1047,
             "p_value": 0.1104,
-            "p_value_display": "0.1104"
+            "p_value_display": "0.1104",
+            "p_value_holm": 0.7728,
+            "p_value_holm_display": "0.7728"
           },
           "macro_auroc": {
             "delta_mean": 0.0422,
@@ -2367,8 +2734,8 @@
             "ci_high": 0.074,
             "p_value": 0.0084,
             "p_value_display": "0.0084",
-            "p_value_holm": 0.1092,
-            "p_value_holm_display": "0.1092"
+            "p_value_holm": 0.0588,
+            "p_value_holm_display": "0.0588"
           },
           "ece": {
             "delta_mean": 0.0075,
@@ -2388,7 +2755,8 @@
       }
     },
     "effnet_b0_fp32_mm_vs_metadata_mlp": {
-      "description": "Visual Representation Beyond Metadata at FP32 (FP32 MM - Metadata MLP)",
+      "family": "secondary_exploratory",
+      "description": "Visual Gain Beyond Metadata at FP32 (FP32 MM - Metadata MLP)",
       "model_a": "metadata_mlp",
       "model_b": "effnet_b0_fp32_mm",
       "n_valid_boot": 5000,
@@ -2410,7 +2778,7 @@
         },
         "macro_auroc": {
           "boot_mean": 0.7074,
-          "ci_low": 0.6547,
+          "ci_low": 0.6546,
           "ci_high": 0.7581
         },
         "ece": {
@@ -2444,7 +2812,9 @@
           "ci_low": -0.0484,
           "ci_high": 0.0736,
           "p_value": 0.634,
-          "p_value_display": "0.6340"
+          "p_value_display": "0.6340",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
         },
         "macro_auroc": {
           "delta_mean": 0.0293,
@@ -2452,8 +2822,8 @@
           "ci_high": 0.0637,
           "p_value": 0.0952,
           "p_value_display": "0.0952",
-          "p_value_holm": 1.0,
-          "p_value_holm_display": "1.0000"
+          "p_value_holm": 0.6664,
+          "p_value_holm_display": "0.6664"
         },
         "ece": {
           "delta_mean": -0.0109,
@@ -2568,7 +2938,9 @@
             "ci_low": -0.0189,
             "ci_high": 0.1041,
             "p_value": 0.16,
-            "p_value_display": "0.1600"
+            "p_value_display": "0.1600",
+            "p_value_holm": 0.96,
+            "p_value_holm_display": "0.9600"
           },
           "macro_auroc": {
             "delta_mean": 0.0586,
@@ -2576,8 +2948,8 @@
             "ci_high": 0.0939,
             "p_value": 0.0004,
             "p_value_display": "0.0004",
-            "p_value_holm": 0.006,
-            "p_value_holm_display": "0.0060"
+            "p_value_holm": 0.0032,
+            "p_value_holm_display": "0.0032"
           },
           "ece": {
             "delta_mean": 0.0208,
@@ -2595,1053 +2967,11 @@
           }
         }
       }
-    },
-    "effnet_b0_naive3_mm_vs_effnet_b0_int4_mm": {
-      "description": "Sub-4-Bit Collapse: Naive 3-Bit vs INT4 Multimodal",
-      "model_a": "effnet_b0_int4_mm",
-      "model_b": "effnet_b0_naive3_mm",
-      "n_valid_boot": 5000,
-      "metrics_ci": {
-        "accuracy": {
-          "boot_mean": 0.4412,
-          "ci_low": 0.395,
-          "ci_high": 0.4891
-        },
-        "balanced_accuracy": {
-          "boot_mean": 0.3936,
-          "ci_low": 0.3444,
-          "ci_high": 0.4477
-        },
-        "macro_f1": {
-          "boot_mean": 0.3744,
-          "ci_low": 0.329,
-          "ci_high": 0.4221
-        },
-        "macro_auroc": {
-          "boot_mean": 0.7255,
-          "ci_low": 0.6809,
-          "ci_high": 0.7682
-        },
-        "ece": {
-          "boot_mean": 0.0454,
-          "ci_low": 0.025,
-          "ci_high": 0.0698
-        },
-        "log_loss": {
-          "boot_mean": 1.4195,
-          "ci_low": 1.3347,
-          "ci_high": 1.508
-        }
-      },
-      "delta_b_minus_a": {
-        "accuracy": {
-          "delta_mean": -0.0387,
-          "ci_low": -0.0735,
-          "ci_high": -0.0045,
-          "p_value": 0.0276,
-          "p_value_display": "0.0276"
-        },
-        "balanced_accuracy": {
-          "delta_mean": -0.0242,
-          "ci_low": -0.0656,
-          "ci_high": 0.0161,
-          "p_value": 0.2248,
-          "p_value_display": "0.2248"
-        },
-        "macro_f1": {
-          "delta_mean": -0.0253,
-          "ci_low": -0.0604,
-          "ci_high": 0.01,
-          "p_value": 0.1556,
-          "p_value_display": "0.1556"
-        },
-        "macro_auroc": {
-          "delta_mean": -0.0267,
-          "ci_low": -0.0492,
-          "ci_high": -0.0042,
-          "p_value": 0.0172,
-          "p_value_display": "0.0172",
-          "p_value_holm": 0.2408,
-          "p_value_holm_display": "0.2408"
-        },
-        "ece": {
-          "delta_mean": 0.0025,
-          "ci_low": -0.0296,
-          "ci_high": 0.0346,
-          "p_value": 0.874,
-          "p_value_display": "0.8740"
-        },
-        "log_loss": {
-          "delta_mean": 0.0543,
-          "ci_low": 0.0073,
-          "ci_high": 0.1034,
-          "p_value": 0.0252,
-          "p_value_display": "0.0252"
-        }
-      },
-      "patient_level": {
-        "n_valid_boot": 5000,
-        "metrics_ci": {
-          "accuracy": {
-            "boot_mean": 0.4761,
-            "ci_low": 0.4303,
-            "ci_high": 0.524
-          },
-          "balanced_accuracy": {
-            "boot_mean": 0.425,
-            "ci_low": 0.367,
-            "ci_high": 0.4882
-          },
-          "macro_f1": {
-            "boot_mean": 0.4058,
-            "ci_low": 0.3522,
-            "ci_high": 0.4619
-          },
-          "macro_auroc": {
-            "boot_mean": 0.7453,
-            "ci_low": 0.7029,
-            "ci_high": 0.7852
-          },
-          "ece": {
-            "boot_mean": 0.0893,
-            "ci_low": 0.0531,
-            "ci_high": 0.1282
-          },
-          "log_loss": {
-            "boot_mean": 1.3736,
-            "ci_low": 1.309,
-            "ci_high": 1.4401
-          }
-        },
-        "per_class_sensitivity_ci": [
-          {
-            "class": "Atopic Dermatitis",
-            "short": "AD",
-            "sensitivity_boot_mean": 0.2691,
-            "ci_low": 0.0588,
-            "ci_high": 0.5
-          },
-          {
-            "class": "Contact Dermatitis",
-            "short": "CD",
-            "sensitivity_boot_mean": 0.373,
-            "ci_low": 0.2843,
-            "ci_high": 0.4673
-          },
-          {
-            "class": "Eczema",
-            "short": "EC",
-            "sensitivity_boot_mean": 0.3742,
-            "ci_low": 0.2857,
-            "ci_high": 0.4667
-          },
-          {
-            "class": "Scabies",
-            "short": "SC",
-            "sensitivity_boot_mean": 0.7662,
-            "ci_low": 0.6759,
-            "ci_high": 0.8478
-          },
-          {
-            "class": "Seborrheic Dermatitis",
-            "short": "SD",
-            "sensitivity_boot_mean": 0.2232,
-            "ci_low": 0.05,
-            "ci_high": 0.4375
-          },
-          {
-            "class": "Tinea Corporis",
-            "short": "TC",
-            "sensitivity_boot_mean": 0.5441,
-            "ci_low": 0.4242,
-            "ci_high": 0.6613
-          }
-        ],
-        "delta_b_minus_a": {
-          "accuracy": {
-            "delta_mean": -0.0581,
-            "ci_low": -0.0986,
-            "ci_high": -0.0168,
-            "p_value": 0.0056,
-            "p_value_display": "0.0056"
-          },
-          "balanced_accuracy": {
-            "delta_mean": -0.0421,
-            "ci_low": -0.0939,
-            "ci_high": 0.0098,
-            "p_value": 0.1056,
-            "p_value_display": "0.1056"
-          },
-          "macro_f1": {
-            "delta_mean": -0.0437,
-            "ci_low": -0.0873,
-            "ci_high": -0.0001,
-            "p_value": 0.0484,
-            "p_value_display": "0.0484"
-          },
-          "macro_auroc": {
-            "delta_mean": -0.0313,
-            "ci_low": -0.0577,
-            "ci_high": -0.0055,
-            "p_value": 0.0152,
-            "p_value_display": "0.0152",
-            "p_value_holm": 0.1824,
-            "p_value_holm_display": "0.1824"
-          },
-          "ece": {
-            "delta_mean": -0.0148,
-            "ci_low": -0.0666,
-            "ci_high": 0.04,
-            "p_value": 0.5872,
-            "p_value_display": "0.5872"
-          },
-          "log_loss": {
-            "delta_mean": 0.0599,
-            "ci_low": 0.0183,
-            "ci_high": 0.1025,
-            "p_value": 0.002,
-            "p_value_display": "0.0020"
-          }
-        }
-      }
-    },
-    "effnet_b0_turboq3_mm_vs_effnet_b0_int4_mm": {
-      "description": "Sub-4-Bit Gap: Polar+QJL 3-Bit vs INT4 Multimodal",
-      "model_a": "effnet_b0_int4_mm",
-      "model_b": "effnet_b0_turboq3_mm",
-      "n_valid_boot": 5000,
-      "metrics_ci": {
-        "accuracy": {
-          "boot_mean": 0.4412,
-          "ci_low": 0.395,
-          "ci_high": 0.4891
-        },
-        "balanced_accuracy": {
-          "boot_mean": 0.3936,
-          "ci_low": 0.3444,
-          "ci_high": 0.4477
-        },
-        "macro_f1": {
-          "boot_mean": 0.3744,
-          "ci_low": 0.329,
-          "ci_high": 0.4221
-        },
-        "macro_auroc": {
-          "boot_mean": 0.7255,
-          "ci_low": 0.6809,
-          "ci_high": 0.7682
-        },
-        "ece": {
-          "boot_mean": 0.0454,
-          "ci_low": 0.025,
-          "ci_high": 0.0698
-        },
-        "log_loss": {
-          "boot_mean": 1.4195,
-          "ci_low": 1.3347,
-          "ci_high": 1.508
-        }
-      },
-      "delta_b_minus_a": {
-        "accuracy": {
-          "delta_mean": -0.0369,
-          "ci_low": -0.0744,
-          "ci_high": -0.0012,
-          "p_value": 0.0444,
-          "p_value_display": "0.0444"
-        },
-        "balanced_accuracy": {
-          "delta_mean": -0.022,
-          "ci_low": -0.0656,
-          "ci_high": 0.0178,
-          "p_value": 0.3064,
-          "p_value_display": "0.3064"
-        },
-        "macro_f1": {
-          "delta_mean": -0.0218,
-          "ci_low": -0.0591,
-          "ci_high": 0.0143,
-          "p_value": 0.2512,
-          "p_value_display": "0.2512"
-        },
-        "macro_auroc": {
-          "delta_mean": -0.0207,
-          "ci_low": -0.047,
-          "ci_high": 0.0051,
-          "p_value": 0.1144,
-          "p_value_display": "0.1144",
-          "p_value_holm": 1.0,
-          "p_value_holm_display": "1.0000"
-        },
-        "ece": {
-          "delta_mean": -0.0019,
-          "ci_low": -0.0337,
-          "ci_high": 0.0325,
-          "p_value": 0.8904,
-          "p_value_display": "0.8904"
-        },
-        "log_loss": {
-          "delta_mean": 0.0477,
-          "ci_low": -0.0031,
-          "ci_high": 0.1022,
-          "p_value": 0.0668,
-          "p_value_display": "0.0668"
-        }
-      },
-      "patient_level": {
-        "n_valid_boot": 5000,
-        "metrics_ci": {
-          "accuracy": {
-            "boot_mean": 0.4761,
-            "ci_low": 0.4303,
-            "ci_high": 0.524
-          },
-          "balanced_accuracy": {
-            "boot_mean": 0.425,
-            "ci_low": 0.367,
-            "ci_high": 0.4882
-          },
-          "macro_f1": {
-            "boot_mean": 0.4058,
-            "ci_low": 0.3522,
-            "ci_high": 0.4619
-          },
-          "macro_auroc": {
-            "boot_mean": 0.7453,
-            "ci_low": 0.7029,
-            "ci_high": 0.7852
-          },
-          "ece": {
-            "boot_mean": 0.0893,
-            "ci_low": 0.0531,
-            "ci_high": 0.1282
-          },
-          "log_loss": {
-            "boot_mean": 1.3736,
-            "ci_low": 1.309,
-            "ci_high": 1.4401
-          }
-        },
-        "per_class_sensitivity_ci": [
-          {
-            "class": "Atopic Dermatitis",
-            "short": "AD",
-            "sensitivity_boot_mean": 0.2691,
-            "ci_low": 0.0588,
-            "ci_high": 0.5
-          },
-          {
-            "class": "Contact Dermatitis",
-            "short": "CD",
-            "sensitivity_boot_mean": 0.373,
-            "ci_low": 0.2843,
-            "ci_high": 0.4673
-          },
-          {
-            "class": "Eczema",
-            "short": "EC",
-            "sensitivity_boot_mean": 0.3742,
-            "ci_low": 0.2857,
-            "ci_high": 0.4667
-          },
-          {
-            "class": "Scabies",
-            "short": "SC",
-            "sensitivity_boot_mean": 0.7662,
-            "ci_low": 0.6759,
-            "ci_high": 0.8478
-          },
-          {
-            "class": "Seborrheic Dermatitis",
-            "short": "SD",
-            "sensitivity_boot_mean": 0.2232,
-            "ci_low": 0.05,
-            "ci_high": 0.4375
-          },
-          {
-            "class": "Tinea Corporis",
-            "short": "TC",
-            "sensitivity_boot_mean": 0.5441,
-            "ci_low": 0.4242,
-            "ci_high": 0.6613
-          }
-        ],
-        "delta_b_minus_a": {
-          "accuracy": {
-            "delta_mean": -0.041,
-            "ci_low": -0.0889,
-            "ci_high": 0.0048,
-            "p_value": 0.088,
-            "p_value_display": "0.0880"
-          },
-          "balanced_accuracy": {
-            "delta_mean": -0.0091,
-            "ci_low": -0.0678,
-            "ci_high": 0.0466,
-            "p_value": 0.742,
-            "p_value_display": "0.7420"
-          },
-          "macro_f1": {
-            "delta_mean": -0.0145,
-            "ci_low": -0.0653,
-            "ci_high": 0.036,
-            "p_value": 0.5616,
-            "p_value_display": "0.5616"
-          },
-          "macro_auroc": {
-            "delta_mean": -0.0188,
-            "ci_low": -0.0448,
-            "ci_high": 0.0077,
-            "p_value": 0.1616,
-            "p_value_display": "0.1616",
-            "p_value_holm": 0.9696,
-            "p_value_holm_display": "0.9696"
-          },
-          "ece": {
-            "delta_mean": -0.0236,
-            "ci_low": -0.0684,
-            "ci_high": 0.0226,
-            "p_value": 0.3044,
-            "p_value_display": "0.3044"
-          },
-          "log_loss": {
-            "delta_mean": 0.0532,
-            "ci_low": 0.0131,
-            "ci_high": 0.0938,
-            "p_value": 0.0092,
-            "p_value_display": "0.0092"
-          }
-        }
-      }
-    },
-    "effnet_b0_polar3_vis_vs_effnet_b0_naive3_vis": {
-      "description": "Polar Preconditioning at 3-Bit Vision-Only (Polar - Naive Vis)",
-      "model_a": "effnet_b0_naive3_vis",
-      "model_b": "effnet_b0_polar3_vis",
-      "n_valid_boot": 5000,
-      "metrics_ci": {
-        "accuracy": {
-          "boot_mean": 0.3067,
-          "ci_low": 0.2742,
-          "ci_high": 0.3415
-        },
-        "balanced_accuracy": {
-          "boot_mean": 0.2466,
-          "ci_low": 0.2195,
-          "ci_high": 0.2745
-        },
-        "macro_f1": {
-          "boot_mean": 0.241,
-          "ci_low": 0.2144,
-          "ci_high": 0.2691
-        },
-        "macro_auroc": {
-          "boot_mean": 0.612,
-          "ci_low": 0.5797,
-          "ci_high": 0.6441
-        },
-        "ece": {
-          "boot_mean": 0.0386,
-          "ci_low": 0.0174,
-          "ci_high": 0.0637
-        },
-        "log_loss": {
-          "boot_mean": 1.6086,
-          "ci_low": 1.5626,
-          "ci_high": 1.6573
-        }
-      },
-      "delta_b_minus_a": {
-        "accuracy": {
-          "delta_mean": 0.0199,
-          "ci_low": -0.0127,
-          "ci_high": 0.053,
-          "p_value": 0.2448,
-          "p_value_display": "0.2448"
-        },
-        "balanced_accuracy": {
-          "delta_mean": 0.015,
-          "ci_low": -0.0136,
-          "ci_high": 0.0429,
-          "p_value": 0.2936,
-          "p_value_display": "0.2936"
-        },
-        "macro_f1": {
-          "delta_mean": 0.0085,
-          "ci_low": -0.0187,
-          "ci_high": 0.0348,
-          "p_value": 0.5336,
-          "p_value_display": "0.5336"
-        },
-        "macro_auroc": {
-          "delta_mean": -0.0011,
-          "ci_low": -0.0327,
-          "ci_high": 0.0308,
-          "p_value": 0.9488,
-          "p_value_display": "0.9488",
-          "p_value_holm": 1.0,
-          "p_value_holm_display": "1.0000"
-        },
-        "ece": {
-          "delta_mean": -0.0015,
-          "ci_low": -0.0269,
-          "ci_high": 0.0243,
-          "p_value": 0.914,
-          "p_value_display": "0.9140"
-        },
-        "log_loss": {
-          "delta_mean": 0.017,
-          "ci_low": -0.0198,
-          "ci_high": 0.0546,
-          "p_value": 0.3952,
-          "p_value_display": "0.3952"
-        }
-      },
-      "patient_level": {
-        "n_valid_boot": 5000,
-        "metrics_ci": {
-          "accuracy": {
-            "boot_mean": 0.3436,
-            "ci_low": 0.2981,
-            "ci_high": 0.3894
-          },
-          "balanced_accuracy": {
-            "boot_mean": 0.2507,
-            "ci_low": 0.2183,
-            "ci_high": 0.2852
-          },
-          "macro_f1": {
-            "boot_mean": 0.2449,
-            "ci_low": 0.2133,
-            "ci_high": 0.2779
-          },
-          "macro_auroc": {
-            "boot_mean": 0.6515,
-            "ci_low": 0.6103,
-            "ci_high": 0.691
-          },
-          "ece": {
-            "boot_mean": 0.0592,
-            "ci_low": 0.0261,
-            "ci_high": 0.0999
-          },
-          "log_loss": {
-            "boot_mean": 1.5599,
-            "ci_low": 1.5192,
-            "ci_high": 1.6025
-          }
-        },
-        "per_class_sensitivity_ci": [
-          {
-            "class": "Atopic Dermatitis",
-            "short": "AD",
-            "sensitivity_boot_mean": 0.0,
-            "ci_low": 0.0,
-            "ci_high": 0.0
-          },
-          {
-            "class": "Contact Dermatitis",
-            "short": "CD",
-            "sensitivity_boot_mean": 0.3533,
-            "ci_low": 0.266,
-            "ci_high": 0.4436
-          },
-          {
-            "class": "Eczema",
-            "short": "EC",
-            "sensitivity_boot_mean": 0.3302,
-            "ci_low": 0.2458,
-            "ci_high": 0.4146
-          },
-          {
-            "class": "Scabies",
-            "short": "SC",
-            "sensitivity_boot_mean": 0.4673,
-            "ci_low": 0.3625,
-            "ci_high": 0.5714
-          },
-          {
-            "class": "Seborrheic Dermatitis",
-            "short": "SD",
-            "sensitivity_boot_mean": 0.0,
-            "ci_low": 0.0,
-            "ci_high": 0.0
-          },
-          {
-            "class": "Tinea Corporis",
-            "short": "TC",
-            "sensitivity_boot_mean": 0.3535,
-            "ci_low": 0.2414,
-            "ci_high": 0.4697
-          }
-        ],
-        "delta_b_minus_a": {
-          "accuracy": {
-            "delta_mean": 0.0223,
-            "ci_low": -0.0312,
-            "ci_high": 0.0769,
-            "p_value": 0.4408,
-            "p_value_display": "0.4408"
-          },
-          "balanced_accuracy": {
-            "delta_mean": 0.0294,
-            "ci_low": -0.0139,
-            "ci_high": 0.0752,
-            "p_value": 0.1856,
-            "p_value_display": "0.1856"
-          },
-          "macro_f1": {
-            "delta_mean": 0.0194,
-            "ci_low": -0.0251,
-            "ci_high": 0.067,
-            "p_value": 0.41,
-            "p_value_display": "0.4100"
-          },
-          "macro_auroc": {
-            "delta_mean": -0.0059,
-            "ci_low": -0.0467,
-            "ci_high": 0.0368,
-            "p_value": 0.7624,
-            "p_value_display": "0.7624",
-            "p_value_holm": 1.0,
-            "p_value_holm_display": "1.0000"
-          },
-          "ece": {
-            "delta_mean": 0.0182,
-            "ci_low": -0.0298,
-            "ci_high": 0.067,
-            "p_value": 0.4664,
-            "p_value_display": "0.4664"
-          },
-          "log_loss": {
-            "delta_mean": 0.0069,
-            "ci_low": -0.0355,
-            "ci_high": 0.0491,
-            "p_value": 0.7328,
-            "p_value_display": "0.7328"
-          }
-        }
-      }
-    },
-    "effnet_b0_turboq3_vis_vs_effnet_b0_polar3_vis": {
-      "description": "QJL Residual Correction at 3-Bit Vision-Only (Polar+QJL - Polar)",
-      "model_a": "effnet_b0_polar3_vis",
-      "model_b": "effnet_b0_turboq3_vis",
-      "n_valid_boot": 5000,
-      "metrics_ci": {
-        "accuracy": {
-          "boot_mean": 0.3266,
-          "ci_low": 0.293,
-          "ci_high": 0.3621
-        },
-        "balanced_accuracy": {
-          "boot_mean": 0.2615,
-          "ci_low": 0.2366,
-          "ci_high": 0.2862
-        },
-        "macro_f1": {
-          "boot_mean": 0.2495,
-          "ci_low": 0.2246,
-          "ci_high": 0.2741
-        },
-        "macro_auroc": {
-          "boot_mean": 0.611,
-          "ci_low": 0.5819,
-          "ci_high": 0.6397
-        },
-        "ece": {
-          "boot_mean": 0.0372,
-          "ci_low": 0.0191,
-          "ci_high": 0.0591
-        },
-        "log_loss": {
-          "boot_mean": 1.6256,
-          "ci_low": 1.5743,
-          "ci_high": 1.677
-        }
-      },
-      "delta_b_minus_a": {
-        "accuracy": {
-          "delta_mean": -0.0358,
-          "ci_low": -0.0678,
-          "ci_high": -0.0039,
-          "p_value": 0.0292,
-          "p_value_display": "0.0292"
-        },
-        "balanced_accuracy": {
-          "delta_mean": -0.0296,
-          "ci_low": -0.0576,
-          "ci_high": -0.0029,
-          "p_value": 0.0324,
-          "p_value_display": "0.0324"
-        },
-        "macro_f1": {
-          "delta_mean": -0.0235,
-          "ci_low": -0.0491,
-          "ci_high": 0.0012,
-          "p_value": 0.064,
-          "p_value_display": "0.0640"
-        },
-        "macro_auroc": {
-          "delta_mean": -0.0234,
-          "ci_low": -0.0507,
-          "ci_high": 0.0065,
-          "p_value": 0.1228,
-          "p_value_display": "0.1228",
-          "p_value_holm": 1.0,
-          "p_value_holm_display": "1.0000"
-        },
-        "ece": {
-          "delta_mean": 0.0241,
-          "ci_low": -0.0059,
-          "ci_high": 0.0515,
-          "p_value": 0.1084,
-          "p_value_display": "0.1084"
-        },
-        "log_loss": {
-          "delta_mean": 0.0347,
-          "ci_low": -0.0028,
-          "ci_high": 0.0722,
-          "p_value": 0.072,
-          "p_value_display": "0.0720"
-        }
-      },
-      "patient_level": {
-        "n_valid_boot": 5000,
-        "metrics_ci": {
-          "accuracy": {
-            "boot_mean": 0.3659,
-            "ci_low": 0.3197,
-            "ci_high": 0.4135
-          },
-          "balanced_accuracy": {
-            "boot_mean": 0.2801,
-            "ci_low": 0.2436,
-            "ci_high": 0.32
-          },
-          "macro_f1": {
-            "boot_mean": 0.2643,
-            "ci_low": 0.2267,
-            "ci_high": 0.306
-          },
-          "macro_auroc": {
-            "boot_mean": 0.6457,
-            "ci_low": 0.6067,
-            "ci_high": 0.6838
-          },
-          "ece": {
-            "boot_mean": 0.0775,
-            "ci_low": 0.0392,
-            "ci_high": 0.12
-          },
-          "log_loss": {
-            "boot_mean": 1.5667,
-            "ci_low": 1.5228,
-            "ci_high": 1.6123
-          }
-        },
-        "per_class_sensitivity_ci": [
-          {
-            "class": "Atopic Dermatitis",
-            "short": "AD",
-            "sensitivity_boot_mean": 0.0669,
-            "ci_low": 0.0,
-            "ci_high": 0.2274
-          },
-          {
-            "class": "Contact Dermatitis",
-            "short": "CD",
-            "sensitivity_boot_mean": 0.3276,
-            "ci_low": 0.2411,
-            "ci_high": 0.4157
-          },
-          {
-            "class": "Eczema",
-            "short": "EC",
-            "sensitivity_boot_mean": 0.261,
-            "ci_low": 0.1833,
-            "ci_high": 0.3438
-          },
-          {
-            "class": "Scabies",
-            "short": "SC",
-            "sensitivity_boot_mean": 0.7007,
-            "ci_low": 0.6049,
-            "ci_high": 0.7901
-          },
-          {
-            "class": "Seborrheic Dermatitis",
-            "short": "SD",
-            "sensitivity_boot_mean": 0.0,
-            "ci_low": 0.0,
-            "ci_high": 0.0
-          },
-          {
-            "class": "Tinea Corporis",
-            "short": "TC",
-            "sensitivity_boot_mean": 0.3246,
-            "ci_low": 0.2131,
-            "ci_high": 0.4407
-          }
-        ],
-        "delta_b_minus_a": {
-          "accuracy": {
-            "delta_mean": -0.0526,
-            "ci_low": -0.1058,
-            "ci_high": 0.0,
-            "p_value": 0.0564,
-            "p_value_display": "0.0564"
-          },
-          "balanced_accuracy": {
-            "delta_mean": -0.0392,
-            "ci_low": -0.0898,
-            "ci_high": 0.011,
-            "p_value": 0.1304,
-            "p_value_display": "0.1304"
-          },
-          "macro_f1": {
-            "delta_mean": -0.0277,
-            "ci_low": -0.0793,
-            "ci_high": 0.0251,
-            "p_value": 0.2932,
-            "p_value_display": "0.2932"
-          },
-          "macro_auroc": {
-            "delta_mean": -0.0318,
-            "ci_low": -0.0696,
-            "ci_high": 0.008,
-            "p_value": 0.1104,
-            "p_value_display": "0.1104",
-            "p_value_holm": 0.7728,
-            "p_value_holm_display": "0.7728"
-          },
-          "ece": {
-            "delta_mean": -0.0103,
-            "ci_low": -0.0647,
-            "ci_high": 0.0454,
-            "p_value": 0.7188,
-            "p_value_display": "0.7188"
-          },
-          "log_loss": {
-            "delta_mean": 0.032,
-            "ci_low": -0.0106,
-            "ci_high": 0.0736,
-            "p_value": 0.138,
-            "p_value_display": "0.1380"
-          }
-        }
-      }
-    },
-    "effnet_b0_turboq3_mm_vs_effnet_b0_naive3_mm": {
-      "description": "Polar+QJL vs Naive 3-Bit Multimodal (TurboQ3 MM - Naive3 MM)",
-      "model_a": "effnet_b0_naive3_mm",
-      "model_b": "effnet_b0_turboq3_mm",
-      "n_valid_boot": 5000,
-      "metrics_ci": {
-        "accuracy": {
-          "boot_mean": 0.4025,
-          "ci_low": 0.3567,
-          "ci_high": 0.4499
-        },
-        "balanced_accuracy": {
-          "boot_mean": 0.3694,
-          "ci_low": 0.3188,
-          "ci_high": 0.4259
-        },
-        "macro_f1": {
-          "boot_mean": 0.3491,
-          "ci_low": 0.3035,
-          "ci_high": 0.3985
-        },
-        "macro_auroc": {
-          "boot_mean": 0.6988,
-          "ci_low": 0.65,
-          "ci_high": 0.7463
-        },
-        "ece": {
-          "boot_mean": 0.048,
-          "ci_low": 0.0248,
-          "ci_high": 0.0795
-        },
-        "log_loss": {
-          "boot_mean": 1.4738,
-          "ci_low": 1.3925,
-          "ci_high": 1.5638
-        }
-      },
-      "delta_b_minus_a": {
-        "accuracy": {
-          "delta_mean": 0.0018,
-          "ci_low": -0.0208,
-          "ci_high": 0.0255,
-          "p_value": 0.9104,
-          "p_value_display": "0.9104"
-        },
-        "balanced_accuracy": {
-          "delta_mean": 0.0022,
-          "ci_low": -0.0281,
-          "ci_high": 0.0301,
-          "p_value": 0.8508,
-          "p_value_display": "0.8508"
-        },
-        "macro_f1": {
-          "delta_mean": 0.0035,
-          "ci_low": -0.022,
-          "ci_high": 0.0282,
-          "p_value": 0.782,
-          "p_value_display": "0.7820"
-        },
-        "macro_auroc": {
-          "delta_mean": 0.006,
-          "ci_low": -0.01,
-          "ci_high": 0.0236,
-          "p_value": 0.48,
-          "p_value_display": "0.4800",
-          "p_value_holm": 1.0,
-          "p_value_holm_display": "1.0000"
-        },
-        "ece": {
-          "delta_mean": -0.0044,
-          "ci_low": -0.0285,
-          "ci_high": 0.0209,
-          "p_value": 0.7116,
-          "p_value_display": "0.7116"
-        },
-        "log_loss": {
-          "delta_mean": -0.0066,
-          "ci_low": -0.0347,
-          "ci_high": 0.0226,
-          "p_value": 0.6656,
-          "p_value_display": "0.6656"
-        }
-      },
-      "patient_level": {
-        "n_valid_boot": 5000,
-        "metrics_ci": {
-          "accuracy": {
-            "boot_mean": 0.418,
-            "ci_low": 0.3702,
-            "ci_high": 0.4663
-          },
-          "balanced_accuracy": {
-            "boot_mean": 0.3829,
-            "ci_low": 0.3266,
-            "ci_high": 0.4439
-          },
-          "macro_f1": {
-            "boot_mean": 0.3621,
-            "ci_low": 0.3147,
-            "ci_high": 0.4129
-          },
-          "macro_auroc": {
-            "boot_mean": 0.7139,
-            "ci_low": 0.6704,
-            "ci_high": 0.7554
-          },
-          "ece": {
-            "boot_mean": 0.0746,
-            "ci_low": 0.0423,
-            "ci_high": 0.1118
-          },
-          "log_loss": {
-            "boot_mean": 1.4335,
-            "ci_low": 1.369,
-            "ci_high": 1.5002
-          }
-        },
-        "per_class_sensitivity_ci": [
-          {
-            "class": "Atopic Dermatitis",
-            "short": "AD",
-            "sensitivity_boot_mean": 0.2003,
-            "ci_low": 0.0,
-            "ci_high": 0.4286
-          },
-          {
-            "class": "Contact Dermatitis",
-            "short": "CD",
-            "sensitivity_boot_mean": 0.3272,
-            "ci_low": 0.2405,
-            "ci_high": 0.4182
-          },
-          {
-            "class": "Eczema",
-            "short": "EC",
-            "sensitivity_boot_mean": 0.2947,
-            "ci_low": 0.2115,
-            "ci_high": 0.3786
-          },
-          {
-            "class": "Scabies",
-            "short": "SC",
-            "sensitivity_boot_mean": 0.6666,
-            "ci_low": 0.5682,
-            "ci_high": 0.7619
-          },
-          {
-            "class": "Seborrheic Dermatitis",
-            "short": "SD",
-            "sensitivity_boot_mean": 0.2788,
-            "ci_low": 0.0769,
-            "ci_high": 0.5
-          },
-          {
-            "class": "Tinea Corporis",
-            "short": "TC",
-            "sensitivity_boot_mean": 0.5298,
-            "ci_low": 0.4133,
-            "ci_high": 0.6452
-          }
-        ],
-        "delta_b_minus_a": {
-          "accuracy": {
-            "delta_mean": 0.0171,
-            "ci_low": -0.0192,
-            "ci_high": 0.0553,
-            "p_value": 0.3924,
-            "p_value_display": "0.3924"
-          },
-          "balanced_accuracy": {
-            "delta_mean": 0.033,
-            "ci_low": -0.0141,
-            "ci_high": 0.0863,
-            "p_value": 0.188,
-            "p_value_display": "0.1880"
-          },
-          "macro_f1": {
-            "delta_mean": 0.0292,
-            "ci_low": -0.0129,
-            "ci_high": 0.074,
-            "p_value": 0.1688,
-            "p_value_display": "0.1688"
-          },
-          "macro_auroc": {
-            "delta_mean": 0.0125,
-            "ci_low": -0.0051,
-            "ci_high": 0.0305,
-            "p_value": 0.1624,
-            "p_value_display": "0.1624",
-            "p_value_holm": 0.9696,
-            "p_value_holm_display": "0.9696"
-          },
-          "ece": {
-            "delta_mean": -0.0089,
-            "ci_low": -0.0575,
-            "ci_high": 0.0392,
-            "p_value": 0.7232,
-            "p_value_display": "0.7232"
-          },
-          "log_loss": {
-            "delta_mean": -0.0067,
-            "ci_low": -0.0356,
-            "ci_high": 0.0231,
-            "p_value": 0.6484,
-            "p_value_display": "0.6484"
-          }
-        }
-      }
-    },
+    }
+  },
+  "paired_contrasts": {
     "effnet_b0_leaky_random_vs_effnet_b0_fp32_mm": {
+      "family": "primary_confirmatory",
       "description": "Patient-Leakage Inflation Bias (Random Split - Patient Split)",
       "model_a": "effnet_b0_fp32_mm",
       "model_b": "effnet_b0_leaky_random",
@@ -3698,7 +3028,9 @@
           "ci_low": 0.3513,
           "ci_high": 0.4675,
           "p_value": 0.0004,
-          "p_value_display": "< 0.0004"
+          "p_value_display": "< 0.0004",
+          "p_value_holm": 0.0016,
+          "p_value_holm_display": "0.0016"
         },
         "macro_auroc": {
           "delta_mean": 0.2248,
@@ -3706,8 +3038,8 @@
           "ci_high": 0.2658,
           "p_value": 0.0004,
           "p_value_display": "< 0.0004",
-          "p_value_holm": 0.0064,
-          "p_value_holm_display": "0.0064"
+          "p_value_holm": 0.0016,
+          "p_value_holm_display": "0.0016"
         },
         "ece": {
           "delta_mean": -0.0369,
@@ -3725,6 +3057,2360 @@
         }
       },
       "patient_level": null
+    },
+    "effnet_b0_int4_mm_vs_effnet_b0_int4_vis": {
+      "family": "primary_confirmatory",
+      "description": "Clinical Metadata Gain at INT4 (EffNet-B0 INT4 MM - Vision-Only)",
+      "model_a": "effnet_b0_int4_vis",
+      "model_b": "effnet_b0_int4_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.3339,
+          "ci_low": 0.2927,
+          "ci_high": 0.3792
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.269,
+          "ci_low": 0.2393,
+          "ci_high": 0.3015
+        },
+        "macro_f1": {
+          "boot_mean": 0.2595,
+          "ci_low": 0.2316,
+          "ci_high": 0.2901
+        },
+        "macro_auroc": {
+          "boot_mean": 0.6564,
+          "ci_low": 0.6225,
+          "ci_high": 0.6915
+        },
+        "ece": {
+          "boot_mean": 0.0638,
+          "ci_low": 0.0373,
+          "ci_high": 0.0933
+        },
+        "log_loss": {
+          "boot_mean": 1.5776,
+          "ci_low": 1.503,
+          "ci_high": 1.6482
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.1073,
+          "ci_low": 0.0481,
+          "ci_high": 0.162,
+          "p_value": 0.0016,
+          "p_value_display": "0.0016"
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.1246,
+          "ci_low": 0.0746,
+          "ci_high": 0.1776,
+          "p_value": 0.0004,
+          "p_value_display": "< 0.0004"
+        },
+        "macro_f1": {
+          "delta_mean": 0.1149,
+          "ci_low": 0.0652,
+          "ci_high": 0.1662,
+          "p_value": 0.0004,
+          "p_value_display": "< 0.0004",
+          "p_value_holm": 0.0016,
+          "p_value_holm_display": "0.0016"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0692,
+          "ci_low": 0.023,
+          "ci_high": 0.1152,
+          "p_value": 0.0036,
+          "p_value_display": "0.0036",
+          "p_value_holm": 0.0108,
+          "p_value_holm_display": "0.0108"
+        },
+        "ece": {
+          "delta_mean": -0.0184,
+          "ci_low": -0.0536,
+          "ci_high": 0.0179,
+          "p_value": 0.3084,
+          "p_value_display": "0.3084"
+        },
+        "log_loss": {
+          "delta_mean": -0.158,
+          "ci_low": -0.2433,
+          "ci_high": -0.0703,
+          "p_value": 0.0012,
+          "p_value_display": "0.0012"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.3415,
+            "ci_low": 0.2957,
+            "ci_high": 0.387
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.2673,
+            "ci_low": 0.2262,
+            "ci_high": 0.3149
+          },
+          "macro_f1": {
+            "boot_mean": 0.2595,
+            "ci_low": 0.2224,
+            "ci_high": 0.2996
+          },
+          "macro_auroc": {
+            "boot_mean": 0.6761,
+            "ci_low": 0.6366,
+            "ci_high": 0.7148
+          },
+          "ece": {
+            "boot_mean": 0.0761,
+            "ci_low": 0.0442,
+            "ci_high": 0.1113
+          },
+          "log_loss": {
+            "boot_mean": 1.5396,
+            "ci_low": 1.4836,
+            "ci_high": 1.5953
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.0668,
+            "ci_low": 0.0,
+            "ci_high": 0.2308
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.3263,
+            "ci_low": 0.24,
+            "ci_high": 0.4144
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.305,
+            "ci_low": 0.2212,
+            "ci_high": 0.3889
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.6341,
+            "ci_low": 0.5326,
+            "ci_high": 0.7326
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.1095,
+            "ci_low": 0.0,
+            "ci_high": 0.2778
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.1622,
+            "ci_low": 0.0758,
+            "ci_high": 0.2576
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": 0.1346,
+            "ci_low": 0.0769,
+            "ci_high": 0.1899,
+            "p_value": 0.0004,
+            "p_value_display": "< 0.0004"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.1576,
+            "ci_low": 0.0957,
+            "ci_high": 0.2239,
+            "p_value": 0.0004,
+            "p_value_display": "< 0.0004"
+          },
+          "macro_f1": {
+            "delta_mean": 0.1463,
+            "ci_low": 0.0883,
+            "ci_high": 0.2071,
+            "p_value": 0.0004,
+            "p_value_display": "< 0.0004",
+            "p_value_holm": 0.0012,
+            "p_value_holm_display": "0.0012"
+          },
+          "macro_auroc": {
+            "delta_mean": 0.0692,
+            "ci_low": 0.0214,
+            "ci_high": 0.1159,
+            "p_value": 0.0064,
+            "p_value_display": "0.0064",
+            "p_value_holm": 0.0192,
+            "p_value_holm_display": "0.0192"
+          },
+          "ece": {
+            "delta_mean": 0.0132,
+            "ci_low": -0.0376,
+            "ci_high": 0.0643,
+            "p_value": 0.62,
+            "p_value_display": "0.6200"
+          },
+          "log_loss": {
+            "delta_mean": -0.166,
+            "ci_low": -0.2264,
+            "ci_high": -0.1044,
+            "p_value": 0.0004,
+            "p_value_display": "< 0.0004"
+          }
+        }
+      }
+    },
+    "effnet_b0_int4_mm_vs_metadata_mlp": {
+      "family": "primary_confirmatory",
+      "description": "Visual Gain Beyond Metadata at INT4 (INT4 MM - Metadata MLP)",
+      "model_a": "metadata_mlp",
+      "model_b": "effnet_b0_int4_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4179,
+          "ci_low": 0.3611,
+          "ci_high": 0.4763
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3811,
+          "ci_low": 0.3203,
+          "ci_high": 0.4477
+        },
+        "macro_f1": {
+          "boot_mean": 0.3577,
+          "ci_low": 0.3,
+          "ci_high": 0.4189
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7074,
+          "ci_low": 0.6546,
+          "ci_high": 0.7581
+        },
+        "ece": {
+          "boot_mean": 0.0823,
+          "ci_low": 0.0463,
+          "ci_high": 0.1238
+        },
+        "log_loss": {
+          "boot_mean": 1.4433,
+          "ci_low": 1.3472,
+          "ci_high": 1.5472
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0233,
+          "ci_low": -0.0184,
+          "ci_high": 0.0678,
+          "p_value": 0.2964,
+          "p_value_display": "0.2964"
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.0125,
+          "ci_low": -0.0459,
+          "ci_high": 0.0667,
+          "p_value": 0.638,
+          "p_value_display": "0.6380"
+        },
+        "macro_f1": {
+          "delta_mean": 0.0167,
+          "ci_low": -0.0359,
+          "ci_high": 0.066,
+          "p_value": 0.516,
+          "p_value_display": "0.5160",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0182,
+          "ci_low": -0.0076,
+          "ci_high": 0.0444,
+          "p_value": 0.1644,
+          "p_value_display": "0.1644",
+          "p_value_holm": 0.3288,
+          "p_value_holm_display": "0.3288"
+        },
+        "ece": {
+          "delta_mean": -0.0369,
+          "ci_low": -0.0819,
+          "ci_high": 0.0061,
+          "p_value": 0.094,
+          "p_value_display": "0.0940"
+        },
+        "log_loss": {
+          "delta_mean": -0.0238,
+          "ci_low": -0.0828,
+          "ci_high": 0.0339,
+          "p_value": 0.4244,
+          "p_value_display": "0.4244"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.4228,
+            "ci_low": 0.375,
+            "ci_high": 0.4688
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.3845,
+            "ci_low": 0.328,
+            "ci_high": 0.443
+          },
+          "macro_f1": {
+            "boot_mean": 0.3639,
+            "ci_low": 0.3146,
+            "ci_high": 0.4139
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7135,
+            "ci_low": 0.6711,
+            "ci_high": 0.7543
+          },
+          "ece": {
+            "boot_mean": 0.0623,
+            "ci_low": 0.0348,
+            "ci_high": 0.0938
+          },
+          "log_loss": {
+            "boot_mean": 1.4238,
+            "ci_low": 1.352,
+            "ci_high": 1.4975
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.1354,
+            "ci_low": 0.0,
+            "ci_high": 0.3333
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.2723,
+            "ci_low": 0.19,
+            "ci_high": 0.3578
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.3469,
+            "ci_low": 0.2596,
+            "ci_high": 0.4364
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.6894,
+            "ci_low": 0.5934,
+            "ci_high": 0.7826
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.3337,
+            "ci_low": 0.1176,
+            "ci_high": 0.5625
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.5293,
+            "ci_low": 0.4091,
+            "ci_high": 0.6471
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": 0.0532,
+            "ci_low": 0.0096,
+            "ci_high": 0.0986,
+            "p_value": 0.0192,
+            "p_value_display": "0.0192"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.0404,
+            "ci_low": -0.0101,
+            "ci_high": 0.0923,
+            "p_value": 0.1052,
+            "p_value_display": "0.1052"
+          },
+          "macro_f1": {
+            "delta_mean": 0.0418,
+            "ci_low": -0.0036,
+            "ci_high": 0.0869,
+            "p_value": 0.0712,
+            "p_value_display": "0.0712",
+            "p_value_holm": 0.1424,
+            "p_value_holm_display": "0.1424"
+          },
+          "macro_auroc": {
+            "delta_mean": 0.0318,
+            "ci_low": 0.0062,
+            "ci_high": 0.0583,
+            "p_value": 0.0188,
+            "p_value_display": "0.0188",
+            "p_value_holm": 0.0376,
+            "p_value_holm_display": "0.0376"
+          },
+          "ece": {
+            "delta_mean": 0.027,
+            "ci_low": -0.0232,
+            "ci_high": 0.0772,
+            "p_value": 0.2864,
+            "p_value_display": "0.2864"
+          },
+          "log_loss": {
+            "delta_mean": -0.0501,
+            "ci_low": -0.1004,
+            "ci_high": -0.0005,
+            "p_value": 0.0476,
+            "p_value_display": "0.0476"
+          }
+        }
+      }
+    },
+    "effnet_b0_int4_mm_vs_effnet_b0_fp32_mm": {
+      "family": "primary_confirmatory",
+      "description": "INT4 Retention vs FP32 Reference (INT4 MM - FP32 MM)",
+      "model_a": "effnet_b0_fp32_mm",
+      "model_b": "effnet_b0_int4_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4503,
+          "ci_low": 0.406,
+          "ci_high": 0.4929
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3808,
+          "ci_low": 0.3371,
+          "ci_high": 0.4275
+        },
+        "macro_f1": {
+          "boot_mean": 0.3722,
+          "ci_low": 0.3288,
+          "ci_high": 0.4171
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7367,
+          "ci_low": 0.6944,
+          "ci_high": 0.7773
+        },
+        "ece": {
+          "boot_mean": 0.0714,
+          "ci_low": 0.0404,
+          "ci_high": 0.1079
+        },
+        "log_loss": {
+          "boot_mean": 1.3853,
+          "ci_low": 1.2965,
+          "ci_high": 1.4819
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": -0.0091,
+          "ci_low": -0.0515,
+          "ci_high": 0.033,
+          "p_value": 0.6936,
+          "p_value_display": "0.6936"
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.0128,
+          "ci_low": -0.0284,
+          "ci_high": 0.0566,
+          "p_value": 0.5472,
+          "p_value_display": "0.5472"
+        },
+        "macro_f1": {
+          "delta_mean": 0.0022,
+          "ci_low": -0.0374,
+          "ci_high": 0.0445,
+          "p_value": 0.9336,
+          "p_value_display": "0.9336",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "macro_auroc": {
+          "delta_mean": -0.0112,
+          "ci_low": -0.0415,
+          "ci_high": 0.0164,
+          "p_value": 0.4536,
+          "p_value_display": "0.4536",
+          "p_value_holm": 0.4536,
+          "p_value_holm_display": "0.4536"
+        },
+        "ece": {
+          "delta_mean": -0.0259,
+          "ci_low": -0.0645,
+          "ci_high": 0.0134,
+          "p_value": 0.1904,
+          "p_value_display": "0.1904"
+        },
+        "log_loss": {
+          "delta_mean": 0.0343,
+          "ci_low": -0.0347,
+          "ci_high": 0.106,
+          "p_value": 0.3332,
+          "p_value_display": "0.3332"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.4808,
+            "ci_low": 0.4327,
+            "ci_high": 0.5288
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.4147,
+            "ci_low": 0.36,
+            "ci_high": 0.4735
+          },
+          "macro_f1": {
+            "boot_mean": 0.408,
+            "ci_low": 0.3574,
+            "ci_high": 0.4611
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7721,
+            "ci_low": 0.7369,
+            "ci_high": 0.8065
+          },
+          "ece": {
+            "boot_mean": 0.0831,
+            "ci_low": 0.0516,
+            "ci_high": 0.1172
+          },
+          "log_loss": {
+            "boot_mean": 1.2954,
+            "ci_low": 1.2243,
+            "ci_high": 1.3674
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.1999,
+            "ci_low": 0.0,
+            "ci_high": 0.4211
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.4365,
+            "ci_low": 0.3431,
+            "ci_high": 0.5299
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.3823,
+            "ci_low": 0.2917,
+            "ci_high": 0.4717
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.7336,
+            "ci_low": 0.642,
+            "ci_high": 0.8219
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.221,
+            "ci_low": 0.05,
+            "ci_high": 0.4286
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.5152,
+            "ci_low": 0.3939,
+            "ci_high": 0.6301
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": -0.0047,
+            "ci_low": -0.0577,
+            "ci_high": 0.0481,
+            "p_value": 0.914,
+            "p_value_display": "0.9140"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.0102,
+            "ci_low": -0.0569,
+            "ci_high": 0.0789,
+            "p_value": 0.7792,
+            "p_value_display": "0.7792"
+          },
+          "macro_f1": {
+            "delta_mean": -0.0022,
+            "ci_low": -0.0626,
+            "ci_high": 0.0584,
+            "p_value": 0.942,
+            "p_value_display": "0.9420",
+            "p_value_holm": 0.942,
+            "p_value_holm_display": "0.9420"
+          },
+          "macro_auroc": {
+            "delta_mean": -0.0268,
+            "ci_low": -0.0572,
+            "ci_high": 0.002,
+            "p_value": 0.068,
+            "p_value_display": "0.0680",
+            "p_value_holm": 0.068,
+            "p_value_holm_display": "0.0680"
+          },
+          "ece": {
+            "delta_mean": 0.0062,
+            "ci_low": -0.0417,
+            "ci_high": 0.055,
+            "p_value": 0.81,
+            "p_value_display": "0.8100"
+          },
+          "log_loss": {
+            "delta_mean": 0.0782,
+            "ci_low": 0.0168,
+            "ci_high": 0.1376,
+            "p_value": 0.0104,
+            "p_value_display": "0.0104"
+          }
+        }
+      }
+    },
+    "effnet_b0_int4_mm_vs_effnet_b0_int8_mm": {
+      "family": "secondary_exploratory",
+      "description": "INT4 vs INT8 Precision Comparison (INT4 MM - INT8 MM)",
+      "model_a": "effnet_b0_int8_mm",
+      "model_b": "effnet_b0_int4_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4806,
+          "ci_low": 0.4334,
+          "ci_high": 0.53
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.4029,
+          "ci_low": 0.3605,
+          "ci_high": 0.4489
+        },
+        "macro_f1": {
+          "boot_mean": 0.3972,
+          "ci_low": 0.3545,
+          "ci_high": 0.443
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7481,
+          "ci_low": 0.7002,
+          "ci_high": 0.7947
+        },
+        "ece": {
+          "boot_mean": 0.0519,
+          "ci_low": 0.0294,
+          "ci_high": 0.0829
+        },
+        "log_loss": {
+          "boot_mean": 1.3256,
+          "ci_low": 1.2277,
+          "ci_high": 1.4362
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": -0.0394,
+          "ci_low": -0.091,
+          "ci_high": 0.0058,
+          "p_value": 0.0984,
+          "p_value_display": "0.0984"
+        },
+        "balanced_accuracy": {
+          "delta_mean": -0.0093,
+          "ci_low": -0.0511,
+          "ci_high": 0.0313,
+          "p_value": 0.6544,
+          "p_value_display": "0.6544"
+        },
+        "macro_f1": {
+          "delta_mean": -0.0228,
+          "ci_low": -0.065,
+          "ci_high": 0.0172,
+          "p_value": 0.2684,
+          "p_value_display": "0.2684",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "macro_auroc": {
+          "delta_mean": -0.0225,
+          "ci_low": -0.0534,
+          "ci_high": 0.008,
+          "p_value": 0.148,
+          "p_value_display": "0.1480",
+          "p_value_holm": 0.74,
+          "p_value_holm_display": "0.7400"
+        },
+        "ece": {
+          "delta_mean": -0.0064,
+          "ci_low": -0.0392,
+          "ci_high": 0.0252,
+          "p_value": 0.704,
+          "p_value_display": "0.7040"
+        },
+        "log_loss": {
+          "delta_mean": 0.094,
+          "ci_low": 0.0231,
+          "ci_high": 0.1662,
+          "p_value": 0.0088,
+          "p_value_display": "0.0088"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.5069,
+            "ci_low": 0.4591,
+            "ci_high": 0.5529
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.4249,
+            "ci_low": 0.3736,
+            "ci_high": 0.4837
+          },
+          "macro_f1": {
+            "boot_mean": 0.4238,
+            "ci_low": 0.3719,
+            "ci_high": 0.4803
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7756,
+            "ci_low": 0.7368,
+            "ci_high": 0.8126
+          },
+          "ece": {
+            "boot_mean": 0.0837,
+            "ci_low": 0.0499,
+            "ci_high": 0.1211
+          },
+          "log_loss": {
+            "boot_mean": 1.2767,
+            "ci_low": 1.2068,
+            "ci_high": 1.3477
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.1346,
+            "ci_low": 0.0,
+            "ci_high": 0.3333
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.4184,
+            "ci_low": 0.3271,
+            "ci_high": 0.5096
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.4858,
+            "ci_low": 0.3964,
+            "ci_high": 0.5798
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.6997,
+            "ci_low": 0.6047,
+            "ci_high": 0.7949
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.2231,
+            "ci_low": 0.05,
+            "ci_high": 0.4444
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.5881,
+            "ci_low": 0.4714,
+            "ci_high": 0.7049
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": -0.0308,
+            "ci_low": -0.0793,
+            "ci_high": 0.0192,
+            "p_value": 0.2532,
+            "p_value_display": "0.2532"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.0,
+            "ci_low": -0.0507,
+            "ci_high": 0.0543,
+            "p_value": 0.9844,
+            "p_value_display": "0.9844"
+          },
+          "macro_f1": {
+            "delta_mean": -0.0181,
+            "ci_low": -0.0697,
+            "ci_high": 0.0362,
+            "p_value": 0.4832,
+            "p_value_display": "0.4832",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "macro_auroc": {
+            "delta_mean": -0.0304,
+            "ci_low": -0.061,
+            "ci_high": 0.0004,
+            "p_value": 0.0544,
+            "p_value_display": "0.0544",
+            "p_value_holm": 0.272,
+            "p_value_holm_display": "0.2720"
+          },
+          "ece": {
+            "delta_mean": 0.0056,
+            "ci_low": -0.0451,
+            "ci_high": 0.0555,
+            "p_value": 0.82,
+            "p_value_display": "0.8200"
+          },
+          "log_loss": {
+            "delta_mean": 0.0969,
+            "ci_low": 0.0454,
+            "ci_high": 0.1476,
+            "p_value": 0.0004,
+            "p_value_display": "< 0.0004"
+          }
+        }
+      }
+    },
+    "effnet_b0_fp16_mm_vs_effnet_b0_fp32_mm": {
+      "family": "secondary_exploratory",
+      "description": "FP16 vs FP32 Precision Comparison (FP16 MM - FP32 MM)",
+      "model_a": "effnet_b0_fp32_mm",
+      "model_b": "effnet_b0_fp16_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4503,
+          "ci_low": 0.406,
+          "ci_high": 0.4929
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3808,
+          "ci_low": 0.3371,
+          "ci_high": 0.4275
+        },
+        "macro_f1": {
+          "boot_mean": 0.3722,
+          "ci_low": 0.3288,
+          "ci_high": 0.4171
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7367,
+          "ci_low": 0.6944,
+          "ci_high": 0.7773
+        },
+        "ece": {
+          "boot_mean": 0.0714,
+          "ci_low": 0.0404,
+          "ci_high": 0.1079
+        },
+        "log_loss": {
+          "boot_mean": 1.3853,
+          "ci_low": 1.2965,
+          "ci_high": 1.4819
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0006,
+          "ci_low": 0.0,
+          "ci_high": 0.0019,
+          "p_value": 0.7296,
+          "p_value_display": "0.7296"
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.0004,
+          "ci_low": 0.0,
+          "ci_high": 0.0012,
+          "p_value": 0.7296,
+          "p_value_display": "0.7296"
+        },
+        "macro_f1": {
+          "delta_mean": 0.0004,
+          "ci_low": 0.0,
+          "ci_high": 0.0013,
+          "p_value": 0.7296,
+          "p_value_display": "0.7296",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0001,
+          "ci_low": -0.0001,
+          "ci_high": 0.0003,
+          "p_value": 0.242,
+          "p_value_display": "0.2420",
+          "p_value_holm": 0.968,
+          "p_value_holm_display": "0.9680"
+        },
+        "ece": {
+          "delta_mean": -0.0003,
+          "ci_low": -0.003,
+          "ci_high": 0.0026,
+          "p_value": 0.7116,
+          "p_value_display": "0.7116"
+        },
+        "log_loss": {
+          "delta_mean": -0.0001,
+          "ci_low": -0.0003,
+          "ci_high": 0.0002,
+          "p_value": 0.4848,
+          "p_value_display": "0.4848"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.4808,
+            "ci_low": 0.4327,
+            "ci_high": 0.5288
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.4147,
+            "ci_low": 0.36,
+            "ci_high": 0.4735
+          },
+          "macro_f1": {
+            "boot_mean": 0.408,
+            "ci_low": 0.3574,
+            "ci_high": 0.4611
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7721,
+            "ci_low": 0.7369,
+            "ci_high": 0.8065
+          },
+          "ece": {
+            "boot_mean": 0.0831,
+            "ci_low": 0.0516,
+            "ci_high": 0.1172
+          },
+          "log_loss": {
+            "boot_mean": 1.2954,
+            "ci_low": 1.2243,
+            "ci_high": 1.3674
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.1999,
+            "ci_low": 0.0,
+            "ci_high": 0.4211
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.4365,
+            "ci_low": 0.3431,
+            "ci_high": 0.5299
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.3823,
+            "ci_low": 0.2917,
+            "ci_high": 0.4717
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.7336,
+            "ci_low": 0.642,
+            "ci_high": 0.8219
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.221,
+            "ci_low": 0.05,
+            "ci_high": 0.4286
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.5152,
+            "ci_low": 0.3939,
+            "ci_high": 0.6301
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": 0.0024,
+            "ci_low": 0.0,
+            "ci_high": 0.0072,
+            "p_value": 0.7088,
+            "p_value_display": "0.7088"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.0015,
+            "ci_low": 0.0,
+            "ci_high": 0.005,
+            "p_value": 0.7088,
+            "p_value_display": "0.7088"
+          },
+          "macro_f1": {
+            "delta_mean": 0.0015,
+            "ci_low": 0.0,
+            "ci_high": 0.0048,
+            "p_value": 0.7088,
+            "p_value_display": "0.7088",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "macro_auroc": {
+            "delta_mean": -0.0002,
+            "ci_low": -0.0006,
+            "ci_high": 0.0002,
+            "p_value": 0.3748,
+            "p_value_display": "0.3748",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "ece": {
+            "delta_mean": -0.0055,
+            "ci_low": -0.0166,
+            "ci_high": 0.0045,
+            "p_value": 0.286,
+            "p_value_display": "0.2860"
+          },
+          "log_loss": {
+            "delta_mean": -0.0,
+            "ci_low": -0.0003,
+            "ci_high": 0.0003,
+            "p_value": 0.874,
+            "p_value_display": "0.8740"
+          }
+        }
+      }
+    },
+    "effnet_b0_int4_mm_kd_vs_effnet_b0_int4_mm": {
+      "family": "secondary_exploratory",
+      "description": "FP32-to-INT4 Knowledge Distillation Gain (INT4-KD - INT4-CE)",
+      "model_a": "effnet_b0_int4_mm",
+      "model_b": "effnet_b0_int4_mm_kd",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4412,
+          "ci_low": 0.395,
+          "ci_high": 0.4891
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3936,
+          "ci_low": 0.3444,
+          "ci_high": 0.4477
+        },
+        "macro_f1": {
+          "boot_mean": 0.3744,
+          "ci_low": 0.329,
+          "ci_high": 0.4221
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7255,
+          "ci_low": 0.6809,
+          "ci_high": 0.7682
+        },
+        "ece": {
+          "boot_mean": 0.0454,
+          "ci_low": 0.025,
+          "ci_high": 0.0698
+        },
+        "log_loss": {
+          "boot_mean": 1.4195,
+          "ci_low": 1.3347,
+          "ci_high": 1.508
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0076,
+          "ci_low": -0.0268,
+          "ci_high": 0.0446,
+          "p_value": 0.7112,
+          "p_value_display": "0.7112"
+        },
+        "balanced_accuracy": {
+          "delta_mean": -0.0094,
+          "ci_low": -0.0422,
+          "ci_high": 0.0231,
+          "p_value": 0.5792,
+          "p_value_display": "0.5792"
+        },
+        "macro_f1": {
+          "delta_mean": 0.0019,
+          "ci_low": -0.03,
+          "ci_high": 0.0345,
+          "p_value": 0.912,
+          "p_value_display": "0.9120",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0017,
+          "ci_low": -0.0229,
+          "ci_high": 0.0277,
+          "p_value": 0.8788,
+          "p_value_display": "0.8788",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "ece": {
+          "delta_mean": 0.0154,
+          "ci_low": -0.0172,
+          "ci_high": 0.0475,
+          "p_value": 0.3564,
+          "p_value_display": "0.3564"
+        },
+        "log_loss": {
+          "delta_mean": -0.019,
+          "ci_low": -0.077,
+          "ci_high": 0.0381,
+          "p_value": 0.5168,
+          "p_value_display": "0.5168"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.4761,
+            "ci_low": 0.4303,
+            "ci_high": 0.524
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.425,
+            "ci_low": 0.367,
+            "ci_high": 0.4882
+          },
+          "macro_f1": {
+            "boot_mean": 0.4058,
+            "ci_low": 0.3522,
+            "ci_high": 0.4619
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7453,
+            "ci_low": 0.7029,
+            "ci_high": 0.7852
+          },
+          "ece": {
+            "boot_mean": 0.0893,
+            "ci_low": 0.0531,
+            "ci_high": 0.1282
+          },
+          "log_loss": {
+            "boot_mean": 1.3736,
+            "ci_low": 1.309,
+            "ci_high": 1.4401
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.2691,
+            "ci_low": 0.0588,
+            "ci_high": 0.5
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.373,
+            "ci_low": 0.2843,
+            "ci_high": 0.4673
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.3742,
+            "ci_low": 0.2857,
+            "ci_high": 0.4667
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.7662,
+            "ci_low": 0.6759,
+            "ci_high": 0.8478
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.2232,
+            "ci_low": 0.05,
+            "ci_high": 0.4375
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.5441,
+            "ci_low": 0.4242,
+            "ci_high": 0.6613
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": -0.0004,
+            "ci_low": -0.0457,
+            "ci_high": 0.0433,
+            "p_value": 1.0,
+            "p_value_display": "1.0000"
+          },
+          "balanced_accuracy": {
+            "delta_mean": -0.0145,
+            "ci_low": -0.0657,
+            "ci_high": 0.0336,
+            "p_value": 0.5688,
+            "p_value_display": "0.5688"
+          },
+          "macro_f1": {
+            "delta_mean": -0.0026,
+            "ci_low": -0.0479,
+            "ci_high": 0.0413,
+            "p_value": 0.9172,
+            "p_value_display": "0.9172",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "macro_auroc": {
+            "delta_mean": 0.0059,
+            "ci_low": -0.0248,
+            "ci_high": 0.0389,
+            "p_value": 0.7204,
+            "p_value_display": "0.7204",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "ece": {
+            "delta_mean": -0.017,
+            "ci_low": -0.0613,
+            "ci_high": 0.027,
+            "p_value": 0.4572,
+            "p_value_display": "0.4572"
+          },
+          "log_loss": {
+            "delta_mean": -0.0196,
+            "ci_low": -0.0652,
+            "ci_high": 0.0269,
+            "p_value": 0.3904,
+            "p_value_display": "0.3904"
+          }
+        }
+      }
+    },
+    "effnet_b0_int4_mm_cb_vs_effnet_b0_int4_mm": {
+      "family": "secondary_exploratory",
+      "description": "Class-Balanced Focal Loss vs Weighted CE at INT4 (INT4-CB - INT4-CE)",
+      "model_a": "effnet_b0_int4_mm",
+      "model_b": "effnet_b0_int4_mm_cb",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4412,
+          "ci_low": 0.395,
+          "ci_high": 0.4891
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3936,
+          "ci_low": 0.3444,
+          "ci_high": 0.4477
+        },
+        "macro_f1": {
+          "boot_mean": 0.3744,
+          "ci_low": 0.329,
+          "ci_high": 0.4221
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7255,
+          "ci_low": 0.6809,
+          "ci_high": 0.7682
+        },
+        "ece": {
+          "boot_mean": 0.0454,
+          "ci_low": 0.025,
+          "ci_high": 0.0698
+        },
+        "log_loss": {
+          "boot_mean": 1.4195,
+          "ci_low": 1.3347,
+          "ci_high": 1.508
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0074,
+          "ci_low": -0.0282,
+          "ci_high": 0.0448,
+          "p_value": 0.712,
+          "p_value_display": "0.7120"
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.0066,
+          "ci_low": -0.0288,
+          "ci_high": 0.0408,
+          "p_value": 0.71,
+          "p_value_display": "0.7100"
+        },
+        "macro_f1": {
+          "delta_mean": 0.0138,
+          "ci_low": -0.0192,
+          "ci_high": 0.0465,
+          "p_value": 0.4092,
+          "p_value_display": "0.4092",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "macro_auroc": {
+          "delta_mean": -0.0032,
+          "ci_low": -0.0267,
+          "ci_high": 0.0205,
+          "p_value": 0.7932,
+          "p_value_display": "0.7932",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "ece": {
+          "delta_mean": 0.0121,
+          "ci_low": -0.0168,
+          "ci_high": 0.0406,
+          "p_value": 0.4216,
+          "p_value_display": "0.4216"
+        },
+        "log_loss": {
+          "delta_mean": -0.0081,
+          "ci_low": -0.0607,
+          "ci_high": 0.0457,
+          "p_value": 0.7628,
+          "p_value_display": "0.7628"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.4761,
+            "ci_low": 0.4303,
+            "ci_high": 0.524
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.425,
+            "ci_low": 0.367,
+            "ci_high": 0.4882
+          },
+          "macro_f1": {
+            "boot_mean": 0.4058,
+            "ci_low": 0.3522,
+            "ci_high": 0.4619
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7453,
+            "ci_low": 0.7029,
+            "ci_high": 0.7852
+          },
+          "ece": {
+            "boot_mean": 0.0893,
+            "ci_low": 0.0531,
+            "ci_high": 0.1282
+          },
+          "log_loss": {
+            "boot_mean": 1.3736,
+            "ci_low": 1.309,
+            "ci_high": 1.4401
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.2691,
+            "ci_low": 0.0588,
+            "ci_high": 0.5
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.373,
+            "ci_low": 0.2843,
+            "ci_high": 0.4673
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.3742,
+            "ci_low": 0.2857,
+            "ci_high": 0.4667
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.7662,
+            "ci_low": 0.6759,
+            "ci_high": 0.8478
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.2232,
+            "ci_low": 0.05,
+            "ci_high": 0.4375
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.5441,
+            "ci_low": 0.4242,
+            "ci_high": 0.6613
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": -0.0098,
+            "ci_low": -0.0553,
+            "ci_high": 0.0337,
+            "p_value": 0.6956,
+            "p_value_display": "0.6956"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.0035,
+            "ci_low": -0.0462,
+            "ci_high": 0.0538,
+            "p_value": 0.9004,
+            "p_value_display": "0.9004"
+          },
+          "macro_f1": {
+            "delta_mean": 0.0075,
+            "ci_low": -0.0376,
+            "ci_high": 0.0526,
+            "p_value": 0.7456,
+            "p_value_display": "0.7456",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "macro_auroc": {
+            "delta_mean": -0.0032,
+            "ci_low": -0.028,
+            "ci_high": 0.0216,
+            "p_value": 0.8024,
+            "p_value_display": "0.8024",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "ece": {
+            "delta_mean": -0.0089,
+            "ci_low": -0.0561,
+            "ci_high": 0.0388,
+            "p_value": 0.6928,
+            "p_value_display": "0.6928"
+          },
+          "log_loss": {
+            "delta_mean": 0.0088,
+            "ci_low": -0.0302,
+            "ci_high": 0.0477,
+            "p_value": 0.6536,
+            "p_value_display": "0.6536"
+          }
+        }
+      }
+    },
+    "mbnetv3_int4_mm_vs_mbnetv3_int4_vis": {
+      "family": "secondary_exploratory",
+      "description": "MobileNetV3 Clinical Metadata Gain at INT4 (MM - Vision-Only)",
+      "model_a": "mbnetv3_int4_vis",
+      "model_b": "mbnetv3_int4_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.3974,
+          "ci_low": 0.3564,
+          "ci_high": 0.437
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3012,
+          "ci_low": 0.2723,
+          "ci_high": 0.3311
+        },
+        "macro_f1": {
+          "boot_mean": 0.2976,
+          "ci_low": 0.2699,
+          "ci_high": 0.3257
+        },
+        "macro_auroc": {
+          "boot_mean": 0.6794,
+          "ci_low": 0.6481,
+          "ci_high": 0.7103
+        },
+        "ece": {
+          "boot_mean": 0.0351,
+          "ci_low": 0.0189,
+          "ci_high": 0.0555
+        },
+        "log_loss": {
+          "boot_mean": 1.4826,
+          "ci_low": 1.4097,
+          "ci_high": 1.5596
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0389,
+          "ci_low": -0.0018,
+          "ci_high": 0.0813,
+          "p_value": 0.0664,
+          "p_value_display": "0.0664"
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.0631,
+          "ci_low": 0.0171,
+          "ci_high": 0.1123,
+          "p_value": 0.0076,
+          "p_value_display": "0.0076"
+        },
+        "macro_f1": {
+          "delta_mean": 0.0561,
+          "ci_low": 0.0109,
+          "ci_high": 0.1032,
+          "p_value": 0.0148,
+          "p_value_display": "0.0148",
+          "p_value_holm": 0.1184,
+          "p_value_holm_display": "0.1184"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0284,
+          "ci_low": -0.0066,
+          "ci_high": 0.0634,
+          "p_value": 0.1052,
+          "p_value_display": "0.1052",
+          "p_value_holm": 0.6664,
+          "p_value_holm_display": "0.6664"
+        },
+        "ece": {
+          "delta_mean": 0.0221,
+          "ci_low": -0.0085,
+          "ci_high": 0.0537,
+          "p_value": 0.1584,
+          "p_value_display": "0.1584"
+        },
+        "log_loss": {
+          "delta_mean": -0.0621,
+          "ci_low": -0.1224,
+          "ci_high": -0.0018,
+          "p_value": 0.0448,
+          "p_value_display": "0.0448"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.3827,
+            "ci_low": 0.3365,
+            "ci_high": 0.4279
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.2755,
+            "ci_low": 0.2433,
+            "ci_high": 0.3082
+          },
+          "macro_f1": {
+            "boot_mean": 0.2712,
+            "ci_low": 0.239,
+            "ci_high": 0.3029
+          },
+          "macro_auroc": {
+            "boot_mean": 0.6875,
+            "ci_low": 0.6523,
+            "ci_high": 0.7219
+          },
+          "ece": {
+            "boot_mean": 0.0831,
+            "ci_low": 0.0492,
+            "ci_high": 0.1216
+          },
+          "log_loss": {
+            "boot_mean": 1.4736,
+            "ci_low": 1.4174,
+            "ci_high": 1.5324
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.4921,
+            "ci_low": 0.4018,
+            "ci_high": 0.5856
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.2961,
+            "ci_low": 0.2155,
+            "ci_high": 0.3832
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.5559,
+            "ci_low": 0.4536,
+            "ci_high": 0.6591
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.3091,
+            "ci_low": 0.2023,
+            "ci_high": 0.4211
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": 0.0933,
+            "ci_low": 0.0385,
+            "ci_high": 0.1466,
+            "p_value": 0.0008,
+            "p_value_display": "0.0008"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.1029,
+            "ci_low": 0.0552,
+            "ci_high": 0.1528,
+            "p_value": 0.0004,
+            "p_value_display": "< 0.0004"
+          },
+          "macro_f1": {
+            "delta_mean": 0.1008,
+            "ci_low": 0.0525,
+            "ci_high": 0.1511,
+            "p_value": 0.0004,
+            "p_value_display": "< 0.0004",
+            "p_value_holm": 0.0032,
+            "p_value_holm_display": "0.0032"
+          },
+          "macro_auroc": {
+            "delta_mean": 0.0432,
+            "ci_low": 0.008,
+            "ci_high": 0.0784,
+            "p_value": 0.0176,
+            "p_value_display": "0.0176",
+            "p_value_holm": 0.1056,
+            "p_value_holm_display": "0.1056"
+          },
+          "ece": {
+            "delta_mean": -0.0071,
+            "ci_low": -0.0558,
+            "ci_high": 0.0428,
+            "p_value": 0.77,
+            "p_value_display": "0.7700"
+          },
+          "log_loss": {
+            "delta_mean": -0.0922,
+            "ci_low": -0.1461,
+            "ci_high": -0.0359,
+            "p_value": 0.0012,
+            "p_value_display": "0.0012"
+          }
+        }
+      }
+    },
+    "mbnetv3_int4_mm_vs_metadata_mlp": {
+      "family": "secondary_exploratory",
+      "description": "MobileNetV3 Visual Gain Beyond Metadata at INT4 (INT4 MM - Metadata MLP)",
+      "model_a": "metadata_mlp",
+      "model_b": "mbnetv3_int4_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4179,
+          "ci_low": 0.3611,
+          "ci_high": 0.4763
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3811,
+          "ci_low": 0.3203,
+          "ci_high": 0.4477
+        },
+        "macro_f1": {
+          "boot_mean": 0.3577,
+          "ci_low": 0.3,
+          "ci_high": 0.4189
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7074,
+          "ci_low": 0.6546,
+          "ci_high": 0.7581
+        },
+        "ece": {
+          "boot_mean": 0.0823,
+          "ci_low": 0.0463,
+          "ci_high": 0.1238
+        },
+        "log_loss": {
+          "boot_mean": 1.4433,
+          "ci_low": 1.3472,
+          "ci_high": 1.5472
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0185,
+          "ci_low": -0.0324,
+          "ci_high": 0.0705,
+          "p_value": 0.5008,
+          "p_value_display": "0.5008"
+        },
+        "balanced_accuracy": {
+          "delta_mean": -0.0168,
+          "ci_low": -0.0827,
+          "ci_high": 0.0405,
+          "p_value": 0.624,
+          "p_value_display": "0.6240"
+        },
+        "macro_f1": {
+          "delta_mean": -0.0039,
+          "ci_low": -0.0641,
+          "ci_high": 0.0536,
+          "p_value": 0.9096,
+          "p_value_display": "0.9096",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0005,
+          "ci_low": -0.0315,
+          "ci_high": 0.0306,
+          "p_value": 0.9704,
+          "p_value_display": "0.9704",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "ece": {
+          "delta_mean": -0.025,
+          "ci_low": -0.0708,
+          "ci_high": 0.0169,
+          "p_value": 0.2524,
+          "p_value_display": "0.2524"
+        },
+        "log_loss": {
+          "delta_mean": -0.0229,
+          "ci_low": -0.0886,
+          "ci_high": 0.0443,
+          "p_value": 0.508,
+          "p_value_display": "0.5080"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.4228,
+            "ci_low": 0.375,
+            "ci_high": 0.4688
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.3845,
+            "ci_low": 0.328,
+            "ci_high": 0.443
+          },
+          "macro_f1": {
+            "boot_mean": 0.3639,
+            "ci_low": 0.3146,
+            "ci_high": 0.4139
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7135,
+            "ci_low": 0.6711,
+            "ci_high": 0.7543
+          },
+          "ece": {
+            "boot_mean": 0.0623,
+            "ci_low": 0.0348,
+            "ci_high": 0.0938
+          },
+          "log_loss": {
+            "boot_mean": 1.4238,
+            "ci_low": 1.352,
+            "ci_high": 1.4975
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.1354,
+            "ci_low": 0.0,
+            "ci_high": 0.3333
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.2723,
+            "ci_low": 0.19,
+            "ci_high": 0.3578
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.3469,
+            "ci_low": 0.2596,
+            "ci_high": 0.4364
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.6894,
+            "ci_low": 0.5934,
+            "ci_high": 0.7826
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.3337,
+            "ci_low": 0.1176,
+            "ci_high": 0.5625
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.5293,
+            "ci_low": 0.4091,
+            "ci_high": 0.6471
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": 0.0532,
+            "ci_low": 0.0024,
+            "ci_high": 0.101,
+            "p_value": 0.0392,
+            "p_value_display": "0.0392"
+          },
+          "balanced_accuracy": {
+            "delta_mean": -0.0061,
+            "ci_low": -0.0645,
+            "ci_high": 0.045,
+            "p_value": 0.8468,
+            "p_value_display": "0.8468"
+          },
+          "macro_f1": {
+            "delta_mean": 0.0081,
+            "ci_low": -0.0443,
+            "ci_high": 0.056,
+            "p_value": 0.7248,
+            "p_value_display": "0.7248",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "macro_auroc": {
+            "delta_mean": 0.0172,
+            "ci_low": -0.0135,
+            "ci_high": 0.0481,
+            "p_value": 0.2804,
+            "p_value_display": "0.2804",
+            "p_value_holm": 1.0,
+            "p_value_holm_display": "1.0000"
+          },
+          "ece": {
+            "delta_mean": 0.0137,
+            "ci_low": -0.0355,
+            "ci_high": 0.0627,
+            "p_value": 0.5888,
+            "p_value_display": "0.5888"
+          },
+          "log_loss": {
+            "delta_mean": -0.0423,
+            "ci_low": -0.0986,
+            "ci_high": 0.0149,
+            "p_value": 0.1452,
+            "p_value_display": "0.1452"
+          }
+        }
+      }
+    },
+    "effnet_b0_fp32_mm_vs_effnet_b0_fp32_vis": {
+      "family": "secondary_exploratory",
+      "description": "Clinical Metadata Gain at FP32 (EffNet-B0 MM - Vision-Only)",
+      "model_a": "effnet_b0_fp32_vis",
+      "model_b": "effnet_b0_fp32_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4182,
+          "ci_low": 0.3781,
+          "ci_high": 0.4578
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3388,
+          "ci_low": 0.308,
+          "ci_high": 0.3715
+        },
+        "macro_f1": {
+          "boot_mean": 0.3331,
+          "ci_low": 0.303,
+          "ci_high": 0.3636
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7124,
+          "ci_low": 0.6806,
+          "ci_high": 0.745
+        },
+        "ece": {
+          "boot_mean": 0.0722,
+          "ci_low": 0.0408,
+          "ci_high": 0.1069
+        },
+        "log_loss": {
+          "boot_mean": 1.4452,
+          "ci_low": 1.3701,
+          "ci_high": 1.5246
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.032,
+          "ci_low": -0.0029,
+          "ci_high": 0.066,
+          "p_value": 0.074,
+          "p_value_display": "0.0740"
+        },
+        "balanced_accuracy": {
+          "delta_mean": 0.042,
+          "ci_low": 0.0008,
+          "ci_high": 0.084,
+          "p_value": 0.046,
+          "p_value_display": "0.0460"
+        },
+        "macro_f1": {
+          "delta_mean": 0.0391,
+          "ci_low": 0.0001,
+          "ci_high": 0.0797,
+          "p_value": 0.05,
+          "p_value_display": "0.0500",
+          "p_value_holm": 0.35,
+          "p_value_holm_display": "0.3500"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0243,
+          "ci_low": -0.0018,
+          "ci_high": 0.0514,
+          "p_value": 0.0668,
+          "p_value_display": "0.0668",
+          "p_value_holm": 0.5344,
+          "p_value_holm_display": "0.5344"
+        },
+        "ece": {
+          "delta_mean": -0.0008,
+          "ci_low": -0.033,
+          "ci_high": 0.0322,
+          "p_value": 0.9584,
+          "p_value_display": "0.9584"
+        },
+        "log_loss": {
+          "delta_mean": -0.06,
+          "ci_low": -0.1176,
+          "ci_high": -0.0019,
+          "p_value": 0.042,
+          "p_value_display": "0.0420"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.4472,
+            "ci_low": 0.399,
+            "ci_high": 0.4928
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.3743,
+            "ci_low": 0.3262,
+            "ci_high": 0.4239
+          },
+          "macro_f1": {
+            "boot_mean": 0.3617,
+            "ci_low": 0.3188,
+            "ci_high": 0.4065
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7298,
+            "ci_low": 0.6936,
+            "ci_high": 0.7654
+          },
+          "ece": {
+            "boot_mean": 0.0757,
+            "ci_low": 0.0425,
+            "ci_high": 0.111
+          },
+          "log_loss": {
+            "boot_mean": 1.3942,
+            "ci_low": 1.327,
+            "ci_high": 1.4641
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.4723,
+            "ci_low": 0.381,
+            "ci_high": 0.5652
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.3044,
+            "ci_low": 0.2222,
+            "ci_high": 0.3893
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.7336,
+            "ci_low": 0.6395,
+            "ci_high": 0.8202
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.3376,
+            "ci_low": 0.125,
+            "ci_high": 0.5714
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.3975,
+            "ci_low": 0.2821,
+            "ci_high": 0.5152
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": 0.0335,
+            "ci_low": -0.0144,
+            "ci_high": 0.0817,
+            "p_value": 0.1956,
+            "p_value_display": "0.1956"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.0405,
+            "ci_low": -0.0241,
+            "ci_high": 0.105,
+            "p_value": 0.2252,
+            "p_value_display": "0.2252"
+          },
+          "macro_f1": {
+            "delta_mean": 0.0463,
+            "ci_low": -0.0109,
+            "ci_high": 0.1047,
+            "p_value": 0.1104,
+            "p_value_display": "0.1104",
+            "p_value_holm": 0.7728,
+            "p_value_holm_display": "0.7728"
+          },
+          "macro_auroc": {
+            "delta_mean": 0.0422,
+            "ci_low": 0.0115,
+            "ci_high": 0.074,
+            "p_value": 0.0084,
+            "p_value_display": "0.0084",
+            "p_value_holm": 0.0588,
+            "p_value_holm_display": "0.0588"
+          },
+          "ece": {
+            "delta_mean": 0.0075,
+            "ci_low": -0.0387,
+            "ci_high": 0.0537,
+            "p_value": 0.7584,
+            "p_value_display": "0.7584"
+          },
+          "log_loss": {
+            "delta_mean": -0.0988,
+            "ci_low": -0.1543,
+            "ci_high": -0.0449,
+            "p_value": 0.0004,
+            "p_value_display": "0.0004"
+          }
+        }
+      }
+    },
+    "effnet_b0_fp32_mm_vs_metadata_mlp": {
+      "family": "secondary_exploratory",
+      "description": "Visual Gain Beyond Metadata at FP32 (FP32 MM - Metadata MLP)",
+      "model_a": "metadata_mlp",
+      "model_b": "effnet_b0_fp32_mm",
+      "n_valid_boot": 5000,
+      "metrics_ci": {
+        "accuracy": {
+          "boot_mean": 0.4179,
+          "ci_low": 0.3611,
+          "ci_high": 0.4763
+        },
+        "balanced_accuracy": {
+          "boot_mean": 0.3811,
+          "ci_low": 0.3203,
+          "ci_high": 0.4477
+        },
+        "macro_f1": {
+          "boot_mean": 0.3577,
+          "ci_low": 0.3,
+          "ci_high": 0.4189
+        },
+        "macro_auroc": {
+          "boot_mean": 0.7074,
+          "ci_low": 0.6546,
+          "ci_high": 0.7581
+        },
+        "ece": {
+          "boot_mean": 0.0823,
+          "ci_low": 0.0463,
+          "ci_high": 0.1238
+        },
+        "log_loss": {
+          "boot_mean": 1.4433,
+          "ci_low": 1.3472,
+          "ci_high": 1.5472
+        }
+      },
+      "delta_b_minus_a": {
+        "accuracy": {
+          "delta_mean": 0.0324,
+          "ci_low": -0.0253,
+          "ci_high": 0.0895,
+          "p_value": 0.292,
+          "p_value_display": "0.2920"
+        },
+        "balanced_accuracy": {
+          "delta_mean": -0.0003,
+          "ci_low": -0.0699,
+          "ci_high": 0.0604,
+          "p_value": 0.964,
+          "p_value_display": "0.9640"
+        },
+        "macro_f1": {
+          "delta_mean": 0.0145,
+          "ci_low": -0.0484,
+          "ci_high": 0.0736,
+          "p_value": 0.634,
+          "p_value_display": "0.6340",
+          "p_value_holm": 1.0,
+          "p_value_holm_display": "1.0000"
+        },
+        "macro_auroc": {
+          "delta_mean": 0.0293,
+          "ci_low": -0.0053,
+          "ci_high": 0.0637,
+          "p_value": 0.0952,
+          "p_value_display": "0.0952",
+          "p_value_holm": 0.6664,
+          "p_value_holm_display": "0.6664"
+        },
+        "ece": {
+          "delta_mean": -0.0109,
+          "ci_low": -0.0599,
+          "ci_high": 0.0363,
+          "p_value": 0.6564,
+          "p_value_display": "0.6564"
+        },
+        "log_loss": {
+          "delta_mean": -0.0581,
+          "ci_low": -0.1465,
+          "ci_high": 0.0296,
+          "p_value": 0.2052,
+          "p_value_display": "0.2052"
+        }
+      },
+      "patient_level": {
+        "n_valid_boot": 5000,
+        "metrics_ci": {
+          "accuracy": {
+            "boot_mean": 0.4228,
+            "ci_low": 0.375,
+            "ci_high": 0.4688
+          },
+          "balanced_accuracy": {
+            "boot_mean": 0.3845,
+            "ci_low": 0.328,
+            "ci_high": 0.443
+          },
+          "macro_f1": {
+            "boot_mean": 0.3639,
+            "ci_low": 0.3146,
+            "ci_high": 0.4139
+          },
+          "macro_auroc": {
+            "boot_mean": 0.7135,
+            "ci_low": 0.6711,
+            "ci_high": 0.7543
+          },
+          "ece": {
+            "boot_mean": 0.0623,
+            "ci_low": 0.0348,
+            "ci_high": 0.0938
+          },
+          "log_loss": {
+            "boot_mean": 1.4238,
+            "ci_low": 1.352,
+            "ci_high": 1.4975
+          }
+        },
+        "per_class_sensitivity_ci": [
+          {
+            "class": "Atopic Dermatitis",
+            "short": "AD",
+            "sensitivity_boot_mean": 0.1354,
+            "ci_low": 0.0,
+            "ci_high": 0.3333
+          },
+          {
+            "class": "Contact Dermatitis",
+            "short": "CD",
+            "sensitivity_boot_mean": 0.2723,
+            "ci_low": 0.19,
+            "ci_high": 0.3578
+          },
+          {
+            "class": "Eczema",
+            "short": "EC",
+            "sensitivity_boot_mean": 0.3469,
+            "ci_low": 0.2596,
+            "ci_high": 0.4364
+          },
+          {
+            "class": "Scabies",
+            "short": "SC",
+            "sensitivity_boot_mean": 0.6894,
+            "ci_low": 0.5934,
+            "ci_high": 0.7826
+          },
+          {
+            "class": "Seborrheic Dermatitis",
+            "short": "SD",
+            "sensitivity_boot_mean": 0.3337,
+            "ci_low": 0.1176,
+            "ci_high": 0.5625
+          },
+          {
+            "class": "Tinea Corporis",
+            "short": "TC",
+            "sensitivity_boot_mean": 0.5293,
+            "ci_low": 0.4091,
+            "ci_high": 0.6471
+          }
+        ],
+        "delta_b_minus_a": {
+          "accuracy": {
+            "delta_mean": 0.0579,
+            "ci_low": 0.0024,
+            "ci_high": 0.1154,
+            "p_value": 0.0484,
+            "p_value_display": "0.0484"
+          },
+          "balanced_accuracy": {
+            "delta_mean": 0.0302,
+            "ci_low": -0.0394,
+            "ci_high": 0.0973,
+            "p_value": 0.368,
+            "p_value_display": "0.3680"
+          },
+          "macro_f1": {
+            "delta_mean": 0.0441,
+            "ci_low": -0.0189,
+            "ci_high": 0.1041,
+            "p_value": 0.16,
+            "p_value_display": "0.1600",
+            "p_value_holm": 0.96,
+            "p_value_holm_display": "0.9600"
+          },
+          "macro_auroc": {
+            "delta_mean": 0.0586,
+            "ci_low": 0.0241,
+            "ci_high": 0.0939,
+            "p_value": 0.0004,
+            "p_value_display": "0.0004",
+            "p_value_holm": 0.0032,
+            "p_value_holm_display": "0.0032"
+          },
+          "ece": {
+            "delta_mean": 0.0208,
+            "ci_low": -0.024,
+            "ci_high": 0.0649,
+            "p_value": 0.3652,
+            "p_value_display": "0.3652"
+          },
+          "log_loss": {
+            "delta_mean": -0.1284,
+            "ci_low": -0.1968,
+            "ci_high": -0.0618,
+            "p_value": 0.0004,
+            "p_value_display": "0.0004"
+          }
+        }
+      }
     }
   }
 }

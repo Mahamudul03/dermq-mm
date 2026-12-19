@@ -598,7 +598,7 @@
       },
       "macro_auroc": {
         "boot_mean": 0.7074,
-        "ci_low": 0.6547,
+        "ci_low": 0.6546,
         "ci_high": 0.7581
       },
       "ece": {
@@ -691,5 +691,7 @@
         "ci_high": 0.6471
       }
     ]
-  }
+  },
+  "max_fold_unpack_logit_diff": 0.0,
+  "max_fold_gpu_vs_qat_logit_diff": 0.0
 }

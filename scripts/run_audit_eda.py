@@ -6,9 +6,9 @@ import json
 import sys
 from pathlib import Path
 
-from turboq_link.config import DEFAULT_DATASET_ROOT, RESULTS_DIR
-from turboq_link.data_audit import load_and_audit_cohort, save_audit_outputs
-from turboq_link.splits import (
+from dermq_mm.config import DEFAULT_DATASET_ROOT, RESULTS_DIR
+from dermq_mm.data_audit import load_and_audit_cohort, save_audit_outputs
+from dermq_mm.splits import (
     assign_naive_image_random_folds,
     assign_patient_grouped_folds,
     verify_fold_isolation,
@@ -16,7 +16,17 @@ from turboq_link.splits import (
 
 
 def main() -> None:
-    dataset_root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_DATASET_ROOT
+    if len(sys.argv) > 1:
+        dataset_root = Path(sys.argv[1])
+    elif DEFAULT_DATASET_ROOT is not None:
+        dataset_root = DEFAULT_DATASET_ROOT
+    else:
+        raise FileNotFoundError(
+            "Dataset root not provided. Pass it as a CLI argument or set the SKINDISNET_ROOT environment variable."
+        )
+    if not dataset_root.exists():
+        raise FileNotFoundError(f"SkinDisNet dataset directory does not exist: {dataset_root}")
+
     print(f"Auditing dataset at: {dataset_root}")
 
     df, report = load_and_audit_cohort(dataset_root)

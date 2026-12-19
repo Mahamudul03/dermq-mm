@@ -1,4 +1,4 @@
-# SkinDisNet-INT4: Leakage-Aware Patient-Wise Evaluation & 4-Bit Multimodal Edge Quantization for Smartphone Dermatology
+# DermQ-MM: Leakage-aware patient-wise evaluation of FP32/FP16/INT8/INT4 quantized multimodal mobile dermatology models on SkinDisNet.
 
 [![CI](https://github.com/Mahamudul03/turboq-link/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahamudul03/turboq-link/actions/workflows/ci.yml)
 [![Dashboard](https://img.shields.io/badge/Dashboard-GitHub_Pages-0E7C66)](https://mahamudul03.github.io/turboq-link/)

@@ -1,4 +1,4 @@
-# DermQ-MM
+# DermQ-MM: Leakage-aware patient-wise evaluation of FP32/FP16/INT8/INT4 quantized multimodal mobile dermatology models on SkinDisNet.
 
 **DermQ-MM** is a leakage-aware, patient-wise benchmark evaluating **FP32 → FP16 → INT8 (LSQ-QAT) → INT4 (LSQ-QAT)** quantization paired with compact clinical metadata fusion (`age`, `sex`, `anatomical site`) on **SkinDisNet v2** (`n = 416` patients, `1,710` unaugmented original clinical images, `6` diagnoses).
 

@@ -8,7 +8,7 @@ __pycache__/
 .ruff_cache/
 
 # Heavy raw images, local path manifests & transient caches (never redistribute patient photos)
-data/
+/data/
 .data_cache/
 artifacts/
 results/skindisnet_clean_cohort.csv

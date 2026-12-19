@@ -1,51 +1,51 @@
 (function () {
   const STAGES = [
     {
-      title: "Stage 1: Heavy-Tailed Weight Tensor (Naive Uniform 3-Bit Clipping)",
+      title: "Stage 1: FP32 Full-Precision Multimodal Ceiling",
       caption:
-        "Original Conv2d/Linear weights contain outlier magnitudes that force uniform 3-bit quantization grids wide, collapsing dense near-zero weights onto identical bins.",
+        "EfficientNet-B0 FP32 keeps 32 bits per weight (15.98 MB on disk), establishing our unquantized zero-leakage ceiling before edge compression.",
       specs: [
-        "Input block x in R^B (B = 32) exhibits non-uniform outlier tails.",
-        "Standard 8-level LSQ scale stretches step Delta = (max - min) / 7 across rare extremes.",
-        "Without rotation, low-magnitude dermatological texture filters suffer severe bin collapse.",
+        "Standard PyTorch float32 weights + compact FP32 clinical metadata MLP (Age, Sex, Site).",
+        "Patient-grouped 5-fold CV eliminates the 80.5% patient overlap observed in image-random splits.",
+        "Serves as the exact baseline denominator (1.00x) for all honest storage compression ratios.",
       ],
     },
     {
-      title: "Stage 2: Orthogonal Walsh-Hadamard + Rademacher Preconditioning",
+      title: "Stage 2: INT8 QAT Multimodal (High-Accuracy Integer Ceiling)",
       caption:
-        "Multiplying normalized weight blocks by an orthonormal Hadamard-Rademacher rotation y = H_B (d * x) spreads outliers evenly across coordinates while exactly preserving L2 norms.",
+        "256-level per-channel LSQ quantization shrinks disk storage to 4.82 MB (3.32x vs FP32) while matching or exceeding FP32 patient-level accuracy and calibration.",
       specs: [
-        "Orthonormal rotation R^T R = I_B converts heavy-tailed filters into isotropic sub-Gaussian coordinates.",
-        "Normalized coordinate RMS norm stored once per block with O(B log B) structured transform.",
-        "Outliers vanish statistically before any bit discretization occurs.",
+        "Verified exact CPU serialization diff = 0.00e+00 and GPU unpacked diff = 0.00e+00 across all 5 folds.",
+        "Saves 69.8% disk space relative to the matched FP32 baseline state_dict.",
+        "Strongest single-model accuracy ceiling among all evaluated leakage-free configurations.",
       ],
     },
     {
-      title: "Stage 3: Pairwise Polar Encoding (2-Bit Radius + 3-Bit Uniform Angle)",
+      title: "Stage 3: INT4 LSQ-QAT Multimodal (Recommended Pareto Knee)",
       caption:
-        "Consecutive pairs (y_{2k}, y_{2k+1}) convert cleanly to (r_k, theta_k). Angles theta_k lie uniformly on [-pi, pi] requiring zero scale overhead; 94%-clipped radii stay concentrated.",
+        "16-level uniform per-channel LSQ paired with FP32 clinical metadata compresses to 2.93 MB (5.45x vs FP32; 81.6% reduction) with zero bitpack drift.",
       specs: [
-        "Angle theta_k uses 8 midpoint levels (3 bits) across [-pi, pi] — zero data-dependent metadata.",
-        "Radius r_k uses 4 levels (2 bits) clipped at the 94th Rayleigh percentile.",
-        "Pair cost: (2 + 3) / 2 = 2.50 bits per parameter, leaving 0.50 bpw for QJL correction.",
+        "Quantized weight payload = 4.01 bpw; whole-model binary including metadata/BN/headers = 5.94 bpw.",
+        "Adding clinical metadata dramatically lifts both EfficientNet-B0 and MobileNetV3-Large over INT4 vision-only.",
+        "Knowledge Distillation (+KD) and Class-Balanced Focal Loss (+CB) improve AUROC and minority-class F1/sensitivity.",
       ],
     },
     {
-      title: "Stage 4: MMSE-Damped 1-Bit QJL Correction & Clinical Metadata Anchoring",
+      title: "Stage 4: Sub-4-Bit Boundary (3-Bit Naive vs Polar + 1-Bit QJL)",
       caption:
-        "A deterministic 1-bit Johnson-Lindenstrauss sketch S(y - y_hat) stores m = B/2 signs (0.50 bpw) scaled by exact shrinkage lambda* = 0.2414, preventing deep BatchNorm variance blow-up.",
+        "Dropping to 8 levels (3-bit) causes steep vision-only degradation. Adding Hadamard-Polar + 1-bit QJL preserves CPU serialization parity (0.00e+00) but adds header overhead and cross-hardware rounding jitter.",
       specs: [
-        "Total quantized payload: 2.50 (Polar) + 0.50 (1-Bit QJL) = strictly 3.00 bpw.",
-        "Analytical shrinkage lambda* = 1 / (1 + pi*B/(2m)) reduces single-layer error vs raw QJL from 0.488 to ~0.24.",
-        "High-precision FP32 clinical metadata gate anchors 3-bit visual logits with patient age, sex, and site.",
+        "TurboQ 3-bit multimodal (3.30 MB) is LARGER than INT4 multimodal (2.93 MB) while scoring lower.",
+        "Trigonometric Polar+QJL ops show non-zero CUDA-vs-CPU activation cliff jitter (~1.8-3.4 logits) on 3-bit grids.",
+        "Empirically, INT4 LSQ + metadata dominates all tested 3-bit schemes in size, accuracy, and hardware determinism.",
       ],
     },
   ];
 
   let bundle = null;
-  let activeStage = 0;
+  let activeStage = 2;
   let animT = 0;
-  let unitMode = "image";
+  let unitMode = "patient";
   let filterMode = "all";
 
   function fmt(v, d = 4) {
@@ -74,12 +74,12 @@
     const inf = bundle.patient_level_inference;
     const ch = bundle.cohort;
     document.querySelector("#inference-list").innerHTML = `
-      <li><span>Patient Age vs. Diagnosis (Kruskal-Wallis)</span><code>H=${inf.age_kruskal_wallis_H}, p=${inf.age_kruskal_wallis_p.toExponential(2)}</code></li>
-      <li><span>Anatomical Macro-Region (Patient Chi-Square)</span><code>V=${inf.macro_region_cramers_v}, p=${inf.macro_region_p.toExponential(2)}</code></li>
-      <li><span>Patient Sex vs. Diagnosis (Independence Check)</span><code>X2=${inf.sex_chi2}, p=${inf.sex_p.toFixed(3)}</code></li>
+      <li><span>Patient Age vs. Diagnosis (first / median)</span><code>H=${inf.age_kruskal_wallis_H} / ${inf.age_median_pat_kruskal_wallis_H ?? inf.age_kruskal_wallis_H}</code></li>
+      <li><span>Macro-Region Cramer's V (first / mode)</span><code>V=${inf.macro_region_cramers_v} / ${inf.macro_region_mode_cramers_v ?? inf.macro_region_cramers_v}</code></li>
+      <li><span>Patient Sex vs. Diagnosis</span><code>X2=${inf.sex_chi2}, p=${inf.sex_p.toFixed(3)}</code></li>
       <li><span>Exact MD5 Duplicate Captures</span><code>${ch.exact_duplicate_files} / ${ch.total_images} (0.0%)</code></li>
-      <li><span>Raw vs. Cleaned Anatomical Locations</span><code>${ch.raw_location_unique_count} -> ${ch.clean_location_unique_count} canonical</code></li>
-      <li><span>Offline Augmented Pool Excluded from Val/Test</span><code>${ch.offline_augmented_total.toLocaleString()} images isolated</code></li>
+      <li><span>Multi-Site / Multi-Region Patients</span><code>${ch.patients_with_multiple_locations} / ${ch.patients_with_multiple_macro_regions ?? "—"}</code></li>
+      <li><span>Offline Augmented Pool Isolated</span><code>${ch.offline_augmented_total.toLocaleString()} images excluded</code></li>
     `;
 
     document.querySelectorAll("#cohort .toggle-btn").forEach((btn) => {
@@ -94,7 +94,7 @@
         } else {
           const lp = bundle.splits.naive_image_random_5fold_leaky_patients;
           const lpct = bundle.splits.naive_image_random_5fold_leaky_pct;
-          box.innerHTML = `<strong class="text-warn">${lp} / 416 patients (${lpct}%) leak across train &amp; validation folds</strong> &middot; Inflates AUROC and invalidates generalization claims.`;
+          box.innerHTML = `<strong class="text-warn">${lp} / 416 patients (${lpct}%) leak across train &amp; test folds</strong> &middot; Inflates accuracy &amp; invalidates generalization.`;
         }
       });
     });
@@ -103,7 +103,8 @@
   function renderBenchmarks() {
     if (!bundle) return;
     const rows = (bundle.master_benchmark || []).filter((r) => {
-      if (filterMode === "heavy") return r.backbone === "resnet50" || r.backbone === "densenet121";
+      if (filterMode === "heavy") return r.backbone === "resnet50" || r.backbone === "mlp";
+      if (filterMode === "int4_focus") return String(r.id).includes("int4") || r.id === "effnet_b0_fp32_mm" || r.id === "effnet_b0_int8_mm";
       if (filterMode !== "all") return r.backbone === filterMode;
       return true;
     });
@@ -111,17 +112,16 @@
     const tbody = document.querySelector("#benchmark-table tbody");
     tbody.innerHTML = rows
       .map((r) => {
-        const isTQ = String(r.id).includes("turboq");
+        const isHero = r.id === "effnet_b0_int4_mm" || r.id === "effnet_b0_int4_mm_kd" || r.id === "effnet_b0_int4_mm_cb";
         const isLeaky = String(r.fold_col) !== "patient_fold";
-        const rowCls = isLeaky ? "warn-row" : isTQ ? "highlight-row" : "";
+        const rowCls = isLeaky ? "warn-row" : isHero ? "highlight-row" : "";
         const auc = unitMode === "patient" && r.pat_auc != null ? r.pat_auc : r.oof_auc;
         const f1 = unitMode === "patient" && r.pat_f1 != null ? r.pat_f1 : r.oof_f1;
-        const acc = unitMode === "patient" && r.pat_acc != null ? r.pat_acc : r.oof_acc;
-        const qBadge = String(r.quant_mode).includes("3bit") ? "badge-q3" : "badge-fp";
-        const sizeStr =
-          r.deployed_mb != null
-            ? `${Number(r.deployed_mb).toFixed(2)} MB (${Number(r.compression_x).toFixed(1)}x)`
-            : "—";
+        const acc = unitMode === "patient" && r.pat_acc != null ? r.pat_acc : r.oof_bal_acc;
+        const qBadge = r.quant_mode === "int4_qat" ? "badge-q3" : String(r.quant_mode).includes("3bit") ? "badge-warn" : "badge-fp";
+        const comp = r.compression_x_fp32 != null ? `${Number(r.compression_x_fp32).toFixed(2)}x` : "—";
+        const sizeStr = r.deployed_mb != null ? `${Number(r.deployed_mb).toFixed(2)} MB (${comp})` : "—";
+        const diffStr = r.max_unpack_diff != null ? Number(r.max_unpack_diff).toExponential(0) : "—";
         return `
           <tr class="${rowCls}">
             <td><strong>${r.label}</strong></td>
@@ -129,29 +129,32 @@
             <td>${r.multimodal ? "Yes" : "No"}</td>
             <td class="num"><strong>${fmt(auc, 4)}</strong></td>
             <td class="num">${fmt(f1, 4)}</td>
-            <td class="num">${fmt(r.oof_bal_acc != null && unitMode === "image" ? r.oof_bal_acc : acc, 4)}</td>
+            <td class="num">${fmt(acc, 4)}</td>
             <td class="num">${fmt(r.oof_ece, 4)}</td>
             <td class="num">${sizeStr}</td>
-            <td class="num">${r.cpu_ms != null ? `${Number(r.cpu_ms).toFixed(1)} ms` : "—"}</td>
+            <td class="num">${diffStr}</td>
           </tr>`;
       })
       .join("");
 
-    // Render paired contrasts
     const pc = bundle.paired_contrasts || {};
     const cBody = document.querySelector("#contrast-table tbody");
     cBody.innerHTML = Object.values(pc)
       .map((item) => {
-        const dAuc = item.delta_b_minus_a.macro_auroc;
-        const dF1 = item.delta_b_minus_a.macro_f1;
-        const dEce = item.delta_b_minus_a.ece;
+        const im = item.delta_b_minus_a.macro_auroc;
+        const pl = item.patient_level ? item.patient_level.delta_b_minus_a.macro_auroc : null;
+        const patTxt = pl
+          ? `${pl.delta_mean >= 0 ? "+" : ""}${fmt(pl.delta_mean, 4)} [${fmt(pl.ci_low, 4)}, ${fmt(pl.ci_high, 4)}]`
+          : "N/A (leaky split)";
+        const patP = pl ? (pl.p_value_holm_display || pl.p_value_display || fmt(pl.p_value, 4)) : "N/A";
+        const imgP = im.p_value_holm_display || im.p_value_display || fmt(im.p_value, 4);
         return `
           <tr>
             <td><strong>${item.description}</strong></td>
-            <td class="num">${dAuc.delta_mean >= 0 ? "+" : ""}${fmt(dAuc.delta_mean, 4)} [${fmt(dAuc.ci_low, 4)}, ${fmt(dAuc.ci_high, 4)}]</td>
-            <td class="num">${fmt(dAuc.p_value, 4)}</td>
-            <td class="num">${dF1.delta_mean >= 0 ? "+" : ""}${fmt(dF1.delta_mean, 4)} [${fmt(dF1.ci_low, 4)}, ${fmt(dF1.ci_high, 4)}]</td>
-            <td class="num">${dEce.delta_mean >= 0 ? "+" : ""}${fmt(dEce.delta_mean, 4)} [${fmt(dEce.ci_low, 4)}, ${fmt(dEce.ci_high, 4)}]</td>
+            <td class="num">${patTxt}</td>
+            <td class="num">${patP}</td>
+            <td class="num">${im.delta_mean >= 0 ? "+" : ""}${fmt(im.delta_mean, 4)} [${fmt(im.ci_low, 4)}, ${fmt(im.ci_high, 4)}]</td>
+            <td class="num">${imgP}</td>
           </tr>`;
       })
       .join("");
@@ -159,20 +162,23 @@
 
   function renderClassProfile(modelId) {
     if (!bundle || !bundle.per_model_details || !bundle.per_model_details[modelId]) return;
-    const det = bundle.per_model_details[modelId].oof_image_metrics_cal;
+    const raw = bundle.per_model_details[modelId];
+    const det = unitMode === "patient" && raw.oof_patient_metrics_cal ? raw.oof_patient_metrics_cal : raw.oof_image_metrics_cal;
+    const ciList = unitMode === "patient" && raw.patient_level_bootstrap ? raw.patient_level_bootstrap.per_class_sensitivity_ci : null;
     const tbody = document.querySelector("#class-metrics-table tbody");
     tbody.innerHTML = det.per_class
-      .map(
-        (c) => `
+      .map((c, idx) => {
+        const ciStr = ciList && ciList[idx] ? ` [${ciList[idx].ci_low.toFixed(3)}, ${ciList[idx].ci_high.toFixed(3)}]` : "";
+        return `
       <tr>
         <td><strong>${c.class}</strong> (${c.short})</td>
         <td class="num">${c.support}</td>
         <td class="num">${fmt(c.auroc, 4)}</td>
         <td class="num">${fmt(c.f1, 4)}</td>
-        <td class="num">${fmt(c.recall_sensitivity, 4)}</td>
+        <td class="num">${fmt(c.recall_sensitivity, 3)}${ciStr}</td>
         <td class="num">${fmt(c.specificity, 4)}</td>
-      </tr>`
-      )
+      </tr>`;
+      })
       .join("");
 
     const cm = det.confusion_matrix;
@@ -198,16 +204,16 @@
     if (!bundle) return;
     const rows = bundle.master_benchmark || [];
     const find = (id) => rows.find((r) => r.id === id);
-    const tq = find("effnet_b0_turboq3_mm");
+    const i4 = find("effnet_b0_int4_mm");
     const fp = find("effnet_b0_fp32_mm");
-    if (tq) {
-      document.querySelector("#kpi-turboq-auc").textContent = `${fmt(tq.oof_auc, 3)}`;
-      document.querySelector("#kpi-turboq-sub").textContent = fp
-        ? `3-bit TurboQ-Link vs FP32 ${fmt(fp.oof_auc, 3)} OOF AUROC`
-        : "3-bit TurboQ-Link OOF Macro-AUROC";
-      if (tq.deployed_mb != null) {
-        document.querySelector("#kpi-packed-mb").textContent = `${Number(tq.deployed_mb).toFixed(2)} MB`;
-        document.querySelector("#kpi-compress").textContent = `${Number(tq.compression_x).toFixed(1)}x vs FP32 (${Number(tq.eff_bpw_payload).toFixed(2)} bpw payload)`;
+    if (i4) {
+      document.querySelector("#kpi-int4-auc").textContent = `${fmt(i4.pat_auc, 3)}`;
+      document.querySelector("#kpi-int4-sub").textContent = fp
+        ? `INT4 Patient AUROC vs FP32 ${fmt(fp.pat_auc, 3)}`
+        : "INT4 Patient Macro-AUROC";
+      if (i4.deployed_mb != null) {
+        document.querySelector("#kpi-packed-mb").textContent = `${Number(i4.deployed_mb).toFixed(2)} MB`;
+        document.querySelector("#kpi-compress").textContent = `${Number(i4.compression_x_fp32).toFixed(2)}x vs FP32 (${Number(i4.eff_bpw_payload).toFixed(2)} payload bpw)`;
       }
     }
     const lp = bundle.splits.naive_image_random_5fold_leaky_patients;
@@ -224,143 +230,74 @@
     (bundle.master_benchmark || []).forEach((r) => (labelMap[r.id] = r.label));
     const keys = Object.keys(details);
     sel.innerHTML = keys
-      .map((k) => `<option value="${k}" ${k === "effnet_b0_turboq3_mm" ? "selected" : ""}>${labelMap[k] || k}</option>`)
+      .map((k) => `<option value="${k}" ${k === "effnet_b0_int4_mm" ? "selected" : ""}>${labelMap[k] || k}</option>`)
       .join("");
     sel.addEventListener("change", () => renderClassProfile(sel.value));
     if (keys.length) renderClassProfile(sel.value);
   }
 
-  function drawPolarCanvas() {
-    const canvas = document.getElementById("polar-canvas");
+  function drawBitCanvas() {
+    const canvas = document.getElementById("bit-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Subtle coordinate grid
     ctx.strokeStyle = "#e8e5dc";
     ctx.lineWidth = 1;
-    for (let x = 40; x < w; x += 40) {
-      ctx.beginPath();
-      ctx.moveTo(x, 16);
-      ctx.lineTo(x, h - 16);
-      ctx.stroke();
+    for (let x = 40; x < w; x += 50) {
+      ctx.beginPath(); ctx.moveTo(x, 22); ctx.lineTo(x, h - 42); ctx.stroke();
     }
-    for (let y = 30; y < h; y += 40) {
-      ctx.beginPath();
-      ctx.moveTo(16, y);
-      ctx.lineTo(w - 16, y);
-      ctx.stroke();
+    for (let y = 32; y < h - 40; y += 44) {
+      ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(w - 24, y); ctx.stroke();
     }
 
-    const cx = w * 0.5;
-    const cy = h * 0.52;
-    ctx.strokeStyle = "#94a3b8";
-    ctx.beginPath();
-    ctx.moveTo(30, cy);
-    ctx.lineTo(w - 30, cy);
-    ctx.moveTo(cx, 24);
-    ctx.lineTo(cx, h - 24);
-    ctx.stroke();
-
-    const rawPts = [
-      [1.8, 0.25], [-0.4, 0.3], [0.22, -0.35], [-1.65, -0.2], [0.35, 0.28],
-      [-0.3, -0.32], [0.18, 0.42], [0.45, -0.18], [-0.24, 0.15], [0.12, -0.25],
-      [1.45, -0.12], [-0.35, 0.26], [0.28, 0.22], [-0.15, -0.4], [0.32, -0.28], [-1.3, 0.35],
+    const bars = [
+      { label: "FP32 MM", mb: 15.98, col: "#1d4e89", bits: "32b" },
+      { label: "INT8 MM", mb: 4.82, col: "#2d7d7d", bits: "8b" },
+      { label: "INT4 MM", mb: 2.93, col: "#0e7c66", bits: "4b" },
+      { label: "TurboQ 3b", mb: 3.30, col: "#6d597a", bits: "3b+QJL" },
+      { label: "Naive 3b", mb: 2.46, col: "#c84b31", bits: "3b" },
     ];
+    const maxW = w - 180;
+    const pulse = 0.96 + 0.04 * Math.sin(animT * 0.05);
 
-    const rotPts = rawPts.map(([x, y]) => {
-      const ang = 0.785; // 45-deg Hadamard orthogonal proxy
-      return [(x * Math.cos(ang) - y * Math.sin(ang)) * 0.68, (x * Math.sin(ang) + y * Math.cos(ang)) * 0.68];
+    bars.forEach((b, idx) => {
+      const y = 42 + idx * 50;
+      const isActive =
+        (activeStage === 0 && idx === 0) ||
+        (activeStage === 1 && idx === 1) ||
+        (activeStage === 2 && idx === 2) ||
+        (activeStage === 3 && idx >= 3);
+      const len = Math.max(20, (b.mb / 16.5) * maxW) * (isActive ? pulse : 1);
+      ctx.fillStyle = "#14212b";
+      ctx.font = isActive ? "600 12px 'IBM Plex Sans'" : "500 12px 'IBM Plex Sans'";
+      ctx.textAlign = "left";
+      ctx.fillText(b.label, 14, y + 18);
+
+      ctx.fillStyle = b.col;
+      ctx.globalAlpha = isActive ? 1.0 : 0.35;
+      ctx.fillRect(104, y, len, 26);
+      ctx.globalAlpha = 1.0;
+
+      ctx.fillStyle = "#14212b";
+      ctx.font = "600 11.5px 'JetBrains Mono'";
+      ctx.fillText(`${b.mb.toFixed(2)} MB (${b.bits})`, 112 + len, y + 17);
     });
 
-    const scalePx = 92;
-    // Polar sector lines in stages 2 & 3
-    if (activeStage >= 2) {
-      ctx.strokeStyle = "rgba(14, 124, 102, 0.25)";
-      for (let k = 0; k < 8; k++) {
-        const a = (k * Math.PI) / 4;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + Math.cos(a) * 145, cy - Math.sin(a) * 145);
-        ctx.stroke();
-      }
-      [42, 84, 126].forEach((rad) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        ctx.stroke();
-      });
-    }
-
-    const blend = 0.5 + 0.5 * Math.sin(animT * 0.035);
-    rawPts.forEach((raw, idx) => {
-      const rot = rotPts[idx];
-      let px = raw[0];
-      let py = raw[1];
-      if (activeStage === 1) {
-        px = raw[0] + (rot[0] - raw[0]) * blend;
-        py = raw[1] + (rot[1] - raw[1]) * blend;
-      } else if (activeStage >= 2) {
-        px = rot[0];
-        py = rot[1];
-      }
-
-      const sx = cx + px * scalePx;
-      const sy = cy - py * scalePx;
-
-      // Polar quantized projection
-      const r = Math.hypot(px, py);
-      const th = Math.atan2(py, px);
-      const rQ = Math.min(3, Math.round((r / 1.45) * 3)) * (1.45 / 3);
-      const thStep = (Math.PI * 2) / 8;
-      const thQ = -Math.PI + (Math.min(7, Math.max(0, Math.round((th + Math.PI) / thStep - 0.5))) + 0.5) * thStep;
-      const qx = rQ * Math.cos(thQ);
-      const qy = rQ * Math.sin(thQ);
-
-      if (activeStage === 2) {
-        ctx.strokeStyle = "rgba(212, 136, 42, 0.45)";
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(cx + qx * scalePx, cy - qy * scalePx);
-        ctx.stroke();
-
-        ctx.fillStyle = "#0e7c66";
-        ctx.beginPath();
-        ctx.arc(cx + qx * scalePx, cy - qy * scalePx, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (activeStage === 3) {
-        // Residual vector damped towards true coordinate
-        const rx = qx + (px - qx) * 0.42;
-        const ry = qy + (py - qy) * 0.42;
-        ctx.strokeStyle = "#d4882a";
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(cx + qx * scalePx, cy - qy * scalePx);
-        ctx.lineTo(cx + rx * scalePx, cy - ry * scalePx);
-        ctx.stroke();
-        ctx.lineWidth = 1;
-
-        ctx.fillStyle = "#0e7c66";
-        ctx.beginPath();
-        ctx.arc(cx + rx * scalePx, cy - ry * scalePx, 5, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.fillStyle = activeStage === 0 && Math.abs(px) > 1.0 ? "#c84b31" : "#1d4e89";
-        ctx.beginPath();
-        ctx.arc(sx, sy, 4.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
+    ctx.fillStyle = "#4b5d6b";
+    ctx.font = "11px 'IBM Plex Sans'";
+    ctx.fillText("Actual on-disk EfficientNet-B0 multimodal artifact size (.pth / .tq3)", 14, h - 14);
 
     animT += 1;
-    requestAnimationFrame(drawPolarCanvas);
+    requestAnimationFrame(drawBitCanvas);
   }
 
   function setStage(idx) {
     activeStage = idx;
     const st = STAGES[idx];
-    document.querySelectorAll("#pipeline-steps .stage-btn").forEach((b, i) => {
+    document.querySelectorAll("#precision-steps .stage-btn").forEach((b, i) => {
       b.classList.toggle("active", i === idx);
     });
     document.querySelector("#stage-caption").textContent = st.caption;
@@ -370,11 +307,11 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    document.querySelectorAll("#pipeline-steps .stage-btn").forEach((b) => {
+    document.querySelectorAll("#precision-steps .stage-btn").forEach((b) => {
       b.addEventListener("click", () => setStage(Number(b.getAttribute("data-stage"))));
     });
-    setStage(0);
-    drawPolarCanvas();
+    setStage(2);
+    drawBitCanvas();
 
     document.querySelectorAll("#backbone-filters .pill").forEach((b) => {
       b.addEventListener("click", () => {
@@ -391,6 +328,8 @@
         b.classList.add("active");
         unitMode = b.getAttribute("data-unit");
         renderBenchmarks();
+        const sel = document.querySelector("#model-select");
+        if (sel && sel.value) renderClassProfile(sel.value);
       });
     });
 

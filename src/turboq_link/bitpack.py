@@ -190,8 +190,16 @@ def pack_model_tq3(model: nn.Module, out_path: Path | None = None) -> dict[str, 
 
             if isinstance(mod.a_quant, LSQQuantizer):
                 handled_param_ids.add(id(mod.a_quant.scale))
-                as_bytes = mod.a_quant.scale.detach().cpu().to(torch.float32).numpy().tobytes()
-                az_bytes = mod.a_quant.zero_point.detach().cpu().to(torch.uint8).numpy().tobytes()
+                as_bytes = mod.a_quant.scale.abs().clamp(min=1e-6).detach().cpu().to(torch.float32).numpy().tobytes()
+                az_bytes = (
+                    mod.a_quant.zero_point.round()
+                    .clamp(0, mod.a_quant.qmax)
+                    .detach()
+                    .cpu()
+                    .to(torch.uint8)
+                    .numpy()
+                    .tobytes()
+                )
                 total_params += mod.a_quant.scale.numel()
                 manifest.append(
                     {
@@ -359,6 +367,7 @@ def unpack_tq3_into_model(template_model: nn.Module, tq3_path: Path) -> nn.Modul
                 mod.a_quant.scale.copy_(sc.to(mod.a_quant.scale.dtype))
                 mod.a_quant.zero_point.copy_(zp.to(mod.a_quant.zero_point.dtype))
                 mod.a_quant.initialized.fill_(True)
+                mod.a_quant._is_initialized = True
 
         elif kind in ("fp16_named_param", "fp32_named_param"):
             p_bytes = _read(entry["len"])

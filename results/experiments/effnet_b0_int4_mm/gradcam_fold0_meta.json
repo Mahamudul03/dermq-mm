@@ -1,0 +1,44 @@
+[
+  {
+    "Image_id": "AD (26)",
+    "Patient_id": "P_007",
+    "label_name": "Atopic Dermatitis",
+    "prob_pred": 0.036607157438993454,
+    "pred_idx": 3
+  },
+  {
+    "Image_id": "CD (15)",
+    "Patient_id": "P_019",
+    "label_name": "Contact Dermatitis",
+    "prob_pred": 0.29203611612319946,
+    "pred_idx": 2
+  },
+  {
+    "Image_id": "EC (4)",
+    "Patient_id": "P_127",
+    "label_name": "Eczema",
+    "prob_pred": 0.5573953986167908,
+    "pred_idx": 2
+  },
+  {
+    "Image_id": "SC (57)",
+    "Patient_id": "P_252",
+    "label_name": "Scabies",
+    "prob_pred": 0.6613101363182068,
+    "pred_idx": 3
+  },
+  {
+    "Image_id": "SD (1)",
+    "Patient_id": "P_331",
+    "label_name": "Seborrheic Dermatitis",
+    "prob_pred": 0.3889477849006653,
+    "pred_idx": 4
+  },
+  {
+    "Image_id": "TC (1)",
+    "Patient_id": "P_349",
+    "label_name": "Tinea Corporis",
+    "prob_pred": 0.08902409672737122,
+    "pred_idx": 2
+  }
+]

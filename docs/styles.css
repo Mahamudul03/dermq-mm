@@ -382,13 +382,20 @@ h3 {
 
 .stat-list li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 8px 10px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 13px;
+  min-width: 0;
+}
+
+.stat-list span {
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .stat-list code {

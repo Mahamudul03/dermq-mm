@@ -78,7 +78,10 @@ class LSQQuantizer(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if not self._is_initialized:
-            self.init_from_tensor(x.detach().float())
+            if bool(self.initialized.item()):
+                self._is_initialized = True
+            else:
+                self.init_from_tensor(x.detach().float())
         if not self.per_channel:
             # Activation quantization: track running EMA range during training and apply STE bypass
             # to avoid retaining O(N_act) float32 intermediate scale-division graphs in 4 GB VRAM.
@@ -102,7 +105,15 @@ class LSQQuantizer(nn.Module):
                 z = self.zero_point.round().clamp(0, self.qmax).view(1)
                 q = (x_f / s + z).round().clamp(0.0, float(self.qmax))
                 x_hat = ((q - z) * s).to(orig_dtype)
+            if not torch.is_grad_enabled():
+                return x_hat
             return (x_hat - x).detach() + x
+
+        if not torch.is_grad_enabled():
+            q_codes, s_u, z_u = self.quantize_codes(x.detach().float())
+            s = self._reshape_param(s_u, x)
+            z = self._reshape_param(z_u.to(torch.float32), x)
+            return ((q_codes.to(torch.float32) - z) * s).to(x.dtype)
 
         with torch.amp.autocast("cuda", enabled=False):
             x_f = x.float()
@@ -261,6 +272,8 @@ class PolarQJLQuantizer(nn.Module):
                 x_hat_2d = x_hat_2d[:, :-pad]
             x_hat = x_hat_2d.view(*orig_shape).to(orig_dtype)
 
+        if not torch.is_grad_enabled():
+            return x_hat
         return (x_hat - x).detach() + x
 
     @torch.no_grad()

@@ -20,7 +20,10 @@ from turboq_link.dataset import FoldMetadataEncoder
 from turboq_link.metrics import (
     aggregate_patient_level_predictions,
     bootstrap_patient_clusters,
+    bootstrap_patient_level_paired,
     compute_multiclass_metrics,
+    format_p_value,
+    holm_bonferroni_adjust,
 )
 from turboq_link.models import TurboQLinkModel, count_quantized_layers
 from turboq_link.quantization import PolarQJLQuantizer
@@ -29,6 +32,7 @@ from turboq_link.splits import (
     get_nested_fold_indices,
     verify_fold_isolation,
 )
+from turboq_link.trainer import compute_effective_class_weights
 
 
 def _make_synthetic_cohort() -> pd.DataFrame:
@@ -182,3 +186,45 @@ def test_metrics_and_patient_cluster_bootstrap() -> None:
 
     boot = bootstrap_patient_clusters(pids, labels, pa, pb, n_boot=50, seed=7)
     assert boot["delta_b_minus_a"]["macro_auroc"]["delta_mean"] > 0.0
+    assert "p_value_display" in boot["delta_b_minus_a"]["macro_auroc"]
+
+    # Unit-weight patient-level paired bootstrap + Holm-Bonferroni + p-value formatting
+    pat_boot = bootstrap_patient_level_paired(
+        pat_df["label_idx"].to_numpy(),
+        pat_df[pcols].to_numpy(),
+        n_boot=80,
+        seed=9,
+    )
+    assert len(pat_boot["per_class_sensitivity_ci"]) == 6
+    adj = holm_bonferroni_adjust([0.001, 0.04, 0.5])
+    assert adj == [0.003, 0.08, 0.5]
+    p_num, p_disp = format_p_value(0, 5000)
+    assert p_num > 0.0 and p_disp == "< 0.0004"
+
+
+def test_int4_exact_roundtrip_and_effective_weights(tmp_path: Path) -> None:
+    model = TurboQLinkModel(
+        backbone_name="efficientnet_b0",
+        meta_dim=12,
+        quant_mode="int4_qat",
+        multimodal=True,
+        pretrained=False,
+    )
+    model.train()
+    x_img = torch.randn(4, 3, 224, 224)
+    x_meta = torch.randn(4, 12)
+    _ = model(x_img, x_meta)  # initialize LSQ EMA scales
+    model.eval()
+    with torch.no_grad():
+        y_before = model(x_img, x_meta)
+
+    q4_path = tmp_path / "eff_int4.tq3"
+    stats = pack_model_tq3(model, out_path=q4_path)
+    assert stats["tq3_packed_mb"] < 3.5
+    unpacked = unpack_tq3_into_model(model, q4_path)
+    with torch.no_grad():
+        y_after = unpacked(x_img, x_meta)
+    assert torch.allclose(y_before, y_after, atol=1e-5, rtol=1e-5)
+
+    w = compute_effective_class_weights(np.array([0] * 5 + [1] * 50), num_classes=2)
+    assert w[0] > w[1]

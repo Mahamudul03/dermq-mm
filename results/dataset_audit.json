@@ -92,6 +92,7 @@
     "patients_with_multiple_ages": 6,
     "patients_with_multiple_sexes": 0,
     "patients_with_multiple_locations": 77,
+    "patients_with_multiple_macro_regions": 32,
     "image_resolution_unique": [
       "512x512"
     ],
@@ -122,7 +123,17 @@
     "top8_location_chi2": 254.652,
     "top8_location_dof": 40,
     "top8_location_p": 4.794898198989166e-33,
-    "top8_location_cramers_v": 0.35
+    "top8_location_cramers_v": 0.35,
+    "age_median_pat_kruskal_wallis_H": 60.718,
+    "age_median_pat_kruskal_wallis_p": 8.638094491511376e-12,
+    "macro_region_mode_chi2": 181.931,
+    "macro_region_mode_dof": 15,
+    "macro_region_mode_p": 9.693486852357178e-31,
+    "macro_region_mode_cramers_v": 0.382,
+    "top8_location_mode_chi2": 237.632,
+    "top8_location_mode_dof": 40,
+    "top8_location_mode_p": 6.475668689726083e-30,
+    "top8_location_mode_cramers_v": 0.338
   },
   "class_summary": [
     {

@@ -18,6 +18,12 @@ results/skindisnet_clean_cohort.csv
 *.tq3
 *.zip
 
+# Local-only manuscripts and offline deliverables (keep off public repo)
+paper/*.docx
+paper/*.pdf
+paper/build_manuscript.py
+paper/export_pdf.ps1
+
 # Office / OS noise
 ~$*.docx
 .DS_Store

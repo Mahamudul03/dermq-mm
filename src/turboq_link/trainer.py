@@ -41,6 +41,11 @@ class TrainConfig:
     grad_clip: float = 2.0
     num_workers: int = 0
     seed: int = 42
+    loss_type: str = "weighted_ce"  # "weighted_ce" | "focal_cb"
+    focal_gamma: float = 1.5
+    cb_beta: float = 0.995
+    kd_alpha: float = 0.0
+    kd_temp: float = 3.0
 
 
 def compute_mild_class_weights(labels: np.ndarray, num_classes: int) -> torch.Tensor:
@@ -51,6 +56,33 @@ def compute_mild_class_weights(labels: np.ndarray, num_classes: int) -> torch.Te
     weights = np.clip(np.sqrt(raw), 0.70, 2.50)
     weights = weights / np.mean(weights)
     return torch.tensor(weights, dtype=torch.float32)
+
+
+def compute_effective_class_weights(labels: np.ndarray, num_classes: int, beta: float = 0.995) -> torch.Tensor:
+    """Cui et al. effective-number class weighting for long-tail dermatology cohorts."""
+    counts = np.bincount(labels, minlength=num_classes).astype(np.float64)
+    counts = np.maximum(counts, 1.0)
+    effective_num = 1.0 - np.power(beta, counts)
+    weights = (1.0 - beta) / np.maximum(effective_num, 1e-8)
+    weights = np.clip(weights / np.mean(weights), 0.50, 3.50)
+    weights = weights / np.mean(weights)
+    return torch.tensor(weights, dtype=torch.float32)
+
+
+class _FocalCrossEntropyLoss(nn.Module):
+    """Multi-class class-balanced focal cross-entropy loss."""
+
+    def __init__(self, weight: torch.Tensor, gamma: float = 1.5) -> None:
+        super().__init__()
+        self.register_buffer("weight", weight)
+        self.gamma = float(gamma)
+
+    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        log_probs = F.log_softmax(logits, dim=-1)
+        ce = F.nll_loss(log_probs, targets, reduction="none")
+        pt = torch.exp(-ce).clamp(min=1e-6, max=1.0)
+        alpha_t = self.weight[targets]
+        return (alpha_t * ((1.0 - pt) ** self.gamma) * ce).mean()
 
 
 def _split_param_groups(model: nn.Module, lr_backbone: float, lr_head: float, wd: float) -> list[dict[str, Any]]:
@@ -348,6 +380,7 @@ def train_and_evaluate_fold_fast(
     cfg: TrainConfig,
     device: torch.device,
     is_meta_only: bool = False,
+    teacher_model: nn.Module | None = None,
 ) -> dict[str, Any]:
     """GPU-accelerated training loop eliminating PIL CPU bottlenecks while preserving exact protocol."""
     set_global_seed(cfg.seed)
@@ -370,11 +403,25 @@ def train_and_evaluate_fold_fast(
             xi0 = eval_tf(imgs_u8[b0].to(device)) if not is_meta_only else torch.empty((len(b0), 1), device=device)
             _ = model(xi0, tr_m_t[: len(b0)])
 
-    cls_weights = compute_mild_class_weights(tr_labels, num_classes).to(device)
-    criterion = nn.CrossEntropyLoss(weight=cls_weights)
+    if cfg.loss_type == "focal_cb":
+        cls_weights = compute_effective_class_weights(tr_labels, num_classes, beta=cfg.cb_beta).to(device)
+        criterion: nn.Module = _FocalCrossEntropyLoss(weight=cls_weights, gamma=cfg.focal_gamma).to(device)
+    else:
+        cls_weights = compute_mild_class_weights(tr_labels, num_classes).to(device)
+        criterion = nn.CrossEntropyLoss(weight=cls_weights)
+
+    if teacher_model is not None and cfg.kd_alpha > 0.0:
+        teacher_model = teacher_model.to(device).eval()
+        for p in teacher_model.parameters():
+            p.requires_grad_(False)
     groups = _split_param_groups(model, cfg.lr_backbone, cfg.lr_head, cfg.weight_decay)
     optimizer = torch.optim.AdamW(groups)
-    use_amp = (device.type == "cuda") and (not is_meta_only)
+    use_amp = (
+        (device.type == "cuda")
+        and (not is_meta_only)
+        and ("1650" not in torch.cuda.get_device_name(device))
+        and ("1660" not in torch.cuda.get_device_name(device))
+    )
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
     def lr_lambda(ep: int) -> float:
@@ -408,7 +455,19 @@ def train_and_evaluate_fold_fast(
             optimizer.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", enabled=use_amp):
                 logits = model(xi, xm)
-                loss = criterion(logits, y)
+                base_loss = criterion(logits, y)
+                if teacher_model is not None and cfg.kd_alpha > 0.0:
+                    with torch.no_grad():
+                        t_logits = teacher_model(xi, xm)
+                    t_scale = float(cfg.kd_temp)
+                    kd_loss = F.kl_div(
+                        F.log_softmax(logits.float() / t_scale, dim=-1),
+                        F.softmax(t_logits.float() / t_scale, dim=-1),
+                        reduction="batchmean",
+                    ) * (t_scale * t_scale)
+                    loss = (1.0 - cfg.kd_alpha) * base_loss + cfg.kd_alpha * kd_loss
+                else:
+                    loss = base_loss
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)

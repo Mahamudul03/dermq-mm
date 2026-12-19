@@ -121,6 +121,20 @@ def hamming_distance(h1: int, h2: int) -> int:
     return (h1 ^ h2).bit_count()
 
 
+def _sorted_mode(series: pd.Series) -> Any:
+    """Deterministic mode breaking ties lexicographically."""
+    vc = series.value_counts(dropna=True)
+    if vc.empty:
+        return series.iloc[0]
+    max_cnt = vc.iloc[0]
+    top_vals = sorted(str(idx) for idx, cnt in vc.items() if cnt == max_cnt)
+    chosen = top_vals[0]
+    for v in series:
+        if str(v) == chosen:
+            return v
+    return vc.index[0]
+
+
 def load_and_audit_cohort(dataset_root: Path) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Load SkinDisNet_2 metadata, verify files, detect duplicates, and return clean table + audit report."""
     meta_path = dataset_root / "SkinDisNet_Metadata.csv"
@@ -225,18 +239,22 @@ def load_and_audit_cohort(dataset_root: Path) -> tuple[pd.DataFrame, dict[str, A
                             }
                         )
 
-    # Check within-patient consistency
+    # Check within-patient consistency ("first" baseline + deterministic "mode" sensitivity)
     pat_agg = df.groupby("Patient_id", as_index=False).agg(
         n_images=("Image_id", "count"),
         n_diagnoses=("label_name", "nunique"),
         diagnosis=("label_name", "first"),
         age_years=("age_years", "first"),
+        age_median_pat=("age_years", "median"),
         n_ages=("age_years", "nunique"),
         sex_clean=("sex_clean", "first"),
         n_sexes=("sex_clean", "nunique"),
         location_clean=("location_clean", "first"),
+        location_mode=("location_clean", _sorted_mode),
         n_locations=("location_clean", "nunique"),
         macro_region=("macro_region", "first"),
+        macro_region_mode=("macro_region", _sorted_mode),
+        n_macro_regions=("macro_region", "nunique"),
     )
 
     # Count offline Augmented directory for leakage-risk documentation only
@@ -271,6 +289,20 @@ def load_and_audit_cohort(dataset_root: Path) -> tuple[pd.DataFrame, dict[str, A
     loc_ct = pd.crosstab(pat_agg["diagnosis"], pat_agg["loc_top8"])
     chi2_loc, p_loc, dof_loc, _ = stats.chi2_contingency(loc_ct)
     cramers_v_loc = float(np.sqrt(chi2_loc / (n_pat * (min(loc_ct.shape) - 1))))
+
+    # Sensitivity checks using patient-level deterministic mode & median age
+    reg_mode_ct = pd.crosstab(pat_agg["diagnosis"], pat_agg["macro_region_mode"])
+    chi2_reg_mode, p_reg_mode, dof_reg_mode, _ = stats.chi2_contingency(reg_mode_ct)
+    cramers_v_reg_mode = float(np.sqrt(chi2_reg_mode / (n_pat * (min(reg_mode_ct.shape) - 1))))
+
+    top_locs_mode = pat_agg["location_mode"].value_counts().head(8).index.tolist()
+    pat_agg["loc_mode_top8"] = pat_agg["location_mode"].where(pat_agg["location_mode"].isin(top_locs_mode), "Other")
+    loc_mode_ct = pd.crosstab(pat_agg["diagnosis"], pat_agg["loc_mode_top8"])
+    chi2_loc_mode, p_loc_mode, dof_loc_mode, _ = stats.chi2_contingency(loc_mode_ct)
+    cramers_v_loc_mode = float(np.sqrt(chi2_loc_mode / (n_pat * (min(loc_mode_ct.shape) - 1))))
+
+    age_mode_groups = [pat_agg.loc[pat_agg["diagnosis"] == c, "age_median_pat"].to_numpy() for c in CLASS_NAMES]
+    kw_mode_stat, kw_mode_p = stats.kruskal(*age_mode_groups)
 
     # Per-class descriptive table (Table 1 of manuscript)
     class_summary: list[dict[str, Any]] = []
@@ -327,6 +359,7 @@ def load_and_audit_cohort(dataset_root: Path) -> tuple[pd.DataFrame, dict[str, A
             "patients_with_multiple_ages": int((pat_agg["n_ages"] > 1).sum()),
             "patients_with_multiple_sexes": int((pat_agg["n_sexes"] > 1).sum()),
             "patients_with_multiple_locations": int((pat_agg["n_locations"] > 1).sum()),
+            "patients_with_multiple_macro_regions": int((pat_agg["n_macro_regions"] > 1).sum()),
             "image_resolution_unique": sorted({f"{w}x{h}" for w, h in zip(widths, heights)}),
             "mean_image_kb": round(float(np.mean(file_sizes) / 1024.0), 1),
             "offline_augmented_total": aug_count,
@@ -349,6 +382,16 @@ def load_and_audit_cohort(dataset_root: Path) -> tuple[pd.DataFrame, dict[str, A
             "top8_location_dof": int(dof_loc),
             "top8_location_p": float(p_loc),
             "top8_location_cramers_v": round(cramers_v_loc, 3),
+            "age_median_pat_kruskal_wallis_H": round(float(kw_mode_stat), 3),
+            "age_median_pat_kruskal_wallis_p": float(kw_mode_p),
+            "macro_region_mode_chi2": round(float(chi2_reg_mode), 3),
+            "macro_region_mode_dof": int(dof_reg_mode),
+            "macro_region_mode_p": float(p_reg_mode),
+            "macro_region_mode_cramers_v": round(cramers_v_reg_mode, 3),
+            "top8_location_mode_chi2": round(float(chi2_loc_mode), 3),
+            "top8_location_mode_dof": int(dof_loc_mode),
+            "top8_location_mode_p": float(p_loc_mode),
+            "top8_location_mode_cramers_v": round(cramers_v_loc_mode, 3),
         },
         "class_summary": class_summary,
         "location_normalization": {

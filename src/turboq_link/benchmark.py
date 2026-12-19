@@ -58,14 +58,16 @@ def benchmark_model_artifact(
     meta_dim: int,
     tmp_dir: Path,
     run_gpu: bool = True,
+    fp32_baseline_mb: float | None = None,
 ) -> dict[str, Any]:
-    """Measure real .pth MB, packed .tq3 MB (if quantized), unpack consistency, and CPU/GPU latency."""
+    """Measure real .pth MB, packed .tq3 MB, unpack logit parity, and CPU/GPU latency of deployed model."""
     tmp_dir.mkdir(parents=True, exist_ok=True)
     cpu_model = copy.deepcopy(model).cpu().eval()
 
     pth_path = tmp_dir / f"{name}.pth"
     torch.save(cpu_model.state_dict(), pth_path)
     pth_mb = round(pth_path.stat().st_size / (1024.0 * 1024.0), 4)
+    ref_fp32_mb = float(fp32_baseline_mb) if fp32_baseline_mb is not None else pth_mb
 
     n_params = sum(p.numel() for p in cpu_model.parameters())
     fp32_weight_mb = round((n_params * 4) / (1024.0 * 1024.0), 4)
@@ -77,42 +79,47 @@ def benchmark_model_artifact(
     if is_quantized:
         tq3_path = tmp_dir / f"{name}.tq3"
         pack_stats = pack_model_tq3(cpu_model, out_path=tq3_path)
-        # Verify unpacked .tq3 binary executes identically in float32 inference mode
+        # Verify unpacked binary executes identically in float32 inference mode
         unpacked = unpack_tq3_into_model(cpu_model, tq3_path)
         with torch.no_grad():
             out_q = cpu_model(x_img, x_meta)
             out_u = unpacked(x_img, x_meta)
             roundtrip_max_diff = float((out_q - out_u).abs().max().item())
         deployed_mb = pack_stats["tq3_packed_mb"]
-        compression_vs_fp32 = round(pth_mb / max(1e-6, deployed_mb), 2)
+        compression_vs_shadow = round(pth_mb / max(1e-6, deployed_mb), 2)
+        compression_vs_baseline = round(ref_fp32_mb / max(1e-6, deployed_mb), 2)
         eff_bpw_payload = pack_stats["effective_bpw_quantized_payload"]
         eff_bpw_total = pack_stats["effective_bpw_whole_model"]
-        # Time unpacked edge-deployment model on CPU cleanly
-        cpu_lat = _time_inference_ms(unpacked, x_img, x_meta, torch.device("cpu"), warmup=6, iters=30)
+        eval_model = unpacked
     else:
         pack_stats = None
         roundtrip_max_diff = 0.0
         deployed_mb = pth_mb
-        compression_vs_fp32 = 1.0
+        compression_vs_shadow = 1.0
+        compression_vs_baseline = round(ref_fp32_mb / max(1e-6, deployed_mb), 2)
         eff_bpw_payload = 32.0
         eff_bpw_total = 32.0
-        cpu_lat = _time_inference_ms(cpu_model, x_img, x_meta, torch.device("cpu"), warmup=6, iters=30)
+        eval_model = cpu_model
 
+    cpu_lat = _time_inference_ms(eval_model, x_img, x_meta, torch.device("cpu"), warmup=6, iters=30)
     gpu_lat = None
     if run_gpu and torch.cuda.is_available():
-        gpu_lat = _time_inference_ms(cpu_model, x_img, x_meta, torch.device("cuda"), warmup=10, iters=50)
+        gpu_lat = _time_inference_ms(eval_model, x_img, x_meta, torch.device("cuda"), warmup=10, iters=50)
 
     return {
         "model": name,
         "quant_mode": getattr(cpu_model, "quant_mode", "fp32"),
         "params_millions": round(n_params / 1e6, 3),
         "fp32_state_dict_mb": pth_mb,
+        "fp32_baseline_mb": round(ref_fp32_mb, 4),
         "fp32_raw_params_mb": fp32_weight_mb,
         "deployed_artifact_mb": deployed_mb,
-        "compression_vs_pth": compression_vs_fp32,
+        "compression_vs_pth": compression_vs_shadow,
+        "compression_vs_fp32_baseline": compression_vs_baseline,
         "effective_bpw_payload": eff_bpw_payload,
         "effective_bpw_whole_model": eff_bpw_total,
-        "roundtrip_max_logit_diff": round(roundtrip_max_diff, 5),
+        "roundtrip_max_logit_diff": round(roundtrip_max_diff, 7),
+        "execution_mode_note": "Unpacked float32 PyTorch fallback (no custom low-bit TensorRT/NPU kernel)",
         "cpu_median_ms": cpu_lat["median_ms"],
         "cpu_iqr_ms": cpu_lat["iqr_ms"],
         "cpu_fps": cpu_lat["fps"],

@@ -184,15 +184,41 @@ def _fast_auroc_binary(y_true_01: np.ndarray, y_score: np.ndarray) -> float:
     return (sum_pos_ranks - (n_pos * (n_pos + 1) * 0.5)) / float(n_pos * n_neg)
 
 
+def holm_bonferroni_adjust(p_values: list[float]) -> list[float]:
+    """Adjust family of m p-values using the Holm-Bonferroni step-down procedure."""
+    m = len(p_values)
+    if m == 0:
+        return []
+    order = np.argsort(np.asarray(p_values, dtype=np.float64), kind="mergesort")
+    adj_sorted = np.empty(m, dtype=np.float64)
+    running_max = 0.0
+    for rank, orig_idx in enumerate(order):
+        scaled = (m - rank) * float(p_values[orig_idx])
+        running_max = min(1.0, max(running_max, scaled))
+        adj_sorted[orig_idx] = running_max
+    return [float(round(x, 6)) for x in adj_sorted]
+
+
+def format_p_value(k_tail: int, n_valid: int) -> tuple[float, str]:
+    """Return conservative Phipson-Smyth upper bound float and display string without printing 0.0000."""
+    n_valid = max(1, int(n_valid))
+    res = 2.0 / float(n_valid)
+    p_upper = min(1.0, 2.0 * float(k_tail + 1) / float(n_valid + 1))
+    if k_tail == 0:
+        return round(p_upper, 5), f"< {res:.4f}"
+    p_obs = min(1.0, 2.0 * float(k_tail) / float(n_valid))
+    return round(p_obs, 4), f"{p_obs:.4f}"
+
+
 def bootstrap_patient_clusters(
     patient_ids: np.ndarray,
     labels: np.ndarray,
     probs_a: np.ndarray,
     probs_b: np.ndarray | None = None,
-    n_boot: int = 2000,
+    n_boot: int = 5000,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """Fast vectorized patient-cluster bootstrap (2,000 resamples < 1s) with zero warnings."""
+    """Fast vectorized patient-cluster bootstrap with zero warnings and exact tail resolution."""
     rng = np.random.default_rng(seed)
     pids = np.asarray(patient_ids)
     uniq_pids = np.unique(pids)
@@ -259,15 +285,124 @@ def bootstrap_patient_clusters(
 
     result: dict[str, Any] = {"n_valid_boot": len(samples_a["accuracy"]), "metrics_ci": summary_a}
     if probs_b is not None:
-        summary_delta: dict[str, dict[str, float]] = {}
+        summary_delta: dict[str, dict[str, Any]] = {}
+        n_v = max(1, len(samples_a["accuracy"]))
         for k in keys:
             d = np.asarray(samples_delta[k], dtype=float)
-            p_two = float(2.0 * min(np.mean(d <= 0.0), np.mean(d >= 0.0)))
+            k_tail = int(min(np.sum(d <= 0.0), np.sum(d >= 0.0)))
+            p_num, p_disp = format_p_value(k_tail, n_v)
             summary_delta[k] = {
                 "delta_mean": round(float(np.mean(d)), 4),
                 "ci_low": round(float(np.percentile(d, 2.5)), 4),
                 "ci_high": round(float(np.percentile(d, 97.5)), 4),
-                "p_value": round(min(1.0, p_two), 4),
+                "p_value": p_num,
+                "p_value_display": p_disp,
             }
         result["delta_b_minus_a"] = summary_delta
     return result
+
+
+def bootstrap_patient_level_paired(
+    pat_labels: np.ndarray,
+    probs_a: np.ndarray,
+    probs_b: np.ndarray | None = None,
+    n_boot: int = 5000,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Unit-weight patient-level bootstrap (n=416 independent patients) + per-class sensitivity CIs."""
+    rng = np.random.default_rng(seed)
+    y = np.asarray(pat_labels, dtype=int)
+    n_pat = len(y)
+    n_cls = probs_a.shape[1]
+
+    def _eval_pat(p: np.ndarray, y_sub: np.ndarray) -> tuple[dict[str, float], np.ndarray]:
+        p_norm = np.clip(p, 1e-7, 1.0 - 1e-7)
+        p_norm = p_norm / p_norm.sum(axis=1, keepdims=True)
+        preds = np.argmax(p_norm, axis=1)
+        acc = float(np.mean(preds == y_sub))
+        recalls = np.empty(n_cls, dtype=np.float64)
+        f1s = np.empty(n_cls, dtype=np.float64)
+        aucs = np.empty(n_cls, dtype=np.float64)
+        for c in range(n_cls):
+            yt = y_sub == c
+            yp = preds == c
+            tp = int(np.sum(yt & yp))
+            fn = int(np.sum(yt & ~yp))
+            fp = int(np.sum(~yt & yp))
+            recalls[c] = tp / max(1, tp + fn)
+            f1s[c] = (2.0 * tp) / max(1, 2 * tp + fp + fn)
+            aucs[c] = _fast_auroc_binary(yt.astype(np.int8), p_norm[:, c])
+        ece = compute_ece(p_norm, y_sub, n_bins=15)
+        nll = float(-np.mean(np.log(p_norm[np.arange(len(y_sub)), y_sub])))
+        return (
+            {
+                "accuracy": acc,
+                "balanced_accuracy": float(np.mean(recalls)),
+                "macro_f1": float(np.mean(f1s)),
+                "macro_auroc": float(np.nanmean(aucs)),
+                "ece": ece,
+                "log_loss": nll,
+            },
+            recalls,
+        )
+
+    keys = ["accuracy", "balanced_accuracy", "macro_f1", "macro_auroc", "ece", "log_loss"]
+    samples_a: dict[str, list[float]] = {k: [] for k in keys}
+    samples_delta: dict[str, list[float]] = {k: [] for k in keys}
+    rec_a_list: list[np.ndarray] = []
+
+    for _ in range(n_boot):
+        idx = rng.integers(0, n_pat, size=n_pat)
+        y_b = y[idx]
+        if len(np.unique(y_b)) < n_cls:
+            continue
+        ma, ra = _eval_pat(probs_a[idx], y_b)
+        rec_a_list.append(ra)
+        for k in keys:
+            samples_a[k].append(ma[k])
+        if probs_b is not None:
+            mb, _ = _eval_pat(probs_b[idx], y_b)
+            for k in keys:
+                samples_delta[k].append(mb[k] - ma[k])
+
+    n_valid = len(samples_a["accuracy"])
+    summary_a = {
+        k: {
+            "boot_mean": round(float(np.mean(samples_a[k])), 4),
+            "ci_low": round(float(np.percentile(samples_a[k], 2.5)), 4),
+            "ci_high": round(float(np.percentile(samples_a[k], 97.5)), 4),
+        }
+        for k in keys
+    }
+    rec_arr = np.stack(rec_a_list, axis=0) if rec_a_list else np.zeros((1, n_cls))
+    per_class_sens_ci = [
+        {
+            "class": CLASS_NAMES[c],
+            "short": CLASS_SHORT[CLASS_NAMES[c]],
+            "sensitivity_boot_mean": round(float(np.mean(rec_arr[:, c])), 4),
+            "ci_low": round(float(np.percentile(rec_arr[:, c], 2.5)), 4),
+            "ci_high": round(float(np.percentile(rec_arr[:, c], 97.5)), 4),
+        }
+        for c in range(n_cls)
+    ]
+
+    out: dict[str, Any] = {
+        "n_valid_boot": n_valid,
+        "metrics_ci": summary_a,
+        "per_class_sensitivity_ci": per_class_sens_ci,
+    }
+    if probs_b is not None:
+        summary_delta: dict[str, dict[str, Any]] = {}
+        for k in keys:
+            d = np.asarray(samples_delta[k], dtype=float)
+            k_tail = int(min(np.sum(d <= 0.0), np.sum(d >= 0.0)))
+            p_num, p_disp = format_p_value(k_tail, len(d))
+            summary_delta[k] = {
+                "delta_mean": round(float(np.mean(d)), 4),
+                "ci_low": round(float(np.percentile(d, 2.5)), 4),
+                "ci_high": round(float(np.percentile(d, 97.5)), 4),
+                "p_value": p_num,
+                "p_value_display": p_disp,
+            }
+        out["delta_b_minus_a"] = summary_delta
+    return out

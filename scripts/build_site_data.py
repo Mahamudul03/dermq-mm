@@ -15,7 +15,10 @@ DOCS_DATA_DIR = PROJECT_ROOT / "docs" / "data"
 
 def _csv_records(path: Path) -> list[dict[str, Any]]:
     df = pd.read_csv(path)
-    return df.where(pd.notna(df), None).to_dict(orient="records")
+    return [
+        {k: (None if pd.isna(v) else v) for k, v in row.items()}
+        for row in df.to_dict(orient="records")
+    ]
 
 
 def build_bundle() -> dict[str, Any]:
@@ -104,7 +107,7 @@ def main() -> None:
     DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
     bundle = build_bundle()
     out_path = DOCS_DATA_DIR / "dermq_bundle.json"
-    out_path.write_text(json.dumps(bundle, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(bundle, indent=2, allow_nan=False), encoding="utf-8")
     print(f"Wrote {out_path} ({out_path.stat().st_size / 1024:.1f} KB)")
 
 

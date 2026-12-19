@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DermQ-MM — Leakage-Aware Low-Bit Multimodal Dermatology Benchmark</title>
+  <meta name="description" content="Leakage-aware patient-wise evaluation of FP32, FP16, INT8, and INT4 quantized multimodal mobile dermatology models on SkinDisNet v2." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>DermQ-MM</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#leakage">Leakage Audit</a>
+        <a href="#precision">Precision Ladder</a>
+        <a href="#contrasts">Hypothesis Tests</a>
+        <a href="#tables">Benchmark Tables</a>
+        <a href="#clinical">Rare Classes</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/Mahamudul03/dermq-mm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">SkinDisNet v2 &middot; Zero-Leakage 5-Fold Patient-Wise Benchmark</p>
+        <h1 class="hero-title">Leakage-Aware Evaluation of FP32, FP16, INT8 &amp; INT4 Multimodal Mobile Dermatology</h1>
+        <p class="hero-subtitle">
+          A reproducible, unpacked-binary-verified benchmark of clinical smartphone dermatology
+          (<code>n = 416</code> patients, <code>1,710</code> unaugmented captures, <code>6</code> diagnoses)
+          pairing LSQ quantization-aware training with compact clinical metadata fusion (age, sex, anatomical site).
+        </p>
+        <div class="hero-meta">
+          <span><strong>Mahamudul Hasan</strong></span>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <span>Department of Statistics, Begum Rokeya University, Rangpur</span>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <a href="https://doi.org/10.17632/yj3md44hxg.2" target="_blank" rel="noopener noreferrer">Dataset DOI: 10.17632/yj3md44hxg.2</a>
+        </div>
+
+        <div class="kpi-grid" id="hero-kpis" aria-label="Key benchmark findings">
+          <div class="kpi-card">
+            <span class="kpi-label">INT4 Packed Size</span>
+            <strong class="kpi-value" id="kpi-size">2.93 MB</strong>
+            <span class="kpi-note">5.45&times; smaller vs 15.98 MB FP32</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Leakage Inflation</span>
+            <strong class="kpi-value kpi-warn" id="kpi-leak">+0.2248</strong>
+            <span class="kpi-note">Image AUROC gap, 335/416 overlapped</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Metadata Gain @ INT4</span>
+            <strong class="kpi-value kpi-accent" id="kpi-meta">+0.0692</strong>
+            <span class="kpi-note">Patient AUROC, p<sub>Holm</sub> = 0.0192</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Binary Round-Trip Diff</span>
+            <strong class="kpi-value" id="kpi-diff">0.0000</strong>
+            <span class="kpi-note">Exact CPU .dqm pack/unpack parity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="leakage">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">01 &middot; Validation Integrity</p>
+            <h2>Patient-Level Leakage &amp; Perceptual Duplicate Audit</h2>
+          </div>
+          <p class="section-desc">
+            All <code>11,970</code> pre-generated offline augmented images were excluded from validation and testing.
+            Comparing identical <code>EfficientNet-B0 FP32 Multimodal</code> models under image-random vs. patient-grouped 5-fold splits exposes severe optimistic bias.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Random Split vs. Patient-Grouped 5-Fold</h3>
+              <span class="tag tag-warn">80.5% Patient Overlap</span>
+            </div>
+            <div id="leakage-chart" class="chart-box"></div>
+            <p class="chart-caption">
+              Paired 5,000-resample patient-cluster bootstrap: image Macro-AUROC inflation
+              <code>+0.2248 [+0.1854, +0.2658]</code> (<code>p<sub>Holm</sub> = 0.0016</code>),
+              Macro-F1 inflation <code>+0.4115</code> (<code>p<sub>Holm</sub> = 0.0016</code>).
+            </p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Dataset Quality &amp; dHash &le; 4 Pixel Audit</h3>
+              <span class="tag">n = 416 Patients</span>
+            </div>
+            <ul class="audit-list" id="audit-stats"></ul>
+            <div class="audit-note">
+              Exact 64-bit unsigned perceptual hashing flagged <code>248</code> cross-patient pairs (<code>0</code> exact MD5 duplicates).
+              Full pixel comparison confirmed <code>81.0%</code> (<code>201/248</code>) are cross-diagnosis pairs and
+              <strong><code>0/248</code> reach <code>SSIM &ge; 0.90</code></strong> (max <code>0.8657</code>, mean <code>0.6578</code>),
+              identifying low-contrast uniform-skin false positives rather than duplicate patients.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precision">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">02 &middot; Quantization &amp; Fusion</p>
+            <h2>Precision Ladder &amp; Storage–Discrimination Pareto Frontier</h2>
+          </div>
+          <p class="section-desc">
+            Every quantized model (<code>FP16</code>, <code>INT8</code>, <code>INT4</code>) is serialized to a packed binary (<code>.dqm</code>)
+            and evaluated strictly from the deserialized on-disk artifact.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group" role="group" aria-label="Backbone filter">
+            <span class="control-label">Backbone</span>
+            <button type="button" class="pill active" data-bb="efficientnet_b0">EfficientNet-B0</button>
+            <button type="button" class="pill" data-bb="mobilenetv3_large_100">MobileNetV3-Large</button>
+            <button type="button" class="pill" data-bb="all">All Backbones</button>
+          </div>
+          <div class="control-group" role="group" aria-label="Modality filter">
+            <span class="control-label">Modality</span>
+            <button type="button" class="pill active" data-mm="mm">Multimodal</button>
+            <button type="button" class="pill" data-mm="vis">Vision-Only</button>
+            <button type="button" class="pill" data-mm="both">Both</button>
+          </div>
+          <div class="control-group" role="group" aria-label="Metric selector">
+            <span class="control-label">Metric</span>
+            <select id="metric-select" class="select-input" aria-label="Select chart metric">
+              <option value="pat_auc">Patient Macro-AUROC</option>
+              <option value="oof_auc">Image Macro-AUROC</option>
+              <option value="pat_f1">Patient Macro-F1</option>
+              <option value="pat_acc">Patient Accuracy</option>
+              <option value="oof_ece">Image ECE (lower better)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Precision Scaling Comparison</h3>
+              <span class="tag tag-teal">Dashed = Metadata MLP</span>
+            </div>
+            <div id="precision-chart" class="chart-box"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Disk Footprint vs. Patient Macro-AUROC</h3>
+              <span class="tag">Log Scale (MB)</span>
+            </div>
+            <div id="pareto-chart" class="chart-box"></div>
+            <p class="chart-caption">
+              Circles denote multimodal models; triangles denote vision-only. Hover any point for exact packed size, compression ratio, and accuracy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contrasts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">03 &middot; Statistical Inference</p>
+            <h2>Two-Family Holm–Bonferroni Paired Bootstraps</h2>
+          </div>
+          <p class="section-desc">
+            <code>5,000</code>-resample tie-aware paired bootstraps with step-down Holm–Bonferroni correction applied
+            separately across the pre-specified <code>primary_confirmatory</code> family (<code>m = 4</code>)
+            and the <code>secondary_exploratory</code> family (<code>m = 8</code>) for both AUROC and Macro-F1.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group" role="group" aria-label="Hypothesis family">
+            <span class="control-label">Family</span>
+            <button type="button" class="pill active" data-fam="primary_confirmatory">Primary Confirmatory (m=4)</button>
+            <button type="button" class="pill" data-fam="secondary_exploratory">Secondary Exploratory (m=8)</button>
+          </div>
+          <div class="control-group" role="group" aria-label="Contrast endpoint">
+            <span class="control-label">Endpoint</span>
+            <select id="contrast-endpoint" class="select-input" aria-label="Select contrast endpoint">
+              <option value="pat_auroc">Patient Macro-AUROC</option>
+              <option value="pat_f1">Patient Macro-F1</option>
+              <option value="img_auroc">Image Macro-AUROC</option>
+              <option value="img_f1">Image Macro-F1</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="forest-chart" class="chart-box"></div>
+          <p class="chart-caption">
+            Green intervals exclude zero in favor of the target model; muted slate intervals cross zero (statistically non-significant after Holm adjustment).
+            Phipson–Smyth bounds report <code>&lt; 0.0004</code> when zero tail resamples occur out of <code>5,000</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tables">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">04 &middot; Three Evaluation Pillars</p>
+            <h2>Complete Verified Benchmark Tables</h2>
+          </div>
+          <p class="section-desc">
+            Due to the <code>7.67:1</code> patient class imbalance, evaluation separates diagnostic performance &amp; calibration,
+            real on-disk storage compression, and idle sequential CPU/GPU inference latency.
+          </p>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="tabs" role="tablist" aria-label="Benchmark table tabs">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="table1">1. Performance &amp; Calibration</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="table2">2. Storage Compression</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="table3">3. Inference Latency</button>
+          </div>
+          <div class="table-filters">
+            <select id="table-prec-filter" class="select-input" aria-label="Filter table by precision">
+              <option value="all">All Precisions</option>
+              <option value="FP32">FP32</option>
+              <option value="FP16">FP16</option>
+              <option value="INT8">INT8 (LSQ-QAT)</option>
+              <option value="INT4">INT4 (LSQ-QAT)</option>
+            </select>
+            <input id="table-search" class="search-input" type="search" placeholder="Filter model..." aria-label="Filter table rows by model name" />
+          </div>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="table-wrap">
+            <table id="data-table">
+              <thead id="table-head"></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+          <p class="chart-caption" id="table-footnote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="clinical">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">05 &middot; Minority-Class Profile &amp; Clinical Scope</p>
+            <h2>Per-Class Patient Sensitivity (95% Bootstrap CIs)</h2>
+          </div>
+          <p class="section-desc">
+            Wide bootstrap intervals on atopic dermatitis (<code>AD, n = 15</code>) and seborrheic dermatitis (<code>SD, n = 18</code>)
+            reflect modest cohort sample sizes. Models remain research-grade decision-support prototypes rather than standalone diagnostic tools.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group">
+            <label class="control-label" for="sens-model-select">Model</label>
+            <select id="sens-model-select" class="select-input"></select>
+          </div>
+          <div class="legend-inline">
+            <span><i class="dot" style="background:#0E7C66"></i>Patient Sensitivity</span>
+            <span><i class="dot" style="background:#334155"></i>5,000-Bootstrap 95% CI</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="sensitivity-chart" class="chart-box"></div>
+          <div class="scope-box">
+            <strong>Exploratory enhancements &amp; clinical limits:</strong>
+            Adding FP32&rarr;INT4 knowledge distillation (<code>effnet_b0_int4_mm_kd</code>: patient AUROC <code>0.7513</code>, <code>p<sub>Holm</sub> = 1.0000</code>)
+            or class-balanced focal loss (<code>effnet_b0_int4_mm_cb</code>: patient F1 <code>0.4159</code>, <code>SD</code> sensitivity <code>0.222 &rarr; 0.333</code>, <code>p<sub>Holm</sub> = 1.0000</code>)
+            produced non-significant exploratory shifts under paired bootstrap. Three-seed INT4 stability averaged <code>0.7428&ndash;0.7585</code> patient AUROC.
+            Best single-model patient accuracy is <code>50.72%</code> (<code>INT8</code>) and <code>47.60%</code> (<code>INT4</code>), reinforcing the need for human-in-the-loop clinical oversight.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="privacy-grid">
+          <div>
+            <p class="section-kicker">06 &middot; Reproducibility &amp; Privacy</p>
+            <h2>Open Code, Zero Patient Photos Redistributed</h2>
+            <p class="section-desc">
+              SkinDisNet v2 is publicly available on Mendeley Data under <strong>CC BY-NC 4.0</strong>.
+              This website and its backing GitHub repository contain only aggregate statistical metrics,
+              experiment code, and unit tests. No raw patient photographs, path manifests, or trained weights are hosted here.
+            </p>
+          </div>
+          <div class="privacy-actions">
+            <a class="btn btn-primary" href="https://github.com/Mahamudul03/dermq-mm" target="_blank" rel="noopener noreferrer">View Source Repository</a>
+            <a class="btn btn-secondary" href="https://doi.org/10.17632/yj3md44hxg.2" target="_blank" rel="noopener noreferrer">Original Dataset (Mendeley)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>DermQ-MM</strong> &middot; Mahamudul Hasan &middot; MIT Licensed Code</span>
+      <span>Verified against <code>results/tables/</code> &amp; <code>ensembles_and_contrasts.json</code></span>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
